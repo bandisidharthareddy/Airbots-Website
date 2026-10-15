@@ -1,11 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Space_Mono, IBM_Plex_Mono, Bebas_Neue, Inter } from "next/font/google";
+import { Space_Mono, IBM_Plex_Mono, Bebas_Neue, Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
   display: "swap",
 });
 
@@ -124,7 +130,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${ronzino.variable} ${blackbird.variable} ${spaceMono.variable} ${ibmPlexMono.variable} ${bebasNeue.variable}`}>
+    <html lang="en" className={`${inter.variable} ${ronzino.variable} ${blackbird.variable} ${spaceMono.variable} ${ibmPlexMono.variable} ${bebasNeue.variable} ${spaceGrotesk.variable}`}>
       <body className="text-[#f0f2f5] font-sans antialiased min-h-screen bg-[#0b0d0e] selection:bg-[#e05638] selection:text-[#f0f2f5]">
         <HudProvider>
           <GlobalCinematicBackground />
