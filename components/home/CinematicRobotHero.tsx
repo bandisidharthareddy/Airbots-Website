@@ -569,35 +569,60 @@ export default function CinematicRobotHero() {
             }}
             className="flex flex-col items-start text-left max-w-xl lg:max-w-2xl"
           >
-            {/* Minimalist Division Label */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded bg-[#132225]/80 border border-[#8bd7d2]/20 font-mono text-[10px] sm:text-[11px] text-[#8bd7d2] uppercase tracking-[0.28em] mb-4 backdrop-blur-md">
-              <span>AIRBOTS</span>
-              <span className="text-[#8bd7d2]/40">/</span>
-              <span className="text-[#f0f2f5]">ROBOTICS DIVISION</span>
+            {/* Magazine Masthead */}
+            <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mb-4">
+              <div className="inline-flex items-center gap-2.5 px-3 py-1 bg-[#121518]/90 border border-[#2c3238] font-mono text-[10px] sm:text-[11px] text-[#e05638] uppercase tracking-[0.22em] backdrop-blur-md">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e05638] animate-pulse" />
+                <span>AIRBOTS FOUNDRY · ROOM B-321 · VNRVJIET HYDERABAD</span>
+              </div>
+              <span className="font-mono text-[10px] text-[#9ca3af] tracking-[0.2em] uppercase hidden sm:inline">
+                VOL. 04 · ISSUE 2026 // EST. 2023
+              </span>
             </div>
 
-            {/* Main Headline: High-Impact Condensed Swiss / Industrial Display */}
-            <h1 className="font-bebas uppercase text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-white tracking-tight leading-[0.88] drop-shadow-[0_12px_48px_rgba(0,0,0,0.95)]">
+            {/* Main Headline: High-Impact Condensed Display Typography */}
+            <h1 className="font-heading font-black uppercase text-6xl sm:text-7xl md:text-8xl lg:text-9xl text-white tracking-tight leading-[0.88] drop-shadow-[0_12px_48px_rgba(0,0,0,0.95)]">
               WE BUILD<br />
-              <span className="text-[#ff8d51]">WHAT MOVES US.</span>
+              <span className="text-[#ff6432]">WHAT MOVES US.</span>
             </h1>
 
-            {/* Supporting Statement: Clean, Understated, Highly Legible */}
-            <p className="font-sans text-sm sm:text-base md:text-lg text-[#f0f2f5]/85 mt-5 max-w-lg leading-relaxed font-normal tracking-wide drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
-              Mechanical engineering. Embedded intelligence. Autonomous competitive machines.
+            {/* Supporting Statement: Clean Editorial Legibility */}
+            <p className="font-sans text-sm sm:text-base md:text-lg text-[#f0f2f5]/85 mt-6 max-w-xl leading-relaxed font-normal tracking-wide drop-shadow-[0_4px_16px_rgba(0,0,0,0.9)]">
+              Collegiate heavy combat robotics. Autonomous flight envelopes. 400Hz discrete state estimation. Engineered from bare metal in Room B-321.
             </p>
           </div>
         </div>
 
         {/* ================================================================= */}
-        {/* BOTTOM ANCHOR BAR                                                 */}
+        {/* BOTTOM ANCHOR BAR: FILM-STRIP APERTURE STOP + TACTILE ACTUATOR   */}
         {/* ================================================================= */}
         <div
           style={{ opacity: p6ReleaseOpacity }}
-          className="relative z-40 w-full pb-8 sm:pb-10 px-6 sm:px-12 md:px-20 flex justify-between items-end pointer-events-auto"
+          className="relative z-40 w-full pb-8 sm:pb-10 px-6 sm:px-12 md:px-20 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4 pointer-events-auto"
         >
-          <div className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#8bd7d2]/60 select-none">
-            <span>SCROLL TO ADVANCE</span>
+          {/* Film-strip / Aperture Stop Progress Indicator */}
+          <div className="flex flex-col gap-1.5 select-none">
+            <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] uppercase text-[#9ca3af]">
+              <span className="text-[#e05638] font-semibold">APERTURE STOP</span>
+              <span>//</span>
+              <span>FRAME {String(activeFrameIndex + 1).padStart(2, "0")} OF 10</span>
+              <span className="hidden sm:inline">· 100% SHIFTED RAW</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              {ROBOT_FRAME_MANIFEST.map((_, idx) => (
+                <div
+                  key={idx}
+                  className={`h-1.5 rounded-sm transition-all duration-200 ${
+                    idx === activeFrameIndex
+                      ? "w-7 bg-[#e05638]"
+                      : idx < activeFrameIndex
+                      ? "w-3 bg-[#f0f2f5]/60"
+                      : "w-3 bg-[#2c3238]"
+                  }`}
+                  title={`Frame ${idx + 1}`}
+                />
+              ))}
+            </div>
           </div>
 
           <button
@@ -605,12 +630,10 @@ export default function CinematicRobotHero() {
               const portals = document.getElementById("portals");
               if (portals) portals.scrollIntoView({ behavior: "smooth" });
             }}
-            className="px-4 py-2 rounded-full bg-[#132225]/80 border border-[#8bd7d2]/30 hover:border-[#ff8d51] text-[#f0f2f5] font-mono text-[10px] tracking-[0.2em] uppercase transition-all duration-300 flex items-center gap-2 group shadow-[0_4px_24px_rgba(0,0,0,0.8)] backdrop-blur-md"
+            className="btn-actuator font-mono text-xs tracking-wider"
           >
-            <span>EXPLORE LAB</span>
-            <span className="text-[#ff8d51] group-hover:translate-y-0.5 transition-transform">
-              ↓
-            </span>
+            <span>EXPLORE FLEET &amp; LAB</span>
+            <span className="text-[#e05638]">↓</span>
           </button>
         </div>
       </div>

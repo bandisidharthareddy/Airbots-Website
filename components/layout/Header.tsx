@@ -16,7 +16,7 @@ export default function Header() {
     { label: "ROBOTS", href: "/arsenal" },
     { label: "TELEMETRY", href: "/telemetry" },
     { label: "TOURNAMENTS", href: "/arena" },
-    { label: "TEAM", href: "/#cadre" },
+    { label: "CADRE", href: "/#cadre" },
     { label: "INTAKE", href: "/cadre-intake" },
     { label: "PORTAL", href: "/profile" },
   ];

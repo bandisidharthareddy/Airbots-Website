@@ -4,81 +4,140 @@ import React from "react";
 import Link from "next/link";
 
 export default function Footer() {
-  const footerLinks = [
-    { label: "HOME", href: "/" },
-    { label: "ROBOTS", href: "/arsenal" },
-    { label: "TELEMETRY", href: "/telemetry" },
-    { label: "TOURNAMENTS", href: "/arena" },
-    { label: "TEAM", href: "/#cadre" },
-    { label: "INTAKE", href: "/cadre-intake" },
-    { label: "PORTAL", href: "/profile" },
-    { label: "LEGAL", href: "/legal" },
+  const editorialNavColumns = [
+    {
+      heading: "PLATFORMS & HARDWARE",
+      code: "FLT-01",
+      links: [
+        { label: "Titan-60 Combat Heavyweight", href: "/arsenal" },
+        { label: "Aero-116 Fixed-Wing UAV", href: "/arsenal" },
+        { label: "Hardox 500 Monocoque Shells", href: "/arsenal" },
+        { label: "5-Axis CNC & Rapid Prototyping", href: "/arsenal" },
+      ],
+    },
+    {
+      heading: "TELEMETRY & CONTROLS",
+      code: "TLM-02",
+      links: [
+        { label: "400Hz Discrete PID Kernel", href: "/telemetry" },
+        { label: "Bare-Metal ATmega328P DMA", href: "/telemetry" },
+        { label: "Real-Time Step Response Tuning", href: "/telemetry" },
+        { label: "915MHz ExpressLRS Telemetry", href: "/telemetry" },
+      ],
+    },
+    {
+      heading: "TOURNAMENTS & HONORS",
+      code: "TRN-03",
+      links: [
+        { label: "IIT Bombay Techfest (1st Place)", href: "/arena" },
+        { label: "BITS Pilani APOGEE (Gold Medal)", href: "/arena" },
+        { label: "Robo Arena 2.0 (Host Laboratory)", href: "/arena" },
+        { label: "27-Podium Championship Archive", href: "/arena" },
+      ],
+    },
+    {
+      heading: "LABORATORY & DISPATCH",
+      code: "DIR-04",
+      links: [
+        { label: "Room B-321 Hardware Foundry", href: "/#cadre" },
+        { label: "Cadre Leadership Directory", href: "/#cadre" },
+        { label: "Engineering Candidate Intake", href: "/cadre-intake" },
+        { label: "Institutional Safety Charter", href: "/legal" },
+      ],
+    },
   ];
 
   return (
-    <footer className="w-full bg-[#0b0d0e] pt-16 pb-12 flex flex-col items-center justify-center relative overflow-hidden border-t border-[#22262a] z-20 select-none">
-      
-      {/* Navigation Links: Clean Modern Badges */}
-      <nav className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10 z-10 text-center px-4 max-w-4xl">
-        {footerLinks.map((item) => (
-          <Link
-            key={item.label}
-            href={item.href}
-            className="px-3.5 py-1.5 rounded-lg bg-[#131619] hover:bg-[#1c2024] border border-[#22262a] hover:border-[#3b424a] font-mono text-[11px] tracking-[0.14em] uppercase text-[#9ca3af] hover:text-[#f0f2f5] transition-all flex items-center"
-          >
-            <span>{item.label}</span>
-          </Link>
-        ))}
-      </nav>
+    <footer className="w-full bg-[#0b0d0e] pt-20 pb-12 relative overflow-hidden border-t border-[#22262a] z-20 select-none">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12 flex flex-col gap-16">
+        
+        {/* Top Institutional Header Band */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-12 border-b border-[#22262a] gap-8">
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#e05638]" />
+              <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-[0.2em] font-semibold">
+                INSTITUTIONAL REPOSITORY // AIRBOTS FOUNDRY
+              </span>
+            </div>
+            <h2 className="font-heading font-black text-3xl sm:text-4xl text-[#f0f2f5] tracking-tight">
+              AIRBOTS VNRVJIET
+            </h2>
+            <p className="font-sans text-sm text-[#9ca3af] mt-1 max-w-md">
+              Department of Electronics &amp; Instrumentation Engineering, Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering &amp; Technology.
+            </p>
+          </div>
 
-      {/* Architectural Typography Watermark */}
-      <div className="w-full flex justify-center items-center pointer-events-none mb-8 select-none overflow-hidden">
-        <h2 className="font-heading font-black text-[16vw] leading-none text-[#f0f2f5] opacity-[0.03] tracking-tighter whitespace-nowrap">
-          AIRBOTS
-        </h2>
-      </div>
-
-      {/* Institutional Coordinates */}
-      <div className="z-10 text-center flex flex-col items-center gap-4 px-4 max-w-3xl">
-        <div className="flex items-center gap-3 bg-[#131619] px-4 py-2 rounded-full border border-[#22262a]">
-          <span className="w-2 h-2 rounded-full bg-[#e05638]" />
-          <span className="font-mono text-xs text-[#f0f2f5] font-medium uppercase tracking-wider">
-            AIRBOTS · VNRVJIET COMPETITIVE ROBOTICS
-          </span>
+          <div className="flex flex-col items-start md:items-end font-mono text-xs text-[#9ca3af] gap-1">
+            <span className="text-[#f0f2f5] font-bold tracking-wider">
+              GEOLOCATION: 17.5385° N, 78.3860° E
+            </span>
+            <span>HARDWARE FACILITY ROOM B-321</span>
+            <span className="text-[#e05638] font-semibold mt-1">
+              EST. 2023 · 27 NATIONAL PODIUM RECORDS
+            </span>
+          </div>
         </div>
 
-        <div className="flex flex-col items-center gap-1.5 font-mono text-xs">
-          <p className="text-[11px] tracking-[0.18em] text-[#9ca3af] uppercase">
-            HARDWARE FOUNDRY B-321 · VNRVJIET CAMPUS · HYDERABAD
-          </p>
-          <p className="text-[10px] tracking-[0.2em] text-[#6b7280] uppercase">
-            17.5385° N, 78.3860° E · DEPT. OF ELECTRONICS & INSTRUMENTATION ENGINEERING
-          </p>
-          <p className="text-[10px] tracking-[0.2em] text-[#e05638] uppercase mt-1 font-medium">
-            EST. 2023 · 27 NATIONAL TOURNAMENT AWARDS · COMBAT ROBOTICS & DRONES
-          </p>
+        {/* 4 Structured Editorial Navigation Columns */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          {editorialNavColumns.map((col) => (
+            <div key={col.heading} className="flex flex-col gap-4">
+              <div className="flex items-center justify-between pb-2 border-b border-[#22262a]">
+                <span className="font-mono text-xs font-bold text-[#f0f2f5] tracking-wider uppercase">
+                  {col.heading}
+                </span>
+                <span className="font-mono text-[10px] text-[#e05638]">
+                  {col.code}
+                </span>
+              </div>
+              <ul className="flex flex-col gap-2.5">
+                {col.links.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="font-sans text-xs sm:text-sm text-[#9ca3af] hover:text-[#f0f2f5] hover:translate-x-1 transition-all inline-block"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        {/* Legal & Compliance */}
-        <div className="mt-8 pt-6 border-t border-[#22262a] w-full flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono text-[#6b7280] tracking-wider">
-          <p className="text-center sm:text-left">
-            © {new Date().getFullYear()} AIRBOTS VNRVJIET. ALL RIGHTS RESERVED.
-          </p>
-          <div className="flex items-center gap-5">
+        {/* Massive Editorial Watermark */}
+        <div className="w-full flex justify-center items-center pointer-events-none select-none overflow-hidden my-4">
+          <h1 className="font-heading font-black text-[15vw] leading-none text-[#f0f2f5] opacity-[0.025] tracking-tighter whitespace-nowrap">
+            AIRBOTS FOUNDRY
+          </h1>
+        </div>
+
+        {/* Colophon, Copyright & Legal Directive */}
+        <div className="pt-8 border-t border-[#22262a] flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-mono text-[#6b7280]">
+          <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+            <span>© {new Date().getFullYear()} AIRBOTS VNRVJIET. ALL RIGHTS RESERVED.</span>
+            <span className="hidden sm:inline text-[#22262a]">|</span>
+            <span>HYDERABAD, TELANGANA, INDIA</span>
+          </div>
+
+          <div className="flex items-center gap-6">
             <Link
               href="/legal"
               className="text-[#9ca3af] hover:text-[#f0f2f5] transition-colors underline underline-offset-4"
             >
-              CLUB CHARTER & SAFETY
+              CLUB CHARTER &amp; SAFETY DIRECTIVE
             </Link>
             <Link
               href="/cadre-intake"
-              className="text-[#e05638] hover:text-[#eb674b] transition-colors underline underline-offset-4 font-medium"
+              className="text-[#e05638] hover:text-[#ff6432] transition-colors underline underline-offset-4 font-bold"
             >
-              JOIN SQUAD
+              JOIN THE CADRE →
             </Link>
           </div>
         </div>
+
       </div>
     </footer>
   );

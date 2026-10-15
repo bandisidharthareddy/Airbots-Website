@@ -120,247 +120,339 @@ const CADRE_ROSTER: CadreMember[] = [
 
 export default function Cadre() {
   return (
-    <section id="cadre" className="w-full relative z-30 bg-[#0b0d0e] py-20 sm:py-28 px-4 sm:px-8 md:px-12 border-b border-[#22262a]">
-      <div className="max-w-[1440px] mx-auto flex flex-col gap-16 sm:gap-24">
-        
-        {/* SECTION HEADER & EYEBROW */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#22262a]">
-          <div>
-            <div className="flex items-center gap-2.5 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" />
-              <span className="font-mono text-xs tracking-[0.2em] text-[#9ca3af] uppercase font-semibold">
-                02 · LABORATORY ARCHITECTURE & PERSONNEL
-              </span>
-            </div>
-            <h2 className="font-heading font-bold text-3xl sm:text-5xl md:text-6xl text-[#f0f2f5] tracking-tight">
-              The Cadre
-            </h2>
-          </div>
-          <p className="font-sans text-sm text-[#9ca3af] max-w-md leading-relaxed">
-            Operational directory, research infrastructure, and engineering leads presiding over Room B-321 at VNRVJIET Hyderabad.
-          </p>
-        </div>
-
-        {/* ABOUT & DIVISION HISTORY */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pb-16 sm:pb-20 border-b border-[#22262a]">
-          <div className="lg:col-span-8 flex flex-col justify-center">
-            <div className="font-mono text-xs text-[#9ca3af] uppercase tracking-wider mb-3">
-              INSTITUTIONAL CHARTER // EST. 2023
-            </div>
-            <h3 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-[#f0f2f5] mb-5 leading-snug tracking-tight">
-              The Official Competitive Robotics Club of VNRVJIET.
-            </h3>
-            <p className="font-sans text-base text-[#9ca3af] leading-relaxed mb-4">
-              Established in <span className="text-[#f0f2f5] font-semibold">2023</span> by passionate engineering undergraduates and formally designated as the university&apos;s premier technical robotics laboratory in <span className="text-[#f0f2f5] font-semibold">2025</span>, AIRBOTS operates out of <span className="text-[#f0f2f5] font-semibold">Room B-321</span> as an active hardware and prototyping facility.
-            </p>
-            <p className="font-sans text-base text-[#9ca3af] leading-relaxed">
-              Our multidisciplinary cohort collaborates across structural dynamics, embedded firmware, high-speed motor control loops, autonomous telemetry links, and aerial robotics to engineer tournament-grade platforms for national collegiate championships across India.
-            </p>
-          </div>
-
-          {/* Unboxed Quick Stats Panel */}
-          <div className="lg:col-span-4 border-l border-[#22262a] pl-6 sm:pl-8 flex flex-col divide-y divide-[#22262a]">
-            <div className="pb-5">
-              <span className="font-mono text-[11px] text-[#9ca3af] tracking-[0.2em] uppercase block mb-1">
-                PHYSICAL LABORATORY
-              </span>
-              <span className="font-mono font-bold text-2xl sm:text-3xl text-[#f0f2f5]">Room B-321</span>
-              <p className="font-sans text-xs text-[#9ca3af] mt-1">Dept. of Electronics & Instrumentation Eng, VNRVJIET</p>
-            </div>
-
-            <div className="py-5">
-              <span className="font-mono text-[11px] text-[#9ca3af] tracking-[0.2em] uppercase block mb-1">
-                DIVISION TIMELINE
-              </span>
-              <span className="font-mono font-bold text-2xl sm:text-3xl text-[#f0f2f5]">2023 → 2026</span>
-              <p className="font-sans text-xs text-[#9ca3af] mt-1">From Student Initiative to Official University Lab</p>
-            </div>
-
-            <div className="pt-5">
-              <span className="font-mono text-[11px] text-[#9ca3af] tracking-[0.2em] uppercase block mb-1">
-                TOURNAMENT PODIUMS
-              </span>
-              <span className="font-mono font-bold text-2xl sm:text-3xl text-[#f0f2f5]">27 Records</span>
-              <p className="font-sans text-xs text-[#9ca3af] mt-1">National Wins, Podiums & Autonomous Accolades</p>
-            </div>
-          </div>
-        </div>
-
-        {/* CORE OBJECTIVES (STRATEGIC PILLARS - UNBOXED HORIZONTAL COLUMNS) */}
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#22262a]">
+    <section id="cadre" className="w-full relative z-30 select-none">
+      
+      {/* =====================================================================
+          PART 1: THE DIRECTORATE (DARK ARCHITECTURAL #0b0d0e)
+          ===================================================================== */}
+      <div className="w-full bg-[#0b0d0e] py-20 sm:py-28 px-4 sm:px-8 md:px-12 border-b border-[#22262a]">
+        <div className="max-w-[1440px] mx-auto flex flex-col gap-16 sm:gap-24">
+          
+          {/* Section Eyebrow & Headline */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#22262a]">
             <div>
-              <span className="font-mono text-xs tracking-[0.2em] text-[#9ca3af] uppercase block mb-2 font-semibold">
-                CORE OBJECTIVES // STRATEGIC PILLARS
-              </span>
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#f0f2f5] tracking-tight">
-                Operational Focus Areas
-              </h3>
-            </div>
-            <span className="font-mono text-xs text-[#9ca3af]">
-              4 ACTIVE ENGINEERING WORKSTREAMS
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pt-2">
-            {STRATEGIC_PILLARS.map((pillar) => (
-              <div
-                key={pillar.num}
-                className="flex flex-col justify-between border-t border-[#22262a] pt-5"
-              >
-                <div>
-                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#22262a]">
-                    <span className="font-mono text-xs font-semibold text-[#f0f2f5]">
-                      PILLAR {pillar.num}
-                    </span>
-                    <span className="font-mono text-xs text-[#e05638] tracking-wider font-semibold">
-                      {pillar.code}
-                    </span>
-                  </div>
-
-                  <span className="font-mono text-[11px] text-[#9ca3af] tracking-wider uppercase block mb-2">
-                    {pillar.tag}
-                  </span>
-
-                  <h4 className="font-heading font-semibold text-lg sm:text-xl text-[#f0f2f5] mb-3 tracking-tight">
-                    {pillar.title}
-                  </h4>
-
-                  <p className="font-sans text-sm text-[#9ca3af] leading-relaxed">
-                    {pillar.desc}
-                  </p>
-                </div>
-
-                <div className="pt-4 mt-6 border-t border-[#22262a] font-mono text-[11px] text-[#9ca3af] flex items-center justify-between">
-                  <span>STATUS</span>
-                  <span className="text-[#f0f2f5] font-semibold">ACTIVE PROGRAM</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* LEADERSHIP DIRECTORY (SWISS TABULAR ROSTER) */}
-        <div className="flex flex-col gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#22262a]">
-            <div>
-              <span className="font-mono text-xs tracking-[0.2em] text-[#9ca3af] uppercase block mb-2 font-semibold">
-                LEADERSHIP DIRECTORY // CADRE ROSTER
-              </span>
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#f0f2f5] tracking-tight">
-                Team Leads & Mentors
-              </h3>
-            </div>
-            <span className="font-mono text-xs text-[#9ca3af]">
-              OFFICIAL ROSTER // 2025–2026 CYCLE
-            </span>
-          </div>
-
-          <div className="w-full overflow-x-auto border-t border-b border-[#22262a]">
-            <table className="w-full text-left border-collapse min-w-[760px]">
-              <thead>
-                <tr className="border-b border-[#22262a] text-[11px] font-mono text-[#9ca3af] uppercase tracking-wider">
-                  <th className="py-3.5 px-4 font-normal">ROLE</th>
-                  <th className="py-3.5 px-4 font-normal">LEAD ENGINEER / TITLE</th>
-                  <th className="py-3.5 px-4 font-normal">DISCIPLINE & ENGINEERING DOMAIN</th>
-                  <th className="py-3.5 px-4 font-normal text-right">STATUS</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#22262a]">
-                {CADRE_ROSTER.map((member) => (
-                  <tr
-                    key={member.role}
-                    className="hover:bg-[#181c20] transition-colors duration-150 group"
-                  >
-                    <td className="py-4 px-4 align-top">
-                      <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#9ca3af]/40 group-hover:bg-[#e05638] transition-colors" />
-                        <span className="font-mono text-xs font-semibold text-[#f0f2f5] tracking-wider">
-                          {member.role}
-                        </span>
-                      </div>
-                      <span className="font-mono text-[10px] text-[#9ca3af] block mt-1 pl-3.5">
-                        {member.code}
-                      </span>
-                    </td>
-                    <td className="py-4 px-4 align-top">
-                      <div className="font-sans font-semibold text-sm sm:text-base text-[#f0f2f5]">
-                        {member.title}
-                      </div>
-                      <span className="font-mono text-[11px] text-[#9ca3af] block mt-0.5">
-                        {member.division}
-                      </span>
-                    </td>
-                    <td className="py-4 px-4 align-top">
-                      <p className="font-sans text-xs sm:text-sm text-[#9ca3af] leading-relaxed max-w-xl">
-                        {member.domain}
-                      </p>
-                    </td>
-                    <td className="py-4 px-4 align-top text-right">
-                      <span className="inline-block px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider uppercase border border-[#22262a] rounded bg-[#131619] text-[#f0f2f5]">
-                        {member.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* FUTURE VISION & FACILITY STATUS */}
-        <div className="pt-12 border-t border-[#22262a] grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
-          <div className="lg:col-span-8 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-2.5 mb-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" />
+              <div className="flex items-center gap-2.5 mb-3">
+                <span className="w-2 h-2 rounded-full bg-[#e05638]" />
                 <span className="font-mono text-xs tracking-[0.2em] text-[#9ca3af] uppercase font-semibold">
-                  LOOKING AHEAD // 2026 & BEYOND
+                  02 · LABORATORY ARCHITECTURE &amp; PERSONNEL
                 </span>
               </div>
-              <blockquote className="font-heading font-medium text-xl sm:text-2xl md:text-3xl text-[#f0f2f5] leading-snug tracking-tight">
-                &ldquo;Our mandate is to push the boundaries of collegiate engineering. AIRBOTS is expanding beyond collegiate contests into hands-on research in autonomous navigation, drone vision, and industrial robotics.&rdquo;
-              </blockquote>
+              <h2 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl text-[#f0f2f5] tracking-tight">
+                The Cadre
+              </h2>
             </div>
-            <div className="pt-6 mt-6 border-t border-[#22262a] flex items-center justify-between text-xs font-mono text-[#9ca3af]">
-              <span>EXECUTIVE MANDATE · AIRBOTS VARSITY DIVISION</span>
-              <span>LABORATORY ROOM B-321</span>
+            <p className="font-sans text-sm text-[#9ca3af] max-w-md leading-relaxed">
+              Operational directory, research infrastructure, and engineering leads presiding over Room B-321 at VNRVJIET Hyderabad.
+            </p>
+          </div>
+
+          {/* Institutional Charter & Quick Stats Panel */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pb-16 sm:pb-20 border-b border-[#22262a]">
+            <div className="lg:col-span-8 flex flex-col justify-center">
+              <div className="font-mono text-xs text-[#9ca3af] uppercase tracking-wider mb-3">
+                INSTITUTIONAL CHARTER // EST. 2023
+              </div>
+              <h3 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-[#f0f2f5] mb-5 leading-snug tracking-tight">
+                The Official Competitive Robotics Club of VNRVJIET.
+              </h3>
+              <p className="font-sans text-base text-[#9ca3af] leading-relaxed mb-4">
+                Established in <span className="text-[#f0f2f5] font-semibold">2023</span> by undergraduate engineers and formally designated as the university&apos;s premier technical robotics laboratory in <span className="text-[#f0f2f5] font-semibold">2025</span>, AIRBOTS operates out of <span className="text-[#f0f2f5] font-semibold">Room B-321</span> as an active hardware and prototyping facility.
+              </p>
+              <p className="font-sans text-base text-[#9ca3af] leading-relaxed">
+                Our multidisciplinary cohort collaborates across structural dynamics, embedded firmware, high-speed motor control loops, autonomous telemetry links, and aerial robotics to engineer tournament-grade platforms for national collegiate championships across India.
+              </p>
+            </div>
+
+            {/* Unboxed Quick Stats Panel */}
+            <div className="lg:col-span-4 border-l border-[#22262a] pl-6 sm:pl-8 flex flex-col divide-y divide-[#22262a]">
+              <div className="pb-5">
+                <span className="font-mono text-[11px] text-[#9ca3af] tracking-[0.2em] uppercase block mb-1">
+                  PHYSICAL LABORATORY
+                </span>
+                <span className="font-mono font-bold text-2xl sm:text-3xl text-[#f0f2f5]">Room B-321</span>
+                <p className="font-sans text-xs text-[#9ca3af] mt-1">Dept. of Electronics &amp; Instrumentation Eng, VNRVJIET</p>
+              </div>
+
+              <div className="py-5">
+                <span className="font-mono text-[11px] text-[#9ca3af] tracking-[0.2em] uppercase block mb-1">
+                  DIVISION TIMELINE
+                </span>
+                <span className="font-mono font-bold text-2xl sm:text-3xl text-[#f0f2f5]">2023 → 2026</span>
+                <p className="font-sans text-xs text-[#9ca3af] mt-1">From Student Initiative to Official University Lab</p>
+              </div>
+
+              <div className="pt-5">
+                <span className="font-mono text-[11px] text-[#9ca3af] tracking-[0.2em] uppercase block mb-1">
+                  TOURNAMENT PODIUMS
+                </span>
+                <span className="font-mono font-bold text-2xl sm:text-3xl text-[#f0f2f5]">27 Records</span>
+                <p className="font-sans text-xs text-[#9ca3af] mt-1">National Wins, Podiums &amp; Autonomous Accolades</p>
+              </div>
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-[#131619] border border-[#22262a] rounded-xl p-6 flex flex-col justify-between">
-            <div>
-              <div className="font-mono text-xs text-[#9ca3af] uppercase tracking-wider pb-3 mb-3 border-b border-[#22262a]">
-                FACILITY STATUS // ROOM B-321
+          {/* =================================================================
+              CORE OBJECTIVES: 4 UNBOXED HORIZONTAL TYPOGRAPHIC COLUMNS
+              ================================================================= */}
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#22262a]">
+              <div>
+                <span className="font-mono text-xs tracking-[0.2em] text-[#9ca3af] uppercase block mb-2 font-semibold">
+                  CORE OBJECTIVES // STRATEGIC PILLARS
+                </span>
+                <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#f0f2f5] tracking-tight">
+                  Operational Focus Areas
+                </h3>
               </div>
-              <div className="divide-y divide-[#22262a]">
-                <div className="py-3 flex items-center justify-between">
-                  <span className="font-sans text-xs sm:text-sm text-[#9ca3af]">Lab Facility</span>
-                  <span className="font-mono text-xs font-semibold text-[#f0f2f5]">OPERATIONAL</span>
-                </div>
-                <div className="py-3 flex items-center justify-between">
-                  <span className="font-sans text-xs sm:text-sm text-[#9ca3af]">Next Campaign</span>
-                  <span className="font-mono text-xs font-semibold text-[#f0f2f5]">ROBO ARENA 2.0</span>
-                </div>
-                <div className="py-3 flex items-center justify-between">
-                  <span className="font-sans text-xs sm:text-sm text-[#9ca3af]">Recruitment Intake</span>
-                  <span className="font-mono text-xs font-semibold text-[#e05638]">COHORT &apos;26 OPEN</span>
-                </div>
-                <div className="py-3 flex items-center justify-between">
-                  <span className="font-sans text-xs sm:text-sm text-[#9ca3af]">Access Protocol</span>
-                  <span className="font-mono text-xs text-[#9ca3af]">BADGE ACCESS</span>
-                </div>
-              </div>
+              <span className="font-mono text-xs text-[#9ca3af]">
+                4 ACTIVE ENGINEERING WORKSTREAMS
+              </span>
             </div>
 
-            <div className="pt-4 mt-4 border-t border-[#22262a] flex items-center justify-between">
-              <span className="font-mono text-[11px] text-[#9ca3af]">AFFILIATION</span>
-              <span className="font-mono text-[11px] text-[#f0f2f5]">VNRVJIET EIE DEPT</span>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10 pt-2">
+              {STRATEGIC_PILLARS.map((pillar) => (
+                <div
+                  key={pillar.num}
+                  className="flex flex-col justify-between border-t border-[#22262a] pt-5"
+                >
+                  <div>
+                    <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#22262a]">
+                      <span className="font-mono text-xs font-semibold text-[#f0f2f5]">
+                        PILLAR {pillar.num}
+                      </span>
+                      <span className="font-mono text-xs text-[#e05638] tracking-wider font-semibold">
+                        {pillar.code}
+                      </span>
+                    </div>
+
+                    <span className="font-mono text-[11px] text-[#9ca3af] tracking-wider uppercase block mb-2">
+                      {pillar.tag}
+                    </span>
+
+                    <h4 className="font-heading font-semibold text-lg sm:text-xl text-[#f0f2f5] mb-3 tracking-tight">
+                      {pillar.title}
+                    </h4>
+
+                    <p className="font-sans text-sm text-[#9ca3af] leading-relaxed">
+                      {pillar.desc}
+                    </p>
+                  </div>
+
+                  <div className="pt-4 mt-6 border-t border-[#22262a] font-mono text-[11px] text-[#9ca3af] flex items-center justify-between">
+                    <span>STATUS</span>
+                    <span className="text-[#f0f2f5] font-semibold">ACTIVE PROGRAM</span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
+
+          {/* =================================================================
+              SWISS TABULAR DIRECTORATE TABLE (4 COLUMNS)
+              ================================================================= */}
+          <div className="flex flex-col gap-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#22262a]">
+              <div>
+                <span className="font-mono text-xs tracking-[0.2em] text-[#9ca3af] uppercase block mb-2 font-semibold">
+                  LEADERSHIP DIRECTORY // CADRE ROSTER
+                </span>
+                <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#f0f2f5] tracking-tight">
+                  Team Leads &amp; Mentors
+                </h3>
+              </div>
+              <span className="font-mono text-xs text-[#9ca3af]">
+                OFFICIAL ROSTER // 2025–2026 CYCLE
+              </span>
+            </div>
+
+            <div className="w-full overflow-x-auto border-t border-b border-[#22262a]">
+              <table className="w-full text-left border-collapse min-w-[760px]">
+                <thead>
+                  <tr className="border-b border-[#22262a] text-[11px] font-mono text-[#9ca3af] uppercase tracking-wider">
+                    <th className="py-3.5 px-4 font-normal">ROLE</th>
+                    <th className="py-3.5 px-4 font-normal">LEAD ENGINEER / TITLE</th>
+                    <th className="py-3.5 px-4 font-normal">DISCIPLINE &amp; ENGINEERING DOMAIN</th>
+                    <th className="py-3.5 px-4 font-normal text-right">STATUS</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#22262a]">
+                  {CADRE_ROSTER.map((member) => (
+                    <tr
+                      key={member.role}
+                      className="hover:bg-[#181c20] transition-colors duration-150 group"
+                    >
+                      <td className="py-4 px-4 align-top">
+                        <div className="flex items-center gap-2">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#9ca3af]/40 group-hover:bg-[#e05638] transition-colors" />
+                          <span className="font-mono text-xs font-semibold text-[#f0f2f5] tracking-wider">
+                            {member.role}
+                          </span>
+                        </div>
+                        <span className="font-mono text-[10px] text-[#9ca3af] block mt-1 pl-3.5">
+                          {member.code}
+                        </span>
+                      </td>
+                      <td className="py-4 px-4 align-top">
+                        <div className="font-sans font-semibold text-sm sm:text-base text-[#f0f2f5]">
+                          {member.title}
+                        </div>
+                        <span className="font-mono text-[11px] text-[#9ca3af] block mt-0.5">
+                          {member.division}
+                        </span>
+                      </td>
+                      <td className="py-4 px-4 align-top">
+                        <p className="font-sans text-xs sm:text-sm text-[#9ca3af] leading-relaxed max-w-xl">
+                          {member.domain}
+                        </p>
+                      </td>
+                      <td className="py-4 px-4 align-top text-right">
+                        <span className="inline-block px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider uppercase border border-[#22262a] rounded bg-[#131619] text-[#f0f2f5]">
+                          {member.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
         </div>
-
       </div>
+
+      {/* =====================================================================
+          PART 2: RECRUITMENT INTAKE (DELIBERATE RHYTHMIC SHIFT TO WARM IVORY PAPER #f4f3ef)
+          ===================================================================== */}
+      <div className="w-full bg-[#f4f3ef] text-[#111315] py-20 px-4 sm:px-8 md:px-12 border-t border-[#dfdad0]">
+        <div className="max-w-[1440px] mx-auto flex flex-col gap-10">
+          
+          {/* Constructivist Poster Banner on #ebe8e1 with #dfdad0 Border */}
+          <div className="bg-[#ebe8e1] border border-[#dfdad0] p-8 sm:p-12 md:p-14 shadow-sm flex flex-col justify-between gap-10">
+            
+            {/* Poster Header */}
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-8 border-b border-[#dfdad0]">
+              <div>
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="w-2.5 h-2.5 bg-[#e05638]" />
+                  <span className="font-mono text-xs text-[#5a5852] uppercase tracking-[0.2em] font-bold">
+                    VNRVJIET HARDWARE FOUNDRY // CANDIDACY DOSSIER
+                  </span>
+                </div>
+                <h3 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-[#111315] tracking-tight leading-tight">
+                  JOIN THE FOUNDRY · ROOM B-321 INTAKE ACTIVE
+                </h3>
+              </div>
+              <div className="flex flex-col items-start md:items-end font-mono text-xs text-[#5a5852]">
+                <span className="px-3 py-1 bg-[#f4f3ef] border border-[#dfdad0] font-bold text-[#111315] uppercase tracking-wider">
+                  COHORT &apos;26 ROLLING INTAKE
+                </span>
+                <span className="mt-1">LAB BADGE CLEARANCE REQUIRED</span>
+              </div>
+            </div>
+
+            {/* 4 Specialized Engineering Tracks */}
+            <div>
+              <span className="font-mono text-xs text-[#5a5852] uppercase tracking-[0.16em] block mb-4 font-bold">
+                OPEN SPECIALIZED DISCIPLINES &amp; WORKSTREAMS:
+              </span>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                {/* Track 1 */}
+                <div className="bg-[#f4f3ef] border border-[#dfdad0] p-5 flex flex-col justify-between">
+                  <div>
+                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
+                      TRACK 01
+                    </span>
+                    <h4 className="font-heading font-bold text-lg text-[#111315] mb-2">
+                      Mechanical Dynamics
+                    </h4>
+                    <p className="font-sans text-xs text-[#5a5852] leading-relaxed">
+                      SolidWorks FEA modeling, 5-axis CNC machining, Hardox 500 armor welding, and high-impact torsional kinetic analysis.
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#dfdad0] font-mono text-[10px] text-[#5a5852] uppercase">
+                    HARDWARE FABRICATION
+                  </div>
+                </div>
+
+                {/* Track 2 */}
+                <div className="bg-[#f4f3ef] border border-[#dfdad0] p-5 flex flex-col justify-between">
+                  <div>
+                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
+                      TRACK 02
+                    </span>
+                    <h4 className="font-heading font-bold text-lg text-[#111315] mb-2">
+                      Embedded Firmware
+                    </h4>
+                    <p className="font-sans text-xs text-[#5a5852] leading-relaxed">
+                      Bare-metal C/C++, 400Hz discrete PID state estimation, low-jitter timer interrupts, and STM32/ATmega hardware peripherals.
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#dfdad0] font-mono text-[10px] text-[#5a5852] uppercase">
+                    CONTROLS &amp; FIRMWARE
+                  </div>
+                </div>
+
+                {/* Track 3 */}
+                <div className="bg-[#f4f3ef] border border-[#dfdad0] p-5 flex flex-col justify-between">
+                  <div>
+                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
+                      TRACK 03
+                    </span>
+                    <h4 className="font-heading font-bold text-lg text-[#111315] mb-2">
+                      Avionics &amp; Flight
+                    </h4>
+                    <p className="font-sans text-xs text-[#5a5852] leading-relaxed">
+                      Fixed-wing aerodynamic design, Pixhawk 6C / ArduPilot RTK mission planning, and 25km long-range RF telemetry links.
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#dfdad0] font-mono text-[10px] text-[#5a5852] uppercase">
+                    AEROSPACE SYSTEMS
+                  </div>
+                </div>
+
+                {/* Track 4 */}
+                <div className="bg-[#f4f3ef] border border-[#dfdad0] p-5 flex flex-col justify-between">
+                  <div>
+                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
+                      TRACK 04
+                    </span>
+                    <h4 className="font-heading font-bold text-lg text-[#111315] mb-2">
+                      Computer Vision &amp; SLAM
+                    </h4>
+                    <p className="font-sans text-xs text-[#5a5852] leading-relaxed">
+                      Edge AI on NVIDIA Jetson, ROS2 navigation, LiDAR point cloud registration, and real-time autonomous obstacle mapping.
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#dfdad0] font-mono text-[10px] text-[#5a5852] uppercase">
+                    AUTONOMOUS AI
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            {/* Poster Footer CTA */}
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-[#dfdad0]">
+              <div className="font-sans text-sm text-[#5a5852] max-w-xl leading-relaxed text-center sm:text-left">
+                Open to all dedicated engineering undergraduates at VNRVJIET. Candidates are evaluated on technical curiosity, hands-on commitment, and collaborative problem-solving.
+              </div>
+
+              {/* High-Contrast .btn-stamp Button */}
+              <Link
+                href="/cadre-intake"
+                className="btn-stamp w-full sm:w-auto text-center"
+              >
+                SUBMIT CANDIDACY DOSSIER →
+              </Link>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
     </section>
   );
 }
