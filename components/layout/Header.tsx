@@ -14,11 +14,11 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "HOME", href: "/", sectionId: "hero-scene" },
-  { label: "ROBOTS", href: "/arsenal", sectionId: "portals" },
-  { label: "TELEMETRY", href: "/telemetry", sectionId: "telemetry-section" },
-  { label: "TOURNAMENTS", href: "/arena", sectionId: "arena-section" },
+  { label: "ROBOTS", href: "/arsenal" },
+  { label: "TELEMETRY", href: "/telemetry" },
+  { label: "TOURNAMENTS", href: "/arena" },
   { label: "CADRE", href: "/#cadre", sectionId: "cadre" },
-  { label: "INTAKE", href: "/cadre-intake", sectionId: "intake-section" },
+  { label: "INTAKE", href: "/cadre-intake" },
 ];
 
 export default function Header() {
@@ -56,46 +56,32 @@ export default function Header() {
     checkViewport();
 
     const handleScroll = () => {
-      // Trigger condition based on actual hero boundary
       const hero = document.getElementById("hero-scene");
       if (hero) {
         const rect = hero.getBoundingClientRect();
-        // The 500vh hero sticky viewport unpins when rect.bottom <= window.innerHeight
-        // Transition into the left rail right as the hero completes
-        const pastHero = rect.bottom <= window.innerHeight + 80;
-        setIsRail(pastHero);
+        // Hysteresis threshold to prevent edge jitter
+        setIsRail((prev) => {
+          if (prev) {
+            return rect.bottom <= window.innerHeight + 130;
+          } else {
+            return rect.bottom <= window.innerHeight + 60;
+          }
+        });
       } else {
-        // On secondary routes with no hero, transition smoothly on scroll
         setIsRail(window.scrollY > 90);
       }
 
       // Active section detection on the homepage
       if (pathname === "/") {
-        const scrollBottom =
-          window.innerHeight + window.scrollY >=
-          document.documentElement.scrollHeight - 80;
-
-        if (scrollBottom) {
-          setActiveSection("INTAKE");
-          return;
-        }
-
-        const triggerLine = window.innerHeight * 0.42;
-        let current = "HOME";
-
-        for (const item of NAV_ITEMS) {
-          if (item.sectionId) {
-            const el = document.getElementById(item.sectionId);
-            if (el) {
-              const rect = el.getBoundingClientRect();
-              if (rect.top <= triggerLine && rect.bottom >= triggerLine) {
-                current = item.label;
-                break;
-              }
-            }
+        const cadreEl = document.getElementById("cadre");
+        if (cadreEl) {
+          const rect = cadreEl.getBoundingClientRect();
+          if (rect.top <= window.innerHeight * 0.5) {
+            setActiveSection("CADRE");
+            return;
           }
         }
-        setActiveSection(current);
+        setActiveSection("HOME");
       }
     };
 
@@ -109,7 +95,7 @@ export default function Header() {
     };
   }, [pathname]);
 
-  // Route-based active fallback for dedicated pages
+  // Route-based active indicator for dedicated pages
   const getIsActive = (item: NavItem) => {
     if (pathname === "/") {
       return activeSection === item.label;
@@ -137,36 +123,44 @@ export default function Header() {
   return (
     <>
       {/* =====================================================================
-          DESKTOP FLOATING NAVIGATION INTERFACE (>= 1024px)
-          State 1: Floating top capsule over hero
-          State 2: Transitioned vertical floating rail on left edge after hero
-          Zero conventional full-width headers or background strips
+          DESKTOP FLOATING & MORPHING NAVIGATION INTERFACE (>= 1024px)
+          State 1: Floating top capsule centered over hero (width ~770px)
+          State 2: Fluid spring transition to left vertical rail (width 136px)
+          Zero layout popping — GPU-accelerated spring interpolation with crossfade
           ===================================================================== */}
       <AnimatePresence>
         {isDesktop && (
-          <header
+          <motion.header
             data-testid="floating-nav-desktop"
-            style={{
+            initial={false}
+            animate={{
               top: isRail ? "50vh" : "24px",
               left: isRail ? "24px" : "50vw",
-              transform: isRail ? "translate(0, -50%)" : "translate(-50%, 0)",
-              transition: "top 0.45s cubic-bezier(0.16, 1, 0.3, 1), left 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease",
+              x: isRail ? 0 : "-50%",
+              y: isRail ? "-50%" : 0,
+              width: isRail ? 136 : 772,
+              height: isRail ? 356 : 46,
+              borderRadius: isRail ? 16 : 9999,
             }}
-            className={`fixed z-50 select-none ${
-              isHudVisible ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"
+            transition={{
+              type: "spring",
+              stiffness: 240,
+              damping: 26,
+              mass: 0.8,
+            }}
+            className={`fixed z-50 select-none overflow-hidden bg-[#0c0f12]/90 backdrop-blur-md border border-[#2c3238] shadow-[0_16px_40px_rgba(0,0,0,0.65)] ${
+              isHudVisible ? "opacity-100" : "opacity-0 pointer-events-none"
             }`}
           >
+            {/* -------------------------------------------------------------
+                HORIZONTAL PILL LAYOUT (Hero State)
+                ------------------------------------------------------------- */}
             <div
-              style={{
-                transition: "width 0.45s cubic-bezier(0.16, 1, 0.3, 1), padding 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
-              }}
-              className={`flex items-center border bg-[#0c0f12]/85 backdrop-blur-md shadow-[0_16px_40px_rgba(0,0,0,0.65)] ${
-                isRail
-                  ? "flex-col p-2.5 gap-2 rounded-2xl border-[#2c3238] w-[132px]"
-                  : "flex-row px-3.5 py-1.5 gap-3 rounded-full border-[#22262a]"
+              className={`absolute inset-0 flex items-center px-3.5 py-1.5 gap-3 transition-opacity duration-200 ${
+                isRail ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"
               }`}
             >
-              {/* Brand Anchor Monogram */}
+              {/* Brand Monogram */}
               <Link
                 href="/"
                 onClick={(e) => {
@@ -175,9 +169,7 @@ export default function Header() {
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }
                 }}
-                className={`group flex items-center transition-all ${
-                  isRail ? "flex-col gap-1 py-1 w-full text-center" : "gap-2.5 pr-1"
-                }`}
+                className="group flex items-center gap-2.5 pr-1 flex-shrink-0"
                 aria-label="AIRBOTS Home"
               >
                 <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#131619] border border-[#22262a] group-hover:border-[#e05638] transition-colors flex-shrink-0">
@@ -185,35 +177,21 @@ export default function Header() {
                     ▲
                   </span>
                 </div>
-                {!isRail ? (
-                  <div className="flex flex-col">
-                    <span className="font-heading font-black text-sm text-[#f0f2f5] tracking-tight leading-none group-hover:text-white transition-colors">
-                      AIRBOTS
-                    </span>
-                    <span className="font-mono text-[8px] text-[#9ca3af] tracking-[0.2em] uppercase mt-0.5">
-                      B-321
-                    </span>
-                  </div>
-                ) : (
-                  <span className="font-heading font-black text-[11px] text-[#f0f2f5] tracking-wider leading-none mt-0.5 group-hover:text-[#e05638] transition-colors">
+                <div className="flex flex-col">
+                  <span className="font-heading font-black text-sm text-[#f0f2f5] tracking-tight leading-none group-hover:text-white transition-colors">
                     AIRBOTS
                   </span>
-                )}
+                  <span className="font-mono text-[8px] text-[#9ca3af] tracking-[0.2em] uppercase mt-0.5">
+                    B-321
+                  </span>
+                </div>
               </Link>
 
-              {/* Subtle Hairline Divider */}
-              <div
-                className={`bg-[#22262a] flex-shrink-0 ${
-                  isRail ? "w-10 h-[1px] my-0.5" : "w-[1px] h-4 mx-0.5"
-                }`}
-              />
+              {/* Hairline Divider */}
+              <div className="bg-[#22262a] w-[1px] h-4 mx-0.5 flex-shrink-0" />
 
-              {/* Navigation Items (Row in Hero, Column in Rail) */}
-              <nav
-                className={`flex ${
-                  isRail ? "flex-col gap-1 w-full" : "flex-row items-center gap-1"
-                }`}
-              >
+              {/* Navigation Items (Row) */}
+              <nav className="flex flex-row items-center gap-1 flex-shrink-0">
                 {NAV_ITEMS.map((item) => {
                   const isActive = getIsActive(item);
                   return (
@@ -221,56 +199,112 @@ export default function Header() {
                       key={item.label}
                       href={item.href}
                       onClick={(e) => handleNavClick(e, item)}
-                      className={`font-mono text-[10px] tracking-[0.14em] uppercase transition-all rounded-lg flex items-center ${
-                        isRail
-                          ? "px-2.5 py-1.5 w-full justify-between"
-                          : "px-3 py-1.5 rounded-full"
-                      } ${
+                      className={`font-mono text-[10px] tracking-[0.14em] uppercase transition-all rounded-full px-3 py-1.5 flex items-center gap-1.5 ${
                         isActive
                           ? "text-[#f0f2f5] bg-white/[0.08] border border-[#3b424a] font-semibold shadow-sm"
                           : "text-[#9ca3af] hover:text-[#f0f2f5] hover:bg-white/[0.04] border border-transparent"
                       }`}
                     >
-                      <div className="flex items-center gap-1.5">
-                        {isActive && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#e05638] shadow-[0_0_8px_rgba(224,86,56,0.6)] flex-shrink-0" />
-                        )}
-                        <span className="truncate">{item.label}</span>
-                      </div>
+                      {isActive && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#e05638] shadow-[0_0_8px_rgba(224,86,56,0.6)] flex-shrink-0" />
+                      )}
+                      <span>{item.label}</span>
                     </Link>
                   );
                 })}
               </nav>
 
-              {/* Subtle Hairline Divider */}
-              <div
-                className={`bg-[#22262a] flex-shrink-0 ${
-                  isRail ? "w-10 h-[1px] my-0.5" : "w-[1px] h-4 mx-0.5"
-                }`}
-              />
+              {/* Hairline Divider */}
+              <div className="bg-[#22262a] w-[1px] h-4 mx-0.5 flex-shrink-0" />
 
-              {/* Action / Member Portal CTA */}
+              {/* Member Portal CTA */}
               <Link
                 href="/profile"
-                className={`font-mono text-[10px] font-semibold tracking-wider transition-all rounded-full flex items-center justify-center ${
-                  isRail
-                    ? "w-full py-1.5 px-2 bg-[#131619] hover:bg-[#181c20] text-[#f0f2f5] border border-[#2c3238] hover:border-[#e05638]"
-                    : "px-3.5 py-1.5 bg-[#131619] hover:bg-[#181c20] text-[#f0f2f5] border border-[#2c3238] hover:border-[#e05638]"
-                }`}
+                className="font-mono text-[10px] font-semibold tracking-wider transition-all rounded-full px-3.5 py-1.5 bg-[#131619] hover:bg-[#181c20] text-[#f0f2f5] border border-[#2c3238] hover:border-[#e05638] flex items-center flex-shrink-0"
                 aria-label="Access Member Portal"
               >
-                <span>{isRail ? "PORTAL" : "PORTAL"}</span>
+                <span>PORTAL</span>
                 <span className="ml-1 text-[#e05638]">→</span>
               </Link>
             </div>
-          </header>
+
+            {/* -------------------------------------------------------------
+                VERTICAL RAIL LAYOUT (Post-Hero State)
+                ------------------------------------------------------------- */}
+            <div
+              className={`absolute inset-0 flex flex-col items-center justify-between p-2.5 gap-1.5 transition-opacity duration-200 ${
+                isRail ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+              }`}
+            >
+              {/* Brand Monogram */}
+              <Link
+                href="/"
+                onClick={(e) => {
+                  if (pathname === "/") {
+                    e.preventDefault();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                  }
+                }}
+                className="group flex flex-col items-center gap-1 py-1 w-full text-center"
+                aria-label="AIRBOTS Home"
+              >
+                <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-[#131619] border border-[#22262a] group-hover:border-[#e05638] transition-colors">
+                  <span className="font-mono text-[11px] font-bold text-[#e05638]">
+                    ▲
+                  </span>
+                </div>
+                <span className="font-heading font-black text-[10px] text-[#f0f2f5] tracking-wider leading-none group-hover:text-[#e05638] transition-colors">
+                  AIRBOTS
+                </span>
+              </Link>
+
+              {/* Hairline Divider */}
+              <div className="bg-[#22262a] w-10 h-[1px] flex-shrink-0" />
+
+              {/* Navigation Items (Column) */}
+              <nav className="flex flex-col gap-1 w-full">
+                {NAV_ITEMS.map((item) => {
+                  const isActive = getIsActive(item);
+                  return (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={(e) => handleNavClick(e, item)}
+                      className={`font-mono text-[9px] tracking-[0.12em] uppercase transition-all rounded-md px-2 py-1 w-full flex items-center justify-between ${
+                        isActive
+                          ? "text-[#f0f2f5] bg-white/[0.08] border border-[#3b424a] font-semibold"
+                          : "text-[#9ca3af] hover:text-[#f0f2f5] hover:bg-white/[0.04] border border-transparent"
+                      }`}
+                    >
+                      <span className="truncate">{item.label}</span>
+                      {isActive && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#e05638] shadow-[0_0_8px_rgba(224,86,56,0.6)] flex-shrink-0" />
+                      )}
+                    </Link>
+                  );
+                })}
+              </nav>
+
+              {/* Hairline Divider */}
+              <div className="bg-[#22262a] w-10 h-[1px] flex-shrink-0" />
+
+              {/* Member Portal CTA */}
+              <Link
+                href="/profile"
+                className="w-full py-1 px-1.5 bg-[#131619] hover:bg-[#181c20] text-[#f0f2f5] border border-[#2c3238] hover:border-[#e05638] font-mono text-[9px] font-semibold tracking-wider rounded-md text-center flex items-center justify-center gap-1"
+                aria-label="Access Member Portal"
+              >
+                <span>PORTAL</span>
+                <span className="text-[#e05638]">→</span>
+              </Link>
+            </div>
+          </motion.header>
         )}
       </AnimatePresence>
 
       {/* =====================================================================
           MOBILE FLOATING NAVIGATION INTERFACE (< 1024px)
           Compact floating pill control over hero and page
-          Does NOT squish navigation into an unreadable vertical rail
           ===================================================================== */}
       {!isDesktop && (
         <header
@@ -301,122 +335,70 @@ export default function Header() {
               </span>
             </Link>
 
-            {/* Mobile Actions: Portal Pill + Toggle Button */}
-            <div className="flex items-center gap-2">
-              <Link
-                href="/profile"
-                className="font-mono text-[10px] font-semibold text-[#f0f2f5] px-2.5 py-1 rounded-full bg-[#131619] border border-[#22262a] flex items-center gap-1"
-              >
-                <span>PORTAL</span>
-                <span className="text-[#e05638]">→</span>
-              </Link>
+            {/* Mobile Active Section Tag */}
+            <span className="font-mono text-[10px] text-[#e05638] tracking-widest uppercase font-semibold">
+              {activeSection}
+            </span>
 
-              <button
-                type="button"
-                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="w-8 h-8 flex flex-col items-center justify-center gap-1 bg-[#131619] border border-[#22262a] text-[#f0f2f5] rounded-full transition-colors"
-                aria-label="Toggle Navigation Menu"
-              >
-                <span
-                  className={`w-4 h-[1.5px] bg-current transition-transform duration-200 ${
-                    mobileMenuOpen ? "rotate-45 translate-y-[3.5px]" : ""
-                  }`}
-                />
-                <span
-                  className={`w-4 h-[1.5px] bg-current transition-opacity duration-200 ${
-                    mobileMenuOpen ? "opacity-0" : ""
-                  }`}
-                />
-                <span
-                  className={`w-4 h-[1.5px] bg-current transition-transform duration-200 ${
-                    mobileMenuOpen ? "-rotate-45 -translate-y-[3.5px]" : ""
-                  }`}
-                />
-              </button>
-            </div>
-          </div>
-        </header>
-      )}
-
-      {/* =====================================================================
-          MOBILE DRAWER SLIDE-OVER OVERLAY
-          ===================================================================== */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <>
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm lg:hidden"
-            />
-
-            <motion.div
-              initial={{ opacity: 0, x: "100%" }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: "100%" }}
-              transition={{ duration: 0.22, ease: "easeOut" }}
-              className="fixed inset-y-0 right-0 z-50 w-full sm:w-80 bg-[#111417] border-l border-[#22262a] flex flex-col justify-between pt-6 pb-8 px-6 lg:hidden shadow-2xl"
+            {/* Drawer Toggle Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="flex items-center justify-center w-8 h-8 rounded-full bg-[#131619] border border-[#22262a] text-[#f0f2f5] hover:border-[#e05638] transition-colors"
+              aria-label="Toggle navigation drawer"
             >
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between pb-4 border-b border-[#22262a]">
-                  <span className="font-mono text-[10px] text-[#9ca3af] tracking-[0.2em] uppercase">
-                    NAVIGATION MENU
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="w-8 h-8 rounded-md bg-[#0b0d0e] border border-[#22262a] text-[#9ca3af] hover:text-[#f0f2f5] flex items-center justify-center text-sm font-mono"
-                    aria-label="Close menu"
-                  >
-                    ✕
-                  </button>
-                </div>
+              <span className="text-sm font-mono">{mobileMenuOpen ? "✕" : "☰"}</span>
+            </button>
+          </div>
 
-                <nav className="flex flex-col">
-                  {NAV_ITEMS.map((item) => {
-                    const isActive = getIsActive(item);
-                    return (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        onClick={(e) => {
-                          setMobileMenuOpen(false);
-                          handleNavClick(e, item);
-                        }}
-                        className={`font-mono text-xs tracking-wider uppercase flex items-center justify-between py-3.5 border-b border-[#22262a] transition-colors ${
-                          isActive
-                            ? "text-[#e05638] font-bold"
-                            : "text-[#f0f2f5] hover:text-[#e05638]"
-                        }`}
-                      >
-                        <span>{item.label}</span>
-                        {isActive && (
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" />
-                        )}
-                      </Link>
-                    );
-                  })}
-                </nav>
-              </div>
+          {/* Mobile Drawer Overlay */}
+          <AnimatePresence>
+            {mobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+                className="mt-2 w-full max-w-md mx-auto rounded-2xl bg-[#0c0f12]/95 backdrop-blur-xl border border-[#2c3238] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col gap-2"
+              >
+                {NAV_ITEMS.map((item) => {
+                  const isActive = getIsActive(item);
+                  return (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      onClick={(e) => {
+                        handleNavClick(e, item);
+                        setMobileMenuOpen(false);
+                      }}
+                      className={`font-mono text-xs tracking-wider uppercase py-2.5 px-3 rounded-lg flex items-center justify-between ${
+                        isActive
+                          ? "bg-white/[0.08] text-[#f0f2f5] font-semibold border border-[#3b424a]"
+                          : "text-[#9ca3af] hover:text-[#f0f2f5] hover:bg-white/[0.04]"
+                      }`}
+                    >
+                      <span>{item.label}</span>
+                      {isActive && (
+                        <span className="w-2 h-2 rounded-full bg-[#e05638]" />
+                      )}
+                    </Link>
+                  );
+                })}
 
-              <div className="pt-6 border-t border-[#22262a] flex flex-col gap-3">
+                <div className="border-t border-[#22262a] my-1" />
+
                 <Link
                   href="/profile"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="clean-btn-primary w-full text-center py-2.5 text-xs font-mono font-semibold"
+                  className="font-mono text-xs font-semibold tracking-wider text-center py-2.5 bg-[#e05638] hover:bg-[#ff6432] text-white rounded-lg transition-colors flex items-center justify-center gap-1.5"
                 >
-                  MEMBER PORTAL →
+                  <span>MEMBER ACCESS PORTAL</span>
+                  <span>→</span>
                 </Link>
-                <p className="font-mono text-[9px] text-[#9ca3af] text-center tracking-widest uppercase">
-                  AIRBOTS · ROOM B-321 VNRVJIET
-                </p>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </header>
+      )}
     </>
   );
 }

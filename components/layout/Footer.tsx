@@ -48,8 +48,8 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="w-full bg-[#0b0d0e] pt-20 pb-12 relative overflow-hidden border-t border-[#22262a] z-20 select-none">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12 flex flex-col gap-16">
+    <footer className="w-full bg-[#080e10]/92 backdrop-blur-md pt-20 pb-12 relative overflow-hidden border-t border-[#22262a] z-20 select-none">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12 lg:pl-48 lg:pr-12 xl:pl-56 xl:pr-16 flex flex-col gap-16">
         
         {/* Top Institutional Header Band */}
         <div className="flex flex-col md:flex-row md:items-end justify-between pb-12 border-b border-[#22262a] gap-8">

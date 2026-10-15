@@ -124,6 +124,8 @@ import CustomCursor from "@/components/layout/CustomCursor";
 import GlobalCinematicBackground from "@/components/layout/GlobalCinematicBackground";
 import { HudProvider } from "@/components/context/HudContext";
 import HudVisibilityToggle from "@/components/ui/HudVisibilityToggle";
+import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -132,12 +134,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${ronzino.variable} ${blackbird.variable} ${spaceMono.variable} ${ibmPlexMono.variable} ${bebasNeue.variable} ${spaceGrotesk.variable}`}>
       <body className="text-[#f0f2f5] font-sans antialiased min-h-screen bg-[#0b0d0e] selection:bg-[#e05638] selection:text-[#f0f2f5]">
-        <HudProvider>
-          <GlobalCinematicBackground />
-          <CinematicTexture />
-          <CustomCursor />
-          {children}
-        </HudProvider>
+        <SmoothScrollProvider>
+          <HudProvider>
+            <GlobalCinematicBackground />
+            <CinematicTexture />
+            <CustomCursor />
+            {children}
+          </HudProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

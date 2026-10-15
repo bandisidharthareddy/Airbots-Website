@@ -123,9 +123,10 @@ export default function Cadre() {
     <section id="cadre" className="w-full relative z-30 select-none">
       
       {/* =====================================================================
-          PART 1: THE DIRECTORATE (DARK ARCHITECTURAL #0b0d0e)
+          PART 1: THE DIRECTORATE (TRANSLUCENT CONTINUOUS BACKGROUND)
+          Left gutter lg:pl-48 xl:pl-56 guarantees ZERO text behind left rail
           ===================================================================== */}
-      <div className="w-full bg-[#0b0d0e] py-20 sm:py-28 px-4 sm:px-8 md:px-12 border-b border-[#22262a]">
+      <div className="w-full bg-[#080e10]/84 backdrop-blur-md py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:pl-48 lg:pr-12 xl:pl-56 xl:pr-16 border-t border-b border-[#22262a]">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-16 sm:gap-24">
           
           {/* Section Eyebrow & Headline */}
@@ -321,29 +322,30 @@ export default function Cadre() {
       </div>
 
       {/* =====================================================================
-          PART 2: RECRUITMENT INTAKE (DELIBERATE RHYTHMIC SHIFT TO WARM IVORY PAPER #f4f3ef)
+          PART 2: RECRUITMENT INTAKE (TRANSLUCENT CONTINUOUS BACKGROUND)
+          Left gutter lg:pl-48 xl:pl-56 guarantees ZERO text behind left rail
           ===================================================================== */}
-      <div id="intake-section" className="w-full bg-[#f4f3ef] text-[#111315] py-20 px-4 sm:px-8 md:px-12 border-t border-[#dfdad0]">
+      <div id="intake-section" className="w-full bg-[#080e10]/90 backdrop-blur-md text-[#f0f2f5] py-20 px-4 sm:px-8 md:px-12 lg:pl-48 lg:pr-12 xl:pl-56 xl:pr-16 border-t border-[#22262a]">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-10">
           
-          {/* Constructivist Poster Banner on #ebe8e1 with #dfdad0 Border */}
-          <div className="bg-[#ebe8e1] border border-[#dfdad0] p-8 sm:p-12 md:p-14 shadow-sm flex flex-col justify-between gap-10">
+          {/* Constructivist Poster Banner on Dark Translucent Surface */}
+          <div className="bg-[#121518]/92 border border-[#2c3238] p-8 sm:p-12 md:p-14 shadow-2xl flex flex-col justify-between gap-10 rounded-xl">
             
             {/* Poster Header */}
-            <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-8 border-b border-[#dfdad0]">
+            <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-8 border-b border-[#22262a]">
               <div>
                 <div className="flex items-center gap-2 mb-3">
                   <span className="w-2.5 h-2.5 bg-[#e05638]" />
-                  <span className="font-mono text-xs text-[#5a5852] uppercase tracking-[0.2em] font-bold">
+                  <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-[0.2em] font-bold">
                     VNRVJIET HARDWARE FOUNDRY // CANDIDACY DOSSIER
                   </span>
                 </div>
-                <h3 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-[#111315] tracking-tight leading-tight">
+                <h3 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-[#f0f2f5] tracking-tight leading-tight">
                   JOIN THE FOUNDRY · ROOM B-321 INTAKE ACTIVE
                 </h3>
               </div>
-              <div className="flex flex-col items-start md:items-end font-mono text-xs text-[#5a5852]">
-                <span className="px-3 py-1 bg-[#f4f3ef] border border-[#dfdad0] font-bold text-[#111315] uppercase tracking-wider">
+              <div className="flex flex-col items-start md:items-end font-mono text-xs text-[#9ca3af]">
+                <span className="px-3 py-1 bg-[#181c20] border border-[#2c3238] font-bold text-[#f0f2f5] uppercase tracking-wider rounded">
                   COHORT &apos;26 ROLLING INTAKE
                 </span>
                 <span className="mt-1">LAB BADGE CLEARANCE REQUIRED</span>
@@ -352,80 +354,80 @@ export default function Cadre() {
 
             {/* 4 Specialized Engineering Tracks */}
             <div>
-              <span className="font-mono text-xs text-[#5a5852] uppercase tracking-[0.16em] block mb-4 font-bold">
+              <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-[0.16em] block mb-4 font-bold">
                 OPEN SPECIALIZED DISCIPLINES &amp; WORKSTREAMS:
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 
                 {/* Track 1 */}
-                <div className="bg-[#f4f3ef] border border-[#dfdad0] p-5 flex flex-col justify-between">
+                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
                   <div>
                     <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
                       TRACK 01
                     </span>
-                    <h4 className="font-heading font-bold text-lg text-[#111315] mb-2">
+                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
                       Mechanical Dynamics
                     </h4>
-                    <p className="font-sans text-xs text-[#5a5852] leading-relaxed">
+                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
                       SolidWorks FEA modeling, 5-axis CNC machining, Hardox 500 armor welding, and high-impact torsional kinetic analysis.
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#dfdad0] font-mono text-[10px] text-[#5a5852] uppercase">
+                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
                     HARDWARE FABRICATION
                   </div>
                 </div>
 
                 {/* Track 2 */}
-                <div className="bg-[#f4f3ef] border border-[#dfdad0] p-5 flex flex-col justify-between">
+                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
                   <div>
                     <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
                       TRACK 02
                     </span>
-                    <h4 className="font-heading font-bold text-lg text-[#111315] mb-2">
+                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
                       Embedded Firmware
                     </h4>
-                    <p className="font-sans text-xs text-[#5a5852] leading-relaxed">
+                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
                       Bare-metal C/C++, 400Hz discrete PID state estimation, low-jitter timer interrupts, and STM32/ATmega hardware peripherals.
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#dfdad0] font-mono text-[10px] text-[#5a5852] uppercase">
+                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
                     CONTROLS &amp; FIRMWARE
                   </div>
                 </div>
 
                 {/* Track 3 */}
-                <div className="bg-[#f4f3ef] border border-[#dfdad0] p-5 flex flex-col justify-between">
+                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
                   <div>
                     <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
                       TRACK 03
                     </span>
-                    <h4 className="font-heading font-bold text-lg text-[#111315] mb-2">
+                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
                       Avionics &amp; Flight
                     </h4>
-                    <p className="font-sans text-xs text-[#5a5852] leading-relaxed">
+                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
                       Fixed-wing aerodynamic design, Pixhawk 6C / ArduPilot RTK mission planning, and 25km long-range RF telemetry links.
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#dfdad0] font-mono text-[10px] text-[#5a5852] uppercase">
+                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
                     AEROSPACE SYSTEMS
                   </div>
                 </div>
 
                 {/* Track 4 */}
-                <div className="bg-[#f4f3ef] border border-[#dfdad0] p-5 flex flex-col justify-between">
+                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
                   <div>
                     <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
                       TRACK 04
                     </span>
-                    <h4 className="font-heading font-bold text-lg text-[#111315] mb-2">
+                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
                       Computer Vision &amp; SLAM
                     </h4>
-                    <p className="font-sans text-xs text-[#5a5852] leading-relaxed">
+                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
                       Edge AI on NVIDIA Jetson, ROS2 navigation, LiDAR point cloud registration, and real-time autonomous obstacle mapping.
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-[#dfdad0] font-mono text-[10px] text-[#5a5852] uppercase">
+                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
                     AUTONOMOUS AI
                   </div>
                 </div>
@@ -434,17 +436,18 @@ export default function Cadre() {
             </div>
 
             {/* Poster Footer CTA */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-[#dfdad0]">
-              <div className="font-sans text-sm text-[#5a5852] max-w-xl leading-relaxed text-center sm:text-left">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-[#22262a]">
+              <div className="font-sans text-sm text-[#9ca3af] max-w-xl leading-relaxed text-center sm:text-left">
                 Open to all dedicated engineering undergraduates at VNRVJIET. Candidates are evaluated on technical curiosity, hands-on commitment, and collaborative problem-solving.
               </div>
 
-              {/* High-Contrast .btn-stamp Button */}
+              {/* High-Contrast Actuator Button */}
               <Link
                 href="/cadre-intake"
-                className="btn-stamp w-full sm:w-auto text-center"
+                className="btn-actuator w-full sm:w-auto text-center font-mono text-xs tracking-wider"
               >
-                SUBMIT CANDIDACY DOSSIER →
+                <span>SUBMIT CANDIDACY DOSSIER</span>
+                <span className="text-[#e05638]">→</span>
               </Link>
             </div>
 
