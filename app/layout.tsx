@@ -1,54 +1,139 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { Space_Mono, IBM_Plex_Mono, Bebas_Neue, Inter } from "next/font/google";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
-import CustomCursor from "@/components/CustomCursor";
-import { ThemeProvider } from "next-themes";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const ronzino = localFont({
+  src: [
+    {
+      path: "../public/fonts/ronzino/Ronzino-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/ronzino/Ronzino-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/ronzino/Ronzino-Bold.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/ronzino/Ronzino-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/ronzino/Ronzino-Bold.woff2",
+      weight: "800",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/ronzino/Ronzino-Bold.woff2",
+      weight: "900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-ronzino",
+  display: "swap",
+});
+
+const blackbird = localFont({
+  src: [
+    {
+      path: "../public/fonts/blackbird/projekt-blackbird.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/blackbird/projekt-blackbird.otf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/blackbird/projekt-blackbird.otf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/blackbird/projekt-blackbird.otf",
+      weight: "800",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/blackbird/projekt-blackbird.otf",
+      weight: "900",
+      style: "normal",
+    },
+  ],
+  variable: "--font-blackbird",
+  display: "swap",
+});
+
+const spaceMono = Space_Mono({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  variable: "--font-space-mono",
+  display: "swap",
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-ibm-plex",
+  display: "swap",
+});
+
+const bebasNeue = Bebas_Neue({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-bebas-neue",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
+  themeColor: "#0b0d0e",
 };
 
 export const metadata: Metadata = {
-  title: "AIRBOTS // HARDWARE FOUNDRY & PROVING GROUND",
-  description:
-    "Competitive robotics research & combat engineering division. Department of Electronics & Instrumentation Engineering (EIE), VNRVJIET. Uncompromising hardware architecture, deterministic motion control, and high-energy impact kinetics.",
-  icons: {
-    icon: "/logo.svg",
-  },
+  title: "AIRBOTS | Hardware Foundry & Robotics Division | Room B-321 VNRVJIET",
+  description: "Official Competitive Robotics and Hardware Foundry of VNRVJIET. Room B-321. Precision kinematics, discrete PID loops, high-energy kinetic impact systems, and UAV aerospace engineering.",
+  keywords: ["AIRBOTS", "VNRVJIET", "Robotics", "Room B-321", "Hardox 500", "RC Trainer", "Robo Arena 2.0", "EIE"],
+  authors: [{ name: "AIRBOTS Varsity Division" }],
 };
 
+import CinematicTexture from "@/components/layout/CinematicTexture";
+import CustomCursor from "@/components/layout/CustomCursor";
+import GlobalCinematicBackground from "@/components/layout/GlobalCinematicBackground";
+import { HudProvider } from "@/components/context/HudContext";
+import HudVisibilityToggle from "@/components/ui/HudVisibilityToggle";
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin=""
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Space+Grotesk:wght@500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body className="bg-[var(--bg)] text-[var(--text)] font-body selection:bg-[var(--text)] selection:text-[var(--bg)] min-h-screen antialiased relative">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
-          {/* Global Noise Overlay */}
-          <div
-            aria-hidden="true"
-            className="fixed inset-0 pointer-events-none z-50 opacity-[0.04] bg-noise"
-          />
+    <html lang="en" className={`${inter.variable} ${ronzino.variable} ${blackbird.variable} ${spaceMono.variable} ${ibmPlexMono.variable} ${bebasNeue.variable}`}>
+      <body className="text-[#f0f2f5] font-sans antialiased min-h-screen bg-[#0b0d0e] selection:bg-[#e05638] selection:text-[#f0f2f5]">
+        <HudProvider>
+          <GlobalCinematicBackground />
+          <CinematicTexture />
           <CustomCursor />
-          <SmoothScroll>{children}</SmoothScroll>
-        </ThemeProvider>
+          {children}
+        </HudProvider>
       </body>
     </html>
   );
 }
+
