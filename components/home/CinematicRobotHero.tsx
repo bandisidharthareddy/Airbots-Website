@@ -550,8 +550,8 @@ export default function CinematicRobotHero() {
           className="absolute inset-0 pointer-events-none z-30 opacity-20 mix-blend-overlay bg-[radial-gradient(#fff0c6_0.8px,transparent_0.8px)] [background-size:16px_16px]"
         />
 
-        {/* Top spacer for vertical balance beneath global nav */}
-        <div className="relative z-40 w-full pt-20 sm:pt-24 px-6 sm:px-12 pointer-events-none" />
+        {/* Subtle breathing room for floating navigation */}
+        <div className="relative z-40 w-full pt-8 sm:pt-10 px-6 sm:px-12 pointer-events-none" />
 
         {/* ================================================================= */}
         {/* LAYER 7: ART-DIRECTED TYPOGRAPHY (ANCHORED IN LEFT NEGATIVE SPACE) */}

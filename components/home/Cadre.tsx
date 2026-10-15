@@ -323,7 +323,7 @@ export default function Cadre() {
       {/* =====================================================================
           PART 2: RECRUITMENT INTAKE (DELIBERATE RHYTHMIC SHIFT TO WARM IVORY PAPER #f4f3ef)
           ===================================================================== */}
-      <div className="w-full bg-[#f4f3ef] text-[#111315] py-20 px-4 sm:px-8 md:px-12 border-t border-[#dfdad0]">
+      <div id="intake-section" className="w-full bg-[#f4f3ef] text-[#111315] py-20 px-4 sm:px-8 md:px-12 border-t border-[#dfdad0]">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-10">
           
           {/* Constructivist Poster Banner on #ebe8e1 with #dfdad0 Border */}

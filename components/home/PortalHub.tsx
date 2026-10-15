@@ -295,7 +295,7 @@ export default function PortalHub() {
       {/* =====================================================================
           SECTION 2: TELEMETRY CORE (DELIBERATE RHYTHMIC SHIFT TO WARM IVORY PAPER #f4f3ef)
           ===================================================================== */}
-      <div className="w-full bg-[#f4f3ef] text-[#111315] py-20 px-4 sm:px-8 md:px-12 border-y border-[#dfdad0]">
+      <div id="telemetry-section" className="w-full bg-[#f4f3ef] text-[#111315] py-20 px-4 sm:px-8 md:px-12 border-y border-[#dfdad0]">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-14">
           
           {/* IEEE Journal Paper Header */}
@@ -487,7 +487,7 @@ ISR(TIMER1_COMPA_vect) {
       {/* =====================================================================
           SECTION 3: CHAMPIONSHIP CHRONICLE (RETURN TO DEEP CHARCOAL #0b0d0e)
           ===================================================================== */}
-      <div className="w-full bg-[#0b0d0e] py-20 sm:py-28 px-4 sm:px-8 md:px-12 border-b border-[#22262a]">
+      <div id="arena-section" className="w-full bg-[#0b0d0e] py-20 sm:py-28 px-4 sm:px-8 md:px-12 border-b border-[#22262a]">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-12">
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-[#22262a] gap-4">
