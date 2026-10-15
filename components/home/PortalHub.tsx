@@ -2,368 +2,363 @@
 
 import React from "react";
 import Link from "next/link";
-import { TiltCard } from "@/components/unlumen-ui/tilt-card";
 
 export default function PortalHub() {
   return (
-    <section id="portals" className="w-full relative z-30 bg-transparent py-16 sm:py-24 px-4 sm:px-8 md:px-12 border-b border-[#8bd7d2]/15">
-      <div className="max-w-[1440px] mx-auto">
+    <section id="portals" className="w-full relative z-30 bg-[#0b0d0e] py-20 sm:py-28 px-4 sm:px-8 md:px-12 border-b border-[#22262a]">
+      <div className="max-w-[1440px] mx-auto flex flex-col gap-16 sm:gap-24">
         
-        {/* SECTION HEADER */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16 border-b border-[#8bd7d2]/15 pb-8">
+        {/* a) SECTION HEADER & EYEBROW */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#22262a]">
           <div>
             <div className="flex items-center gap-2.5 mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#ff8d51]" />
-              <span className="font-mono text-[10px] tracking-[0.25em] text-[#8bd7d2] uppercase font-semibold">
-                LAB DIRECTORY • THREE DISCIPLINES
+              <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" />
+              <span className="font-mono text-xs tracking-[0.2em] text-[#9ca3af] uppercase font-semibold">
+                01 · ENGINEERING DISCIPLINES & FLEET
               </span>
             </div>
-            <h2 className="font-heading font-bold text-3xl sm:text-5xl md:text-6xl text-white tracking-tight">
-              Explore Our Work
+            <h2 className="font-heading font-bold text-3xl sm:text-5xl md:text-6xl text-[#f0f2f5] tracking-tight">
+              The Robotics Laboratory
             </h2>
           </div>
-          <p className="font-mono text-xs sm:text-sm text-[#fff0c6]/75 max-w-md leading-relaxed tracking-wide">
-            Direct access to our physical robot platforms, discrete PID firmware telemetry, and collegiate national tournament records.
+          <p className="font-sans text-sm text-[#9ca3af] max-w-md leading-relaxed">
+            Direct access to our physical robot platforms, discrete 400Hz telemetry loops, and collegiate championship records engineered at VNRVJIET.
           </p>
         </div>
 
-        {/* ASYMMETRIC STAGGERED LAYOUT */}
-        <div className="flex flex-col gap-8">
-          
-          {/* ROW 1: ASYMMETRIC SPLIT */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
-            {/* SECTOR 01: OUR ROBOTS (DOMINANT 65% / 8 COLS) */}
-            <div className="lg:col-span-8 clean-card p-6 sm:p-8 md:p-10 flex flex-col justify-between min-h-[500px]">
-              <div>
-                {/* Sector Header Tag */}
-                <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#8bd7d2]/15">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-[#ff8d51] font-bold">SECTOR 01</span>
-                    <span className="text-[#8bd7d2]/30 font-mono text-xs">/</span>
-                    <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.2em] text-[#8bd7d2] uppercase font-medium">
-                      FLEET SPECIFICATIONS & CAD
-                    </span>
-                  </div>
-                  <span className="px-2.5 py-1 rounded bg-[#32a0a1]/15 border border-[#32a0a1]/30 font-mono text-[10px] text-[#8bd7d2]">
-                    HARDWARE
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                  {/* Left: Dynamic Imagery */}
-                  <div className="md:col-span-5 relative h-56 sm:h-64 rounded-lg border border-[#8bd7d2]/20 overflow-hidden bg-[#0c1618]">
-                    <img
-                      src="/assets/combat_robot.jpg"
-                      alt="Combat Bot Fleet"
-                      className="w-full h-full object-cover filter contrast-110 brightness-95 hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute top-2 left-2 px-2.5 py-1 bg-[#0c1618]/90 text-[10px] font-mono text-[#fff0c6] border border-[#8bd7d2]/30 rounded uppercase font-semibold">
-                      HARDOX 500 • 60KG
-                    </div>
-                  </div>
-
-                  {/* Right: Technical Specifications */}
-                  <div className="md:col-span-7 flex flex-col justify-center">
-                    <h3 className="font-heading font-bold text-2xl sm:text-3xl text-white mb-2 tracking-tight">
-                      Our Robots
-                    </h3>
-                    <p className="font-mono text-xs text-[#fff0c6]/75 leading-relaxed mb-6">
-                      Engineering specifications for our 4 varsity platforms: 60kg Hardox combat bot, fixed-wing aerospace drone, 3.2m/s line tracer, and planetary rover.
-                    </p>
-
-                    <div className="grid grid-cols-2 gap-2.5 text-[11px] font-mono">
-                      <div className="p-3 rounded bg-[#0c1618] border border-[#8bd7d2]/15">
-                        <span className="text-[#8bd7d2]/70 block text-[9px] uppercase tracking-wider">ROTOR SPEED</span>
-                        <span className="text-[#fff0c6] font-bold text-sm">6,000 RPM</span>
-                      </div>
-                      <div className="p-3 rounded bg-[#0c1618] border border-[#8bd7d2]/15">
-                        <span className="text-[#8bd7d2]/70 block text-[9px] uppercase tracking-wider">UAV WINGSPAN</span>
-                        <span className="text-[#fff0c6] font-bold text-sm">116 CM</span>
-                      </div>
-                      <div className="p-3 rounded bg-[#0c1618] border border-[#8bd7d2]/15">
-                        <span className="text-[#8bd7d2]/70 block text-[9px] uppercase tracking-wider">TRACK SPEED</span>
-                        <span className="text-[#fff0c6] font-bold text-sm">3.2 M/S</span>
-                      </div>
-                      <div className="p-3 rounded bg-[#0c1618] border border-[#8bd7d2]/15">
-                        <span className="text-[#8bd7d2]/70 block text-[9px] uppercase tracking-wider">PAYLOAD</span>
-                        <span className="text-[#fff0c6] font-bold text-sm">6.8 KG</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Action Button */}
-              <div className="pt-8 mt-8 border-t border-[#8bd7d2]/15 flex justify-end">
-                <Link
-                  href="/arsenal"
-                  className="clean-btn-secondary px-6 py-3 font-mono text-xs tracking-[0.16em] uppercase font-bold rounded-lg"
-                >
-                  VIEW FULL FLEET SPECS →
-                </Link>
-              </div>
-            </div>
-
-            {/* SECTOR 02: LIVE TELEMETRY (OFFSET 35% / 4 COLS) */}
-            <div className="lg:col-span-4 clean-card p-6 sm:p-8 flex flex-col justify-between min-h-[500px]">
-              <div>
-                {/* Sector Header Tag */}
-                <div className="flex items-center justify-between pb-4 mb-6 border-b border-[#8bd7d2]/15">
-                  <div className="flex items-center gap-3">
-                    <span className="font-mono text-xs text-[#ff8d51] font-bold">SECTOR 02</span>
-                    <span className="text-[#8bd7d2]/30 font-mono text-xs">/</span>
-                    <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.2em] text-[#8bd7d2] uppercase font-medium">
-                      CONTROL LOOPS
-                    </span>
-                  </div>
-                  <span className="px-2.5 py-1 rounded bg-[#ff8d51]/15 border border-[#ff8d51]/30 font-mono text-[10px] text-[#ff8d51]">
-                    REAL-TIME
-                  </span>
-                </div>
-
-                <h3 className="font-heading font-bold text-2xl sm:text-3xl text-white mb-2 tracking-tight">
-                  Live Telemetry
-                </h3>
-                <p className="font-mono text-xs text-[#fff0c6]/75 leading-relaxed mb-6">
-                  Interactive 400Hz discrete control loop simulator. Adjust real-time Kp, Ki, and Kd PID gains to monitor motor settling times and UART sensor response.
-                </p>
-
-                {/* Simulation Info Box */}
-                <div className="p-4 rounded-lg bg-[#0c1618] border border-[#8bd7d2]/15 mb-6 font-mono text-xs flex flex-col gap-2.5">
-                  <div className="flex items-center justify-between text-[10px] text-[#8bd7d2]/80 tracking-wider">
-                    <span>ISR FREQUENCY</span>
-                    <span className="text-[#ff8d51] font-bold">400 HZ DMA</span>
-                  </div>
-                  <div className="flex items-center justify-between text-[10px] text-[#8bd7d2]/80 tracking-wider">
-                    <span>ADC RESOLUTION</span>
-                    <span className="text-[#fff0c6]">10-BIT / 1024 TICKS</span>
-                  </div>
-                  <div className="flex items-center justify-between text-[10px] text-[#8bd7d2]/80 tracking-wider">
-                    <span>RESPONSE TIME</span>
-                    <span className="text-[#fff0c6]">&lt; 12 MS</span>
-                  </div>
-                  <div className="flex items-center justify-between text-[10px] text-[#8bd7d2]/80 tracking-wider">
-                    <span>DEFAULT GAINS</span>
-                    <span className="text-[#8bd7d2]">P:1.82 I:0.04 D:0.42</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Action Button */}
-              <div className="pt-6 border-t border-[#8bd7d2]/15 flex justify-end">
-                <Link
-                  href="/telemetry"
-                  className="w-full clean-btn-secondary py-3 text-center font-mono text-xs tracking-[0.16em] uppercase font-bold rounded-lg"
-                >
-                  LAUNCH PID SIMULATOR →
-                </Link>
-              </div>
-            </div>
-
+        {/* b) FEATURED PLATFORM EDITORIAL SPREAD (Asymmetric 7/5 grid) */}
+        <div className="flex flex-col gap-4">
+          <div className="flex items-center justify-between pb-3 border-b border-[#22262a]">
+            <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-wider">
+              FEATURED PLATFORM · COMBAT ARCHITECTURE
+            </span>
+            <span className="font-mono text-xs text-[#e05638] uppercase tracking-wider font-semibold">
+              NATIONAL HEAVYWEIGHT
+            </span>
           </div>
 
-          {/* INTERACTIVE 3D TILT FLEET SHOWCASE */}
-          <div className="flex flex-col gap-5 pt-4">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#8bd7d2]/15 gap-2">
-              <div className="flex items-center gap-3">
-                <span className="w-2 h-2 rounded-full bg-[#ff8d51]" />
-                <span className="font-mono text-[10px] sm:text-xs tracking-[0.25em] text-[#8bd7d2] uppercase font-bold">
-                  FOUNDRY HARDWARE FLEET
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Left: Full-bleed image presentation with subtle technical overlay tags (7 cols) */}
+            <div className="lg:col-span-7 bg-[#131619] border border-[#22262a] rounded-xl overflow-hidden relative min-h-[380px] sm:min-h-[460px] flex items-center justify-center">
+              <img
+                src="/assets/combat_robot.jpg"
+                alt="Titan-60 Combat Battlebot"
+                className="w-full h-full object-cover filter contrast-[1.05] brightness-[0.95]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d0e]/80 via-transparent to-transparent pointer-events-none" />
+              
+              {/* Subtle technical overlay tags */}
+              <div className="absolute top-4 left-4 flex flex-wrap gap-2">
+                <span className="px-3 py-1 bg-[#131619]/90 backdrop-blur-md border border-[#22262a] rounded text-[11px] font-mono text-[#f0f2f5] tracking-wider uppercase font-semibold">
+                  HARDOX 500 TITANIUM CHASSIS
+                </span>
+                <span className="px-3 py-1 bg-[#131619]/90 backdrop-blur-md border border-[#22262a] rounded text-[11px] font-mono text-[#e05638] tracking-wider uppercase font-semibold">
+                  60.0 KG COMBAT WEIGHT
                 </span>
               </div>
+
+              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-[#9ca3af]">
+                <span>HEAVYWEIGHT CLASS B-60</span>
+                <span>CHASSIS REV 4.2</span>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              <TiltCard
-                title="Titan-60 Drum Spinner"
-                description="60kg Heavyweight battlebot with 6,500 RPM tungsten weapon drum and Hardox 500 armor."
-                price="60 KG"
-                badgeLabel="COMBAT"
-                badgeVariant="warning"
-                imageSrc="/assets/combat_robot.jpg"
-                imageAlt="Titan-60 Combat Battlebot"
-                href="/arsenal"
-                className="h-64 sm:h-72"
-              >
-                <div className="flex items-center gap-2 text-[10px] text-[#8bd7d2] mt-3">
-                  <span className="font-semibold text-white">6,500 RPM</span>
-                  <span>•</span>
-                  <span>HARDOX 500</span>
+            {/* Right: Unboxed tabular specification index (5 cols) */}
+            <div className="lg:col-span-5 bg-[#131619] border border-[#22262a] rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+              <div>
+                <div className="mb-6">
+                  <div className="font-mono text-xs text-[#9ca3af] uppercase tracking-wider mb-2">
+                    DRUM SPINNER // SPEC INDEX
+                  </div>
+                  <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#f0f2f5] tracking-tight">
+                    Titan-60 Drum Spinner
+                  </h3>
+                  <p className="font-sans text-sm text-[#9ca3af] leading-relaxed mt-2">
+                    Engineered for maximum kinetic impact in national collegiate heavyweight combat. Built around a solid CNC-milled Hardox 500 armor shell with inverted brushless drive modules.
+                  </p>
                 </div>
-              </TiltCard>
 
-              <TiltCard
-                title="Aero-116 Fixed-Wing"
-                description="Autonomous aerial reconnaissance aircraft with ArduPilot RTK telemetry & 25km radio link."
-                price="116 CM"
-                badgeLabel="UAV"
-                badgeVariant="success"
-                imageSrc="/assets/aerospace_drone.jpg"
-                imageAlt="Aero-116 Fixed-Wing Drone"
-                href="/arsenal"
-                className="h-64 sm:h-72"
-              >
-                <div className="flex items-center gap-2 text-[10px] text-[#8bd7d2] mt-3">
-                  <span className="font-semibold text-white">88 KM/H SPRINT</span>
-                  <span>•</span>
-                  <span>915MHZ ELRS</span>
+                {/* Unboxed tabular specification index */}
+                <div className="border-t border-[#22262a] divide-y divide-[#22262a]">
+                  <div className="py-3 flex items-center justify-between">
+                    <span className="font-sans text-xs sm:text-sm text-[#9ca3af]">Weapon Speed</span>
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">6,500 RPM</span>
+                  </div>
+                  <div className="py-3 flex items-center justify-between">
+                    <span className="font-sans text-xs sm:text-sm text-[#9ca3af]">Kinetic Energy</span>
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">14.8 kJ</span>
+                  </div>
+                  <div className="py-3 flex items-center justify-between">
+                    <span className="font-sans text-xs sm:text-sm text-[#9ca3af]">Armor Alloy</span>
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">Hardox 500</span>
+                  </div>
+                  <div className="py-3 flex items-center justify-between">
+                    <span className="font-sans text-xs sm:text-sm text-[#9ca3af]">Drive Inverters</span>
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">Dual 24V 120A ESC</span>
+                  </div>
+                  <div className="py-3 flex items-center justify-between">
+                    <span className="font-sans text-xs sm:text-sm text-[#9ca3af]">Telemetry</span>
+                    <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">915 MHz ExpressLRS</span>
+                  </div>
                 </div>
-              </TiltCard>
+              </div>
 
-              <TiltCard
-                title="Apex-Line Fast Tracer"
-                description="Precision optical sprint robot with discrete 400Hz PID correction and downforce magnets."
-                price="3.2 M/S"
-                badgeLabel="PID TRACK"
-                badgeVariant="warning"
-                imageSrc="/assets/lfr_tracker.jpg"
-                imageAlt="Apex-Line Optical Tracer"
-                href="/arsenal"
-                className="h-64 sm:h-72"
-              >
-                <div className="flex items-center gap-2 text-[10px] text-[#8bd7d2] mt-3">
-                  <span className="font-semibold text-white">400HZ ISR</span>
-                  <span>•</span>
-                  <span>DISCRETE PID</span>
-                </div>
-              </TiltCard>
-
-              <TiltCard
-                title="Vanguard-6 SLAM Rover"
-                description="Autonomous 6-wheel rocker-bogie explorer equipped with NVIDIA Jetson & 360° LiDAR."
-                price="AI SLAM"
-                badgeLabel="AUTONOMY"
-                badgeVariant="success"
-                imageSrc="/assets/research_chassis.jpg"
-                imageAlt="Vanguard-6 SLAM Rover"
-                href="/arsenal"
-                className="h-64 sm:h-72"
-              >
-                <div className="flex items-center gap-2 text-[10px] text-[#8bd7d2] mt-3">
-                  <span className="font-semibold text-white">JETSON ORIN</span>
-                  <span>•</span>
-                  <span>360° LIDAR</span>
-                </div>
-              </TiltCard>
+              <div className="pt-6 mt-6 border-t border-[#22262a]">
+                <Link
+                  href="/arsenal"
+                  className="clean-btn-secondary w-full py-3.5 px-6 font-sans text-xs font-semibold tracking-wider uppercase text-center"
+                >
+                  EXPLORE FLEET ARCHITECTURE →
+                </Link>
+              </div>
             </div>
           </div>
+        </div>
 
-          {/* ROW 2: FULL-WIDTH SPANNING SECTOR 03 (TOURNAMENTS & CHAMPIONSHIPS) */}
-          <div className="clean-card p-6 sm:p-8 md:p-10">
-            <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-8 border-b border-[#8bd7d2]/15 gap-4">
-              <div>
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="font-mono text-xs text-[#ff8d51] font-bold">SECTOR 03</span>
-                  <span className="text-[#8bd7d2]/30 font-mono text-xs">/</span>
-                  <span className="font-mono text-[10px] sm:text-[11px] tracking-[0.2em] text-[#8bd7d2] uppercase font-medium">
-                    COLLEGIATE CHAMPIONSHIP RECORDS
-                  </span>
-                </div>
-                <h3 className="font-heading font-bold text-2xl sm:text-3xl text-white tracking-tight">
-                  Tournaments & Track Blueprints
-                </h3>
+        {/* c) SECONDARY ASYMMETRIC SPREAD */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Autonomous Avionics Platform (Aero-116 Fixed-Wing) (7 cols) */}
+          <div className="lg:col-span-7 bg-[#131619] border border-[#22262a] rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-3 border-b border-[#22262a] mb-6">
+                <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-wider">
+                  02 · AUTONOMOUS AVIONICS
+                </span>
+                <span className="font-mono text-xs text-[#e05638] uppercase tracking-wider font-semibold">
+                  SURVEY UAV
+                </span>
               </div>
-              <span className="px-3 py-1.5 rounded-full bg-[#132225] border border-[#ff8d51]/40 font-mono text-xs text-[#ff8d51] font-bold">
-                27 PODIUM FINISHES
-              </span>
+
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center mb-6">
+                <div className="sm:col-span-5 relative h-48 sm:h-52 rounded-lg border border-[#22262a] overflow-hidden bg-[#0b0d0e]">
+                  <img
+                    src="/assets/aerospace_drone.jpg"
+                    alt="Aero-116 Fixed-Wing Drone"
+                    className="w-full h-full object-cover filter contrast-[1.05] brightness-[0.95]"
+                  />
+                  <div className="absolute top-2 left-2 px-2 py-0.5 bg-[#131619]/90 border border-[#22262a] rounded text-[10px] font-mono text-[#f0f2f5]">
+                    RTK GPS
+                  </div>
+                </div>
+
+                <div className="sm:col-span-7 flex flex-col justify-center">
+                  <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#f0f2f5] tracking-tight">
+                    Aero-116 Fixed-Wing UAV
+                  </h3>
+                  <p className="font-sans text-sm text-[#9ca3af] leading-relaxed mt-2">
+                    Autonomous aerial reconnaissance and survey platform equipped with ArduPilot RTK navigation, carbon spar reinforcement, and mission waypoint autopilot.
+                  </p>
+                </div>
+              </div>
+
+              {/* Unboxed spec table */}
+              <div className="border-t border-[#22262a] divide-y divide-[#22262a]">
+                <div className="py-2.5 flex items-center justify-between">
+                  <span className="font-sans text-xs text-[#9ca3af]">Wingspan</span>
+                  <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">116 cm</span>
+                </div>
+                <div className="py-2.5 flex items-center justify-between">
+                  <span className="font-sans text-xs text-[#9ca3af]">Sprint Velocity</span>
+                  <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">88 km/h</span>
+                </div>
+                <div className="py-2.5 flex items-center justify-between">
+                  <span className="font-sans text-xs text-[#9ca3af]">Telemetry Range</span>
+                  <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">25 km</span>
+                </div>
+                <div className="py-2.5 flex items-center justify-between">
+                  <span className="font-sans text-xs text-[#9ca3af]">Flight Controller</span>
+                  <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">Pixhawk 6C / ArduPlane</span>
+                </div>
+              </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-              <TiltCard
-                title="IIT Bombay RoboWars"
-                description="1st Place National Heavyweight Category with custom 60kg titanium spinner platform."
-                price="1ST PLACE"
-                badgeLabel="CHAMPIONS"
-                badgeVariant="warning"
-                imageSrc="/assets/combat_robot.jpg"
-                imageAlt="IIT Bombay RoboWars Combat Battlebot"
-                href="/arena"
-                className="h-64 sm:h-72"
-              >
-                <div className="flex items-center gap-2 text-[10px] text-[#8bd7d2] font-mono mt-2">
-                  <span>RECORD: 2024 CHAMPIONS</span>
-                  <span>•</span>
-                  <span>60KG CLASS</span>
-                </div>
-              </TiltCard>
-
-              <TiltCard
-                title="BITS Pilani APOGEE"
-                description="Winner in Autonomous Survey category utilizing 116cm custom telemetry trainer fixed-wing."
-                price="GOLD RECORD"
-                badgeLabel="UAV SURVEY"
-                badgeVariant="success"
-                imageSrc="/assets/aerospace_drone.jpg"
-                imageAlt="BITS Pilani APOGEE Fixed-Wing UAV"
-                href="/arena"
-                className="h-64 sm:h-72"
-              >
-                <div className="flex items-center gap-2 text-[10px] text-[#8bd7d2] font-mono mt-2">
-                  <span>RECORD: 2025 GOLD</span>
-                  <span>•</span>
-                  <span>116CM WINGSPAN</span>
-                </div>
-              </TiltCard>
-
-              <TiltCard
-                title="Robo Arena 2.0 Host"
-                description="Host & designer of 4 national obstacle course schematics with integrated telemetry tracking."
-                price="4 TRACKS"
-                badgeLabel="HOST LAB"
-                badgeVariant="success"
-                imageSrc="/assets/lfr_tracker.jpg"
-                imageAlt="Robo Arena 2.0 Track Host"
-                href="/arena"
-                className="h-64 sm:h-72"
-              >
-                <div className="flex items-center gap-2 text-[10px] text-[#8bd7d2] font-mono mt-2">
-                  <span>RECORD: 4 TRACK BLUEPRINTS</span>
-                  <span>•</span>
-                  <span>FOUNDRY B-321</span>
-                </div>
-              </TiltCard>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-[#8bd7d2]/15">
-              <span className="font-mono text-xs text-[#8bd7d2] tracking-wider">
-                TOTAL CAMPAIGNS: 27 NATIONAL VICTORIES (2023 - 2026)
-              </span>
+            <div className="pt-6 mt-6 border-t border-[#22262a] flex justify-end">
               <Link
-                href="/arena"
-                className="clean-btn-secondary px-6 py-3 font-mono text-xs tracking-[0.16em] uppercase font-bold rounded-lg"
+                href="/arsenal"
+                className="clean-btn-secondary w-full sm:w-auto py-3 px-6 font-sans text-xs font-semibold tracking-wider uppercase text-center"
               >
-                EXPLORE ALL 27 TOURNAMENTS & TRACKS →
+                VIEW AVIONICS SPECS →
               </Link>
             </div>
           </div>
 
-          {/* RECRUITMENT CALLOUT BANNER */}
-          <div className="p-6 sm:p-8 rounded-xl bg-[#132225] border border-[#32a0a1]/40 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-lg bg-[#32a0a1]/20 border border-[#32a0a1]/40 flex items-center justify-center flex-shrink-0 text-[#8bd7d2]">
-                <svg className="w-5 h-5 text-[#8bd7d2]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
+          {/* Telemetry & Control Systems block with 400Hz DMA PID simulator link (5 cols) */}
+          <div className="lg:col-span-5 bg-[#131619] border border-[#22262a] rounded-xl p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between pb-3 border-b border-[#22262a] mb-6">
+                <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-wider">
+                  03 · CONTROL LOOPS
+                </span>
+                <span className="font-mono text-xs text-[#e05638] uppercase tracking-wider font-semibold">
+                  DISCRETE PID
+                </span>
               </div>
-              <div>
-                <h4 className="font-sans font-bold text-xl sm:text-2xl text-white tracking-tight">
-                  Team Recruitment Intake Active
-                </h4>
-                <p className="font-mono text-xs text-[#fff0c6]/75 mt-1">
-                  Applications are reviewed on a rolling basis. Open to VNRVJIET students with hardware, CAD, firmware, or piloting experience.
-                </p>
+
+              <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#f0f2f5] tracking-tight">
+                Telemetry & Control Systems
+              </h3>
+              <p className="font-sans text-sm text-[#9ca3af] leading-relaxed mt-2 mb-6">
+                400Hz discrete PID state estimation running on high-speed DMA channels. Interactive simulator for tuning proportional, integral, and derivative coefficients in real time.
+              </p>
+
+              {/* Unboxed spec table for control systems */}
+              <div className="border-t border-[#22262a] divide-y divide-[#22262a]">
+                <div className="py-2.5 flex items-center justify-between">
+                  <span className="font-sans text-xs text-[#9ca3af]">Sampling Rate</span>
+                  <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">400 Hz DMA</span>
+                </div>
+                <div className="py-2.5 flex items-center justify-between">
+                  <span className="font-sans text-xs text-[#9ca3af]">ADC Resolution</span>
+                  <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">10-Bit / 1024 Ticks</span>
+                </div>
+                <div className="py-2.5 flex items-center justify-between">
+                  <span className="font-sans text-xs text-[#9ca3af]">Latency</span>
+                  <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">&lt; 12 ms</span>
+                </div>
+                <div className="py-2.5 flex items-center justify-between">
+                  <span className="font-sans text-xs text-[#9ca3af]">PID Presets</span>
+                  <span className="font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">Kp: 1.82 · Ki: 0.04 · Kd: 0.42</span>
+                </div>
               </div>
             </div>
 
-            <Link
-              href="/cadre-intake"
-              className="clean-btn-primary px-7 py-3.5 font-mono text-xs font-bold tracking-[0.18em] uppercase whitespace-nowrap rounded-lg shadow-[0_4px_20px_rgba(255,141,81,0.3)]"
-            >
-              SUBMIT APPLICATION →
-            </Link>
+            <div className="pt-6 mt-6 border-t border-[#22262a]">
+              <Link
+                href="/telemetry"
+                className="clean-btn-secondary w-full py-3.5 px-6 font-sans text-xs font-semibold tracking-wider uppercase text-center"
+              >
+                LAUNCH PID SIMULATOR →
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* d) COLLEGIATE CHAMPIONSHIP RECORDS LOG */}
+        <div className="bg-[#131619] border border-[#22262a] rounded-xl p-6 sm:p-8 md:p-10">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-[#22262a] gap-4">
+            <div>
+              <div className="flex items-center gap-2 mb-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" />
+                <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-wider font-semibold">
+                  04 · TOURNAMENT RECORDS
+                </span>
+              </div>
+              <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#f0f2f5] tracking-tight">
+                Collegiate Championship Log
+              </h3>
+            </div>
+            <span className="px-3 py-1.5 rounded bg-[#1c2024] border border-[#22262a] font-mono text-xs text-[#f0f2f5] font-semibold self-start sm:self-auto">
+              27 NATIONAL PODIUMS
+            </span>
           </div>
 
+          <p className="font-sans text-sm text-[#9ca3af] max-w-2xl leading-relaxed mb-6">
+            Official campaign standing and arena records achieved by the AIRBOTS engineering team across premier collegiate robotics competitions.
+          </p>
+
+          {/* Authoritative Scandinavian tabular log */}
+          <div className="border-t border-[#22262a] divide-y divide-[#22262a]">
+            {/* Record 1 */}
+            <div className="py-4 sm:py-5 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
+              <div className="md:col-span-2 font-mono text-xs text-[#9ca3af]">
+                2024 · TECHFEST
+              </div>
+              <div className="md:col-span-5">
+                <div className="font-heading font-semibold text-base text-[#f0f2f5]">
+                  IIT Bombay Techfest RoboWars
+                </div>
+                <div className="font-sans text-xs text-[#9ca3af] mt-0.5">
+                  National heavyweight division · Double elimination bracket
+                </div>
+              </div>
+              <div className="md:col-span-3 font-mono text-xs sm:text-sm font-semibold text-[#e05638]">
+                1st Place National Heavyweight
+              </div>
+              <div className="md:col-span-2 font-mono text-xs text-[#9ca3af] md:text-right">
+                60kg Class
+              </div>
+            </div>
+
+            {/* Record 2 */}
+            <div className="py-4 sm:py-5 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
+              <div className="md:col-span-2 font-mono text-xs text-[#9ca3af]">
+                2025 · APOGEE
+              </div>
+              <div className="md:col-span-5">
+                <div className="font-heading font-semibold text-base text-[#f0f2f5]">
+                  BITS Pilani APOGEE Autonomous Survey
+                </div>
+                <div className="font-sans text-xs text-[#9ca3af] mt-0.5">
+                  Autonomous waypoint tracking & target photogrammetry
+                </div>
+              </div>
+              <div className="md:col-span-3 font-mono text-xs sm:text-sm font-semibold text-[#e05638]">
+                Gold Medal
+              </div>
+              <div className="md:col-span-2 font-mono text-xs text-[#9ca3af] md:text-right">
+                116cm Wingspan UAV
+              </div>
+            </div>
+
+            {/* Record 3 */}
+            <div className="py-4 sm:py-5 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-center">
+              <div className="md:col-span-2 font-mono text-xs text-[#9ca3af]">
+                2025 · ROBO ARENA
+              </div>
+              <div className="md:col-span-5">
+                <div className="font-heading font-semibold text-base text-[#f0f2f5]">
+                  Robo Arena 2.0 National Host
+                </div>
+                <div className="font-sans text-xs text-[#9ca3af] mt-0.5">
+                  Designed & manufactured 4 national tournament obstacle courses
+                </div>
+              </div>
+              <div className="md:col-span-3 font-mono text-xs sm:text-sm font-semibold text-[#f0f2f5]">
+                Host Lab & Track Engineering
+              </div>
+              <div className="md:col-span-2 font-mono text-xs text-[#9ca3af] md:text-right">
+                4 Courses Engineered
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-6 mt-6 border-t border-[#22262a] flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span className="font-mono text-xs text-[#9ca3af]">
+              CAMPAIGNS: 27 NATIONAL PODIUM FINISHES (2023 – 2026)
+            </span>
+            <Link
+              href="/arena"
+              className="clean-btn-secondary w-full sm:w-auto px-6 py-3 font-sans text-xs font-semibold tracking-wider uppercase text-center"
+            >
+              BROWSE ALL 27 CHAMPIONSHIPS →
+            </Link>
+          </div>
+        </div>
+
+        {/* e) RECRUITMENT CALLOUT */}
+        <div className="bg-[#131619] border border-[#22262a] rounded-xl p-6 sm:p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-center gap-5">
+            <div className="w-12 h-12 rounded-lg bg-[#1c2024] border border-[#22262a] flex items-center justify-center flex-shrink-0 text-[#e05638]">
+              <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.75} d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div>
+              <h4 className="font-heading font-bold text-xl sm:text-2xl text-[#f0f2f5] tracking-tight">
+                Team Recruitment Intake Active
+              </h4>
+              <p className="font-sans text-sm text-[#9ca3af] mt-1 max-w-xl leading-relaxed">
+                Applications are reviewed on a rolling basis. Open to VNRVJIET students with hardware mechanics, CAD, firmware, or competition piloting experience.
+              </p>
+            </div>
+          </div>
+
+          <Link
+            href="/cadre-intake"
+            className="clean-btn-primary px-8 py-3.5 font-sans text-xs font-semibold tracking-wider uppercase whitespace-nowrap"
+          >
+            JOIN THE TEAM →
+          </Link>
         </div>
 
       </div>
