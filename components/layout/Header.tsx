@@ -97,7 +97,8 @@ export default function Header() {
         <div className="flex items-center gap-3 flex-shrink-0">
           <Link
             href="/profile"
-            className="clean-btn-primary !py-2 !px-4 sm:!px-5 text-xs font-mono font-semibold tracking-wider hidden sm:inline-flex"
+            className="clean-btn-primary !py-2 !px-4 sm:!px-5 text-xs font-mono font-semibold tracking-wider !hidden sm:!inline-flex"
+            aria-label="Access Member Portal"
           >
             <span>MEMBER PORTAL</span>
             <span className="ml-1.5">→</span>

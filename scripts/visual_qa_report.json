@@ -1,0 +1,472 @@
+{
+  "timestamp": "2026-10-15T19:25:35.332Z",
+  "routesChecked": {
+    "/": {
+      "status": 200,
+      "statusText": "OK"
+    },
+    "/arsenal": {
+      "status": 200,
+      "statusText": "OK"
+    },
+    "/arena": {
+      "status": 200,
+      "statusText": "OK"
+    },
+    "/telemetry": {
+      "status": 200,
+      "statusText": "OK"
+    },
+    "/cadre-intake": {
+      "status": 200,
+      "statusText": "OK"
+    },
+    "/legal": {
+      "status": 200,
+      "statusText": "OK"
+    },
+    "/login": {
+      "status": 200,
+      "statusText": "OK"
+    }
+  },
+  "criteriaResults": {
+    "typography": {
+      "headline": {
+        "fontFamily": "__Space_Grotesk_c219ed, __Space_Grotesk_Fallback_c219ed, __ronzino_bf6108, __ronzino_Fallback_bf6108, __Bebas_Neue_e75d01, __Bebas_Neue_Fallback_e75d01, system-ui, sans-serif",
+        "fontSize": "128px",
+        "fontWeight": "900",
+        "letterSpacing": "-2.56px",
+        "lineHeight": "128px",
+        "textTransform": "uppercase"
+      },
+      "monoEyebrow": {
+        "fontFamily": "__Space_Mono_353f1a, __Space_Mono_Fallback_353f1a, monospace",
+        "fontSize": "12px",
+        "fontWeight": "700",
+        "letterSpacing": "normal",
+        "lineHeight": "16px",
+        "textTransform": "none"
+      },
+      "bodyText": {
+        "fontFamily": "__Inter_d8ebd1, __Inter_Fallback_d8ebd1, system-ui, sans-serif",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "letterSpacing": "0.45px",
+        "lineHeight": "28px",
+        "textTransform": "none"
+      },
+      "loadedFonts": [
+        {
+          "family": "__Inter_d8ebd1",
+          "status": "unloaded",
+          "weight": "100 900"
+        },
+        {
+          "family": "__Inter_d8ebd1",
+          "status": "unloaded",
+          "weight": "100 900"
+        },
+        {
+          "family": "__Inter_d8ebd1",
+          "status": "unloaded",
+          "weight": "100 900"
+        },
+        {
+          "family": "__Inter_d8ebd1",
+          "status": "unloaded",
+          "weight": "100 900"
+        },
+        {
+          "family": "__Inter_d8ebd1",
+          "status": "unloaded",
+          "weight": "100 900"
+        },
+        {
+          "family": "__Inter_d8ebd1",
+          "status": "unloaded",
+          "weight": "100 900"
+        },
+        {
+          "family": "__Inter_d8ebd1",
+          "status": "loaded",
+          "weight": "100 900"
+        },
+        {
+          "family": "__Inter_Fallback_d8ebd1",
+          "status": "loaded",
+          "weight": "normal"
+        },
+        {
+          "family": "__Space_Grotesk_c219ed",
+          "status": "unloaded",
+          "weight": "300 700"
+        },
+        {
+          "family": "__Space_Grotesk_c219ed",
+          "status": "unloaded",
+          "weight": "300 700"
+        }
+      ]
+    },
+    "headlines": {
+      "heroHeadline": {
+        "foundText": "AIRBOTS FOUNDRY · ROOM B-321 · VNRVJIET HYDERABAD\nVOL. 04 · ",
+        "tagName": "DIV",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "fontFamily": "__Inter_d8ebd1, __Inter_Fallback_d8ebd1, system-ui, sans-serif",
+        "letterSpacing": "normal",
+        "visible": true
+      },
+      "fleetArchitecture": {
+        "foundText": "01 · FLEET ARCHITECTURE & HEAVY COMBAT\nFleet Architecture\n\nI",
+        "tagName": "DIV",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "fontFamily": "__Inter_d8ebd1, __Inter_Fallback_d8ebd1, system-ui, sans-serif",
+        "letterSpacing": "normal",
+        "visible": true
+      },
+      "controlLoopTelemetry": {
+        "foundText": "AIRBOTS FOUNDRY · ROOM B-321 · VNRVJIET HYDERABAD\nVOL. 04 · ",
+        "tagName": "DIV",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "fontFamily": "__Inter_d8ebd1, __Inter_Fallback_d8ebd1, system-ui, sans-serif",
+        "letterSpacing": "normal",
+        "visible": true
+      },
+      "tournamentChronicle": {
+        "foundText": "03 · RACING LEDGER & OLYMPIC PODIUMS\nChampionship Chronicle\n",
+        "tagName": "DIV",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "fontFamily": "__Inter_d8ebd1, __Inter_Fallback_d8ebd1, system-ui, sans-serif",
+        "letterSpacing": "normal",
+        "visible": true
+      },
+      "theCadre": {
+        "foundText": "02 · LABORATORY ARCHITECTURE & PERSONNEL\nThe Cadre\n\nOperatio",
+        "tagName": "DIV",
+        "fontSize": "16px",
+        "fontWeight": "400",
+        "fontFamily": "__Inter_d8ebd1, __Inter_Fallback_d8ebd1, system-ui, sans-serif",
+        "letterSpacing": "normal",
+        "visible": true
+      }
+    },
+    "projectAsymmetry": {
+      "hasTitan60": true,
+      "hasAero116": true,
+      "kjMetricStyle": {
+        "fontSize": "60px",
+        "fontWeight": "900",
+        "fontFamily": "__Space_Mono_353f1a, __Space_Mono_Fallback_353f1a, monospace",
+        "color": "rgb(240, 242, 245)"
+      },
+      "vectorLeadersCount": 15,
+      "vectorLeadersSample": [
+        "▲\nAIRBOTS\nROOM B-321 · VNRVJIET\nHOME\nROBOTS\nTELEMETRY\nTOURNAMENTS\nCADRE\nINTAKE\nPORTAL\nMEMBER PORTAL\n→\nAPERTURE STOP\n//\nFRAME 10 OF 10\n· 100% SHIFTED RAW\nEXPLORE FLEET & LAB\n↓\n01 · FLEET ARCHITECTURE & HEAVY COMBAT\nFleet Architecture\n\nIndustrial combat robotics and autonomous survey avionics engineered from first principles in Room B-321 at VNRVJIET.\n\nHEAVYWEIGHT PLATFORM · CHASSIS REV 4.2\n//\nSERIAL ID: TTN-60-HYD\nNATIONAL 1ST PLACE · IIT BOMBAY TECHFEST\nHARDOX 500 ARMOR PLATE\n8MM CNC-MILLED GLACIS // 1200 MPA YIELD\n6,500 RPM TUNGSTEN DRUM\nASYMMETRIC COUNTERWEIGHT // 14.8 KJ DISCHARGE\nCOMBAT MASS: 60.00 KG\nDUAL 24V 120A VESC INVERTERS\nBALLISTIC CALIBRATION CERTIFICATE\nCERTIFIED DYNAMICS\nTitan-60 Drum Spinner\n\nEngineered for catastrophic kinetic energy transfer in double-elimination heavyweight national tournaments. Driven by high-current brushless motor blocks with active thermal shunt sink.\n\nKINETIC ENERGY DISCHARGE AT TIP VELOCITY\n14.8\nkJ\nCALCULATED MOMENT OF INERTIA: 0.0712 kg·m² @ 680 rad/s\nWeapon Periphery Speed\n6,500 RPM\nChassis Material\nHardox 500 Monocoque\nDrive Inverter System\nDual 24V 120A VESC\nRF Telemetry Link\n915 MHz ExpressLRS 500Hz\nEXPLORE COMBAT ARSENAL\n→\nAUTONOMOUS AVIONICS DOSSIER // FLIGHT ENVELOPE\n//\nPLATFORM: AERO-116 WING\nGOLD MEDAL · BITS PILANI APOGEE\nCENTIMETER RTK GPS ACTIVE\nWINGSPAN: 1,160 MM\nAIRFOIL: MH-60 EPP\nAero-116 Fixed-Wing Autonomous Survey\n\nLong-range aerial reconnaissance platform featuring ArduPilot RTK mission navigation, carbon fiber spar reinforcement, and fail-safe return-to-launch (RTL) telemetry routines.\n\nTELEMETRY RANGE\n25 km\nBidirectional RF\nFLIGHT CEILING\n350 m\nAGL Envelope\nSPRINT VELOCITY\n88 km/h\nCruise: 62 km/h\nAUTONOMOUS CONTROLLER\nPixhawk 6C\nArduPlane RTK\nMISSION ARCHITECTURE: 48 MIN CONTINUOUS AUTONOMOUS SURVEY\nVIEW AVIONICS DOSSIER\n→\nIEEE TRANSACTIONS ON REAL-TIME CONTROL SYSTEMS // PAPER 8821\n400Hz Discrete State Estimation & PID Kernel\n\nHardware interrupt-driven feedback execution on bare-metal ATmega328P / STM32F4. Deterministic 2.5ms loop jitter controlled within 12 microseconds without RTOS preemption overhead.\n\nKERNEL: ATMEGA328P_TIMER1_CTC.C\nCLOCK: 16.000 MHz · PRESCALER 64\n// ATmega328P Timer1 CTC Vector @ 400Hz (2.5ms deterministic tick)\nISR(TIMER1_COMPA_vect) {\n    int16_t current_adc = ADC_read_dma();\n    int16_t error = target_setpoint - current_adc;\n\n    // Q8.8 Fixed-Point PID Execution (Zero Floating Point Penalty)\n    int32_t p_term = ((int32_t)kp_q8 * error) >> 8;\n    integral_accum += error;\n\n    // Dynamic Anti-Windup Clamping [-512, +512]\n    if (integral_accum > 512) integral_accum = 512;\n    else if (integral_accum < -512) integral_accum = -512;\n\n    int32_t i_term = ((int32_t)ki_q8 * integral_accum) >> 8;\n    int32_t d_term = ((int32_t)kd_q8 * (error - prev_error)) >> 8;\n    prev_error = error;\n\n    int16_t u_out = (int16_t)(p_term + i_term + d_term);\n    OCR1A = clamp_pwm(u_out);\n}\nISR Latency:\n1.82 µs Zero-Copy DMA\nLoop Determinism:\n< 0.04% Jitter Window\nFixed-Point:\nQ8.8 Scaled Integer\nSOURCE: /firmware/core/pid_timer1.c\nREV 3.14-PROD\nOSCILLOSCOPE TRACE: E(T) DECAY\n400 Hz REAL-TIME\nCH1: Closed-Loop Response\nCH2: Error e(t)\nCH3: Damping\nPHYSICAL GAIN VERNIER CALIBRATION\n1.82\nKP PROPORTIONAL\n1.820\n0.04\nKI INTEGRAL\n0.040\n0.42\nKD DERIVATIVE\n0.420\nLAUNCH CONTROL LOOP TELEMETRY →\n03 · RACING LEDGER & OLYMPIC PODIUMS\nChampionship Chronicle\n★\n27 NATIONAL PODIUMS · EST. 2023\n\nAuthentic collegiate robotics racing records and national titles secured by the AIRBOTS varsity team across India's premier competitive engineering arenas.\n\nSEASON 2024\nIIT Bombay Techfest RoboWars\nNational Heavyweight Combat Division · Undefeated Double Elimination Bracket\n🥇\n1ST PLACE NATIONAL CHAMPION\nTitan-60 // 14.8 kJ\nSEASON 2025\nBITS Pilani APOGEE Autonomous Survey\nCentimeter RTK Waypoint Tracking & Autonomous Aerial Photogrammetry\n🥇\nGOLD MEDAL AUTONOMOUS UAV\nAero-116 // 25 km\nSEASON 2025\nRobo Arena 2.0 National Tournament\nOfficial Host Lab · Engineered 4 Arena Obstacle Courses & Combat Pit Safety\n🥈\nHOST LAB & TRACK ARCHITECTURE\n4 Courses Deployed\nSEASON 2024\nNIT Warangal Technozion Combat\nFeatherweight Kinetic Strike Division · Semi-Final Knockout\n🥉\nPODIUM BRONZE LAUREL\nStrike-30 // 30kg\nCAMPAIGN ARCHIVE: 27 NATIONAL PODIUMS (2023 – 2026)\nBROWSE ALL 27 CHAMPIONSHIPS\n→\n02 · LABORATORY ARCHITECTURE & PERSONNEL\nThe Cadre\n\nOperational directory, research infrastructure, and engineering leads presiding over Room B-321 at VNRVJIET Hyderabad.\n\nINSTITUTIONAL CHARTER // EST. 2023\nThe Official Competitive Robotics Club of VNRVJIET.\n\nEstablished in 2023 by undergraduate engineers and formally designated as the university's premier technical robotics laboratory in 2025, AIRBOTS operates out of Room B-321 as an active hardware and prototyping facility.\n\nOur multidisciplinary cohort collaborates across structural dynamics, embedded firmware, high-speed motor control loops, autonomous telemetry links, and aerial robotics to engineer tournament-grade platforms for national collegiate championships across India.\n\nPHYSICAL LABORATORY\nRoom B-321\n\nDept. of Electronics & Instrumentation Eng, VNRVJIET\n\nDIVISION TIMELINE\n2023 → 2026\n\nFrom Student Initiative to Official University Lab\n\nTOURNAMENT PODIUMS\n27 Records\n\nNational Wins, Podiums & Autonomous Accolades\n\nCORE OBJECTIVES // STRATEGIC PILLARS\nOperational Focus Areas\n4 ACTIVE ENGINEERING WORKSTREAMS\nPILLAR 01\nTRN-01\nCOMPETITIVE ROBOTICS\nNational Tournaments\n\nDesign, build, and deploy high-performance combat robots and precision systems engineered to win national collegiate robotics tournaments across India.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 02\nRND-02\nRESEARCH & INNOVATION\nHardware R&D\n\nExperiment with custom sensor carrier boards, power distribution matrices, specialized kinematics, and rapid iterative hardware prototyping.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 03\nFAB-03\nHANDS-ON LEARNING\nPrototyping & Machining\n\nDirect practical mastery of CNC milling, additive 3D manufacturing, carbon fiber composites, and precision sheet metal fabrication.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 04\nSYS-04\nTECHNICAL TRAINING\nFirmware & Autonomy\n\nRigorous member development in bare-metal C/C++, discrete 400Hz PID control loops, ROS2 navigation stacks, and real-time computer vision.\n\nSTATUS\nACTIVE PROGRAM\nLEADERSHIP DIRECTORY // CADRE ROSTER\nTeam Leads & Mentors\nOFFICIAL ROSTER // 2025–2026 CYCLE\nROLE\tLEAD ENGINEER / TITLE\tDISCIPLINE & ENGINEERING DOMAIN\tSTATUS\n\nFACULTY ADVISOR\nFAC-ADV\n\t\nSenior Faculty Mentor (Dept. of Electronics & Instrumentation)\nDEPT. OF EIE\n\t\n\nAcademic Guidance, Technical Peer Review & University Administration Interface\n\n\tFACULTY MENTOR\n\nCLUB PRESIDENT\nEXEC-01\n\t\nChief Student Engineer\nOPERATIONS\n\t\n\nRobotics Operations, Tournament Architecture & Cross-Discipline Systems Integration\n\n\tACTIVE LEAD\n\nUAV & FLIGHT LEAD\nAERO-02\n\t\nAerospace Avionics Lead\nAVIONICS\n\t\n\nFixed-Wing UAVs, Long-Range Telemetry Links & Autonomous Aerodynamic Stability\n\n\tACTIVE LEAD\n\nMECHANICAL LEAD\nMECH-03\n\t\nStructural Dynamics Lead\nSTRUCTURES\n\t\n\nHardox Armor Shells, Finite Element Analysis (FEA) & 5-Axis CNC Precision Machining\n\n\tACTIVE LEAD\n\nFIRMWARE LEAD\nEMBD-04\n\t\nEmbedded Systems Lead\nFIRMWARE\n\t\n\nBare-Metal C/C++, 400Hz Discrete PID Control Loops & Low-Latency SPI/CAN Sensor Buses\n\n\tACTIVE LEAD\n\nAI & PERCEPTION LEAD\nNVAI-05\n\t\nNavigation & Robotics AI Lead\nAUTONOMY\n\t\n\nEdge Machine Vision, SLAM Trajectory Planning, Point-Cloud Processing & ROS2 Stacks\n\n\tACTIVE LEAD\n\nPOWER SYSTEMS LEAD\nPOWR-06\n\t\nHigh-Current Power Lead\nPOWER\n\t\n\nBattery Management Systems, Inverter Thermal Dissipation & 6S-12S LiPo Distribution\n\n\tACTIVE LEAD\n\nFOUNDING COHORT\nFND-00\n\t\nFounding Engineers (Est. 2023)\nFOUNDING\n\t\n\nFoundational System Architecture, Machine Tooling Acquisition & Laboratory Charter\n\n\tEST. 2023\nVNRVJIET HARDWARE FOUNDRY // CANDIDACY DOSSIER\nJOIN THE FOUNDRY · ROOM B-321 INTAKE ACTIVE\nCOHORT '26 ROLLING INTAKE\nLAB BADGE CLEARANCE REQUIRED\nOPEN SPECIALIZED DISCIPLINES & WORKSTREAMS:\nTRACK 01\nMechanical Dynamics\n\nSolidWorks FEA modeling, 5-axis CNC machining, Hardox 500 armor welding, and high-impact torsional kinetic analysis.\n\nHARDWARE FABRICATION\nTRACK 02\nEmbedded Firmware\n\nBare-metal C/C++, 400Hz discrete PID state estimation, low-jitter timer interrupts, and STM32/ATmega hardware peripherals.\n\nCONTROLS & FIRMWARE\nTRACK 03\nAvionics & Flight\n\nFixed-wing aerodynamic design, Pixhawk 6C / ArduPilot RTK mission planning, and 25km long-range RF telemetry links.\n\nAEROSPACE SYSTEMS\nTRACK 04\nComputer Vision & SLAM\n\nEdge AI on NVIDIA Jetson, ROS2 navigation, LiDAR point cloud registration, and real-time autonomous obstacle mapping.\n\nAUTONOMOUS AI\nOpen to all dedicated engineering undergraduates at VNRVJIET. Candidates are evaluated on technical curiosity, hands-on commitment, and collaborative problem-solving.\nSUBMIT CANDIDACY DOSSIER →\nINSTITUTIONAL REPOSITORY // AIRBOTS FOUNDRY\nAIRBOTS VNRVJIET\n\nDepartment of Electronics & Instrumentation Engineering, Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering & Technology.\n\nGEOLOCATION: 17.5385° N, 78.3860° E\nHARDWARE FACILITY ROOM B-321\nEST. 2023 · 27 NATIONAL PODIUM RECORDS\nPLATFORMS & HARDWARE\nFLT-01\nTitan-60 Combat Heavyweight\nAero-116 Fixed-Wing UAV\nHardox 500 Monocoque Shells\n5-Axis CNC & Rapid Prototyping\nTELEMETRY & CONTROLS\nTLM-02\n400Hz Discrete PID Kernel\nBare-Metal ATmega328P DMA\nReal-Time Step Response Tuning\n915MHz ExpressLRS Telemetry\nTOURNAMENTS & HONORS\nTRN-03\nIIT Bombay Techfest (1st Place)\nBITS Pilani APOGEE (Gold Medal)\nRobo Arena 2.0 (Host Laboratory)\n27-Podium Championship Archive\nLABORATORY & DISPATCH\nDIR-04\nRoom B-321 Hardware Foundry\nCadre Leadership Directory\nEngineering Candidate Intake\nInstitutional Safety Charter\nAIRBOTS FOUNDRY\n© 2026 AIRBOTS VNRVJIET. ALL RIGHTS RESERVED.\n|\nHYDERABAD, TELANGANA, INDIA\nCLUB CHARTER & SAFETY DIRECTIVE\nJOIN THE CADRE →",
+        "▲\nAIRBOTS\nROOM B-321 · VNRVJIET\nHOME\nROBOTS\nTELEMETRY\nTOURNAMENTS\nCADRE\nINTAKE\nPORTAL\nMEMBER PORTAL\n→\nAPERTURE STOP\n//\nFRAME 10 OF 10\n· 100% SHIFTED RAW\nEXPLORE FLEET & LAB\n↓\n01 · FLEET ARCHITECTURE & HEAVY COMBAT\nFleet Architecture\n\nIndustrial combat robotics and autonomous survey avionics engineered from first principles in Room B-321 at VNRVJIET.\n\nHEAVYWEIGHT PLATFORM · CHASSIS REV 4.2\n//\nSERIAL ID: TTN-60-HYD\nNATIONAL 1ST PLACE · IIT BOMBAY TECHFEST\nHARDOX 500 ARMOR PLATE\n8MM CNC-MILLED GLACIS // 1200 MPA YIELD\n6,500 RPM TUNGSTEN DRUM\nASYMMETRIC COUNTERWEIGHT // 14.8 KJ DISCHARGE\nCOMBAT MASS: 60.00 KG\nDUAL 24V 120A VESC INVERTERS\nBALLISTIC CALIBRATION CERTIFICATE\nCERTIFIED DYNAMICS\nTitan-60 Drum Spinner\n\nEngineered for catastrophic kinetic energy transfer in double-elimination heavyweight national tournaments. Driven by high-current brushless motor blocks with active thermal shunt sink.\n\nKINETIC ENERGY DISCHARGE AT TIP VELOCITY\n14.8\nkJ\nCALCULATED MOMENT OF INERTIA: 0.0712 kg·m² @ 680 rad/s\nWeapon Periphery Speed\n6,500 RPM\nChassis Material\nHardox 500 Monocoque\nDrive Inverter System\nDual 24V 120A VESC\nRF Telemetry Link\n915 MHz ExpressLRS 500Hz\nEXPLORE COMBAT ARSENAL\n→\nAUTONOMOUS AVIONICS DOSSIER // FLIGHT ENVELOPE\n//\nPLATFORM: AERO-116 WING\nGOLD MEDAL · BITS PILANI APOGEE\nCENTIMETER RTK GPS ACTIVE\nWINGSPAN: 1,160 MM\nAIRFOIL: MH-60 EPP\nAero-116 Fixed-Wing Autonomous Survey\n\nLong-range aerial reconnaissance platform featuring ArduPilot RTK mission navigation, carbon fiber spar reinforcement, and fail-safe return-to-launch (RTL) telemetry routines.\n\nTELEMETRY RANGE\n25 km\nBidirectional RF\nFLIGHT CEILING\n350 m\nAGL Envelope\nSPRINT VELOCITY\n88 km/h\nCruise: 62 km/h\nAUTONOMOUS CONTROLLER\nPixhawk 6C\nArduPlane RTK\nMISSION ARCHITECTURE: 48 MIN CONTINUOUS AUTONOMOUS SURVEY\nVIEW AVIONICS DOSSIER\n→\nIEEE TRANSACTIONS ON REAL-TIME CONTROL SYSTEMS // PAPER 8821\n400Hz Discrete State Estimation & PID Kernel\n\nHardware interrupt-driven feedback execution on bare-metal ATmega328P / STM32F4. Deterministic 2.5ms loop jitter controlled within 12 microseconds without RTOS preemption overhead.\n\nKERNEL: ATMEGA328P_TIMER1_CTC.C\nCLOCK: 16.000 MHz · PRESCALER 64\n// ATmega328P Timer1 CTC Vector @ 400Hz (2.5ms deterministic tick)\nISR(TIMER1_COMPA_vect) {\n    int16_t current_adc = ADC_read_dma();\n    int16_t error = target_setpoint - current_adc;\n\n    // Q8.8 Fixed-Point PID Execution (Zero Floating Point Penalty)\n    int32_t p_term = ((int32_t)kp_q8 * error) >> 8;\n    integral_accum += error;\n\n    // Dynamic Anti-Windup Clamping [-512, +512]\n    if (integral_accum > 512) integral_accum = 512;\n    else if (integral_accum < -512) integral_accum = -512;\n\n    int32_t i_term = ((int32_t)ki_q8 * integral_accum) >> 8;\n    int32_t d_term = ((int32_t)kd_q8 * (error - prev_error)) >> 8;\n    prev_error = error;\n\n    int16_t u_out = (int16_t)(p_term + i_term + d_term);\n    OCR1A = clamp_pwm(u_out);\n}\nISR Latency:\n1.82 µs Zero-Copy DMA\nLoop Determinism:\n< 0.04% Jitter Window\nFixed-Point:\nQ8.8 Scaled Integer\nSOURCE: /firmware/core/pid_timer1.c\nREV 3.14-PROD\nOSCILLOSCOPE TRACE: E(T) DECAY\n400 Hz REAL-TIME\nCH1: Closed-Loop Response\nCH2: Error e(t)\nCH3: Damping\nPHYSICAL GAIN VERNIER CALIBRATION\n1.82\nKP PROPORTIONAL\n1.820\n0.04\nKI INTEGRAL\n0.040\n0.42\nKD DERIVATIVE\n0.420\nLAUNCH CONTROL LOOP TELEMETRY →\n03 · RACING LEDGER & OLYMPIC PODIUMS\nChampionship Chronicle\n★\n27 NATIONAL PODIUMS · EST. 2023\n\nAuthentic collegiate robotics racing records and national titles secured by the AIRBOTS varsity team across India's premier competitive engineering arenas.\n\nSEASON 2024\nIIT Bombay Techfest RoboWars\nNational Heavyweight Combat Division · Undefeated Double Elimination Bracket\n🥇\n1ST PLACE NATIONAL CHAMPION\nTitan-60 // 14.8 kJ\nSEASON 2025\nBITS Pilani APOGEE Autonomous Survey\nCentimeter RTK Waypoint Tracking & Autonomous Aerial Photogrammetry\n🥇\nGOLD MEDAL AUTONOMOUS UAV\nAero-116 // 25 km\nSEASON 2025\nRobo Arena 2.0 National Tournament\nOfficial Host Lab · Engineered 4 Arena Obstacle Courses & Combat Pit Safety\n🥈\nHOST LAB & TRACK ARCHITECTURE\n4 Courses Deployed\nSEASON 2024\nNIT Warangal Technozion Combat\nFeatherweight Kinetic Strike Division · Semi-Final Knockout\n🥉\nPODIUM BRONZE LAUREL\nStrike-30 // 30kg\nCAMPAIGN ARCHIVE: 27 NATIONAL PODIUMS (2023 – 2026)\nBROWSE ALL 27 CHAMPIONSHIPS\n→\n02 · LABORATORY ARCHITECTURE & PERSONNEL\nThe Cadre\n\nOperational directory, research infrastructure, and engineering leads presiding over Room B-321 at VNRVJIET Hyderabad.\n\nINSTITUTIONAL CHARTER // EST. 2023\nThe Official Competitive Robotics Club of VNRVJIET.\n\nEstablished in 2023 by undergraduate engineers and formally designated as the university's premier technical robotics laboratory in 2025, AIRBOTS operates out of Room B-321 as an active hardware and prototyping facility.\n\nOur multidisciplinary cohort collaborates across structural dynamics, embedded firmware, high-speed motor control loops, autonomous telemetry links, and aerial robotics to engineer tournament-grade platforms for national collegiate championships across India.\n\nPHYSICAL LABORATORY\nRoom B-321\n\nDept. of Electronics & Instrumentation Eng, VNRVJIET\n\nDIVISION TIMELINE\n2023 → 2026\n\nFrom Student Initiative to Official University Lab\n\nTOURNAMENT PODIUMS\n27 Records\n\nNational Wins, Podiums & Autonomous Accolades\n\nCORE OBJECTIVES // STRATEGIC PILLARS\nOperational Focus Areas\n4 ACTIVE ENGINEERING WORKSTREAMS\nPILLAR 01\nTRN-01\nCOMPETITIVE ROBOTICS\nNational Tournaments\n\nDesign, build, and deploy high-performance combat robots and precision systems engineered to win national collegiate robotics tournaments across India.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 02\nRND-02\nRESEARCH & INNOVATION\nHardware R&D\n\nExperiment with custom sensor carrier boards, power distribution matrices, specialized kinematics, and rapid iterative hardware prototyping.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 03\nFAB-03\nHANDS-ON LEARNING\nPrototyping & Machining\n\nDirect practical mastery of CNC milling, additive 3D manufacturing, carbon fiber composites, and precision sheet metal fabrication.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 04\nSYS-04\nTECHNICAL TRAINING\nFirmware & Autonomy\n\nRigorous member development in bare-metal C/C++, discrete 400Hz PID control loops, ROS2 navigation stacks, and real-time computer vision.\n\nSTATUS\nACTIVE PROGRAM\nLEADERSHIP DIRECTORY // CADRE ROSTER\nTeam Leads & Mentors\nOFFICIAL ROSTER // 2025–2026 CYCLE\nROLE\tLEAD ENGINEER / TITLE\tDISCIPLINE & ENGINEERING DOMAIN\tSTATUS\n\nFACULTY ADVISOR\nFAC-ADV\n\t\nSenior Faculty Mentor (Dept. of Electronics & Instrumentation)\nDEPT. OF EIE\n\t\n\nAcademic Guidance, Technical Peer Review & University Administration Interface\n\n\tFACULTY MENTOR\n\nCLUB PRESIDENT\nEXEC-01\n\t\nChief Student Engineer\nOPERATIONS\n\t\n\nRobotics Operations, Tournament Architecture & Cross-Discipline Systems Integration\n\n\tACTIVE LEAD\n\nUAV & FLIGHT LEAD\nAERO-02\n\t\nAerospace Avionics Lead\nAVIONICS\n\t\n\nFixed-Wing UAVs, Long-Range Telemetry Links & Autonomous Aerodynamic Stability\n\n\tACTIVE LEAD\n\nMECHANICAL LEAD\nMECH-03\n\t\nStructural Dynamics Lead\nSTRUCTURES\n\t\n\nHardox Armor Shells, Finite Element Analysis (FEA) & 5-Axis CNC Precision Machining\n\n\tACTIVE LEAD\n\nFIRMWARE LEAD\nEMBD-04\n\t\nEmbedded Systems Lead\nFIRMWARE\n\t\n\nBare-Metal C/C++, 400Hz Discrete PID Control Loops & Low-Latency SPI/CAN Sensor Buses\n\n\tACTIVE LEAD\n\nAI & PERCEPTION LEAD\nNVAI-05\n\t\nNavigation & Robotics AI Lead\nAUTONOMY\n\t\n\nEdge Machine Vision, SLAM Trajectory Planning, Point-Cloud Processing & ROS2 Stacks\n\n\tACTIVE LEAD\n\nPOWER SYSTEMS LEAD\nPOWR-06\n\t\nHigh-Current Power Lead\nPOWER\n\t\n\nBattery Management Systems, Inverter Thermal Dissipation & 6S-12S LiPo Distribution\n\n\tACTIVE LEAD\n\nFOUNDING COHORT\nFND-00\n\t\nFounding Engineers (Est. 2023)\nFOUNDING\n\t\n\nFoundational System Architecture, Machine Tooling Acquisition & Laboratory Charter\n\n\tEST. 2023\nVNRVJIET HARDWARE FOUNDRY // CANDIDACY DOSSIER\nJOIN THE FOUNDRY · ROOM B-321 INTAKE ACTIVE\nCOHORT '26 ROLLING INTAKE\nLAB BADGE CLEARANCE REQUIRED\nOPEN SPECIALIZED DISCIPLINES & WORKSTREAMS:\nTRACK 01\nMechanical Dynamics\n\nSolidWorks FEA modeling, 5-axis CNC machining, Hardox 500 armor welding, and high-impact torsional kinetic analysis.\n\nHARDWARE FABRICATION\nTRACK 02\nEmbedded Firmware\n\nBare-metal C/C++, 400Hz discrete PID state estimation, low-jitter timer interrupts, and STM32/ATmega hardware peripherals.\n\nCONTROLS & FIRMWARE\nTRACK 03\nAvionics & Flight\n\nFixed-wing aerodynamic design, Pixhawk 6C / ArduPilot RTK mission planning, and 25km long-range RF telemetry links.\n\nAEROSPACE SYSTEMS\nTRACK 04\nComputer Vision & SLAM\n\nEdge AI on NVIDIA Jetson, ROS2 navigation, LiDAR point cloud registration, and real-time autonomous obstacle mapping.\n\nAUTONOMOUS AI\nOpen to all dedicated engineering undergraduates at VNRVJIET. Candidates are evaluated on technical curiosity, hands-on commitment, and collaborative problem-solving.\nSUBMIT CANDIDACY DOSSIER →\nINSTITUTIONAL REPOSITORY // AIRBOTS FOUNDRY\nAIRBOTS VNRVJIET\n\nDepartment of Electronics & Instrumentation Engineering, Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering & Technology.\n\nGEOLOCATION: 17.5385° N, 78.3860° E\nHARDWARE FACILITY ROOM B-321\nEST. 2023 · 27 NATIONAL PODIUM RECORDS\nPLATFORMS & HARDWARE\nFLT-01\nTitan-60 Combat Heavyweight\nAero-116 Fixed-Wing UAV\nHardox 500 Monocoque Shells\n5-Axis CNC & Rapid Prototyping\nTELEMETRY & CONTROLS\nTLM-02\n400Hz Discrete PID Kernel\nBare-Metal ATmega328P DMA\nReal-Time Step Response Tuning\n915MHz ExpressLRS Telemetry\nTOURNAMENTS & HONORS\nTRN-03\nIIT Bombay Techfest (1st Place)\nBITS Pilani APOGEE (Gold Medal)\nRobo Arena 2.0 (Host Laboratory)\n27-Podium Championship Archive\nLABORATORY & DISPATCH\nDIR-04\nRoom B-321 Hardware Foundry\nCadre Leadership Directory\nEngineering Candidate Intake\nInstitutional Safety Charter\nAIRBOTS FOUNDRY\n© 2026 AIRBOTS VNRVJIET. ALL RIGHTS RESERVED.\n|\nHYDERABAD, TELANGANA, INDIA\nCLUB CHARTER & SAFETY DIRECTIVE\nJOIN THE CADRE →",
+        "▲\nAIRBOTS\nROOM B-321 · VNRVJIET\nHOME\nROBOTS\nTELEMETRY\nTOURNAMENTS\nCADRE\nINTAKE\nPORTAL\nMEMBER PORTAL\n→\nAPERTURE STOP\n//\nFRAME 10 OF 10\n· 100% SHIFTED RAW\nEXPLORE FLEET & LAB\n↓\n01 · FLEET ARCHITECTURE & HEAVY COMBAT\nFleet Architecture\n\nIndustrial combat robotics and autonomous survey avionics engineered from first principles in Room B-321 at VNRVJIET.\n\nHEAVYWEIGHT PLATFORM · CHASSIS REV 4.2\n//\nSERIAL ID: TTN-60-HYD\nNATIONAL 1ST PLACE · IIT BOMBAY TECHFEST\nHARDOX 500 ARMOR PLATE\n8MM CNC-MILLED GLACIS // 1200 MPA YIELD\n6,500 RPM TUNGSTEN DRUM\nASYMMETRIC COUNTERWEIGHT // 14.8 KJ DISCHARGE\nCOMBAT MASS: 60.00 KG\nDUAL 24V 120A VESC INVERTERS\nBALLISTIC CALIBRATION CERTIFICATE\nCERTIFIED DYNAMICS\nTitan-60 Drum Spinner\n\nEngineered for catastrophic kinetic energy transfer in double-elimination heavyweight national tournaments. Driven by high-current brushless motor blocks with active thermal shunt sink.\n\nKINETIC ENERGY DISCHARGE AT TIP VELOCITY\n14.8\nkJ\nCALCULATED MOMENT OF INERTIA: 0.0712 kg·m² @ 680 rad/s\nWeapon Periphery Speed\n6,500 RPM\nChassis Material\nHardox 500 Monocoque\nDrive Inverter System\nDual 24V 120A VESC\nRF Telemetry Link\n915 MHz ExpressLRS 500Hz\nEXPLORE COMBAT ARSENAL\n→\nAUTONOMOUS AVIONICS DOSSIER // FLIGHT ENVELOPE\n//\nPLATFORM: AERO-116 WING\nGOLD MEDAL · BITS PILANI APOGEE\nCENTIMETER RTK GPS ACTIVE\nWINGSPAN: 1,160 MM\nAIRFOIL: MH-60 EPP\nAero-116 Fixed-Wing Autonomous Survey\n\nLong-range aerial reconnaissance platform featuring ArduPilot RTK mission navigation, carbon fiber spar reinforcement, and fail-safe return-to-launch (RTL) telemetry routines.\n\nTELEMETRY RANGE\n25 km\nBidirectional RF\nFLIGHT CEILING\n350 m\nAGL Envelope\nSPRINT VELOCITY\n88 km/h\nCruise: 62 km/h\nAUTONOMOUS CONTROLLER\nPixhawk 6C\nArduPlane RTK\nMISSION ARCHITECTURE: 48 MIN CONTINUOUS AUTONOMOUS SURVEY\nVIEW AVIONICS DOSSIER\n→\nIEEE TRANSACTIONS ON REAL-TIME CONTROL SYSTEMS // PAPER 8821\n400Hz Discrete State Estimation & PID Kernel\n\nHardware interrupt-driven feedback execution on bare-metal ATmega328P / STM32F4. Deterministic 2.5ms loop jitter controlled within 12 microseconds without RTOS preemption overhead.\n\nKERNEL: ATMEGA328P_TIMER1_CTC.C\nCLOCK: 16.000 MHz · PRESCALER 64\n// ATmega328P Timer1 CTC Vector @ 400Hz (2.5ms deterministic tick)\nISR(TIMER1_COMPA_vect) {\n    int16_t current_adc = ADC_read_dma();\n    int16_t error = target_setpoint - current_adc;\n\n    // Q8.8 Fixed-Point PID Execution (Zero Floating Point Penalty)\n    int32_t p_term = ((int32_t)kp_q8 * error) >> 8;\n    integral_accum += error;\n\n    // Dynamic Anti-Windup Clamping [-512, +512]\n    if (integral_accum > 512) integral_accum = 512;\n    else if (integral_accum < -512) integral_accum = -512;\n\n    int32_t i_term = ((int32_t)ki_q8 * integral_accum) >> 8;\n    int32_t d_term = ((int32_t)kd_q8 * (error - prev_error)) >> 8;\n    prev_error = error;\n\n    int16_t u_out = (int16_t)(p_term + i_term + d_term);\n    OCR1A = clamp_pwm(u_out);\n}\nISR Latency:\n1.82 µs Zero-Copy DMA\nLoop Determinism:\n< 0.04% Jitter Window\nFixed-Point:\nQ8.8 Scaled Integer\nSOURCE: /firmware/core/pid_timer1.c\nREV 3.14-PROD\nOSCILLOSCOPE TRACE: E(T) DECAY\n400 Hz REAL-TIME\nCH1: Closed-Loop Response\nCH2: Error e(t)\nCH3: Damping\nPHYSICAL GAIN VERNIER CALIBRATION\n1.82\nKP PROPORTIONAL\n1.820\n0.04\nKI INTEGRAL\n0.040\n0.42\nKD DERIVATIVE\n0.420\nLAUNCH CONTROL LOOP TELEMETRY →\n03 · RACING LEDGER & OLYMPIC PODIUMS\nChampionship Chronicle\n★\n27 NATIONAL PODIUMS · EST. 2023\n\nAuthentic collegiate robotics racing records and national titles secured by the AIRBOTS varsity team across India's premier competitive engineering arenas.\n\nSEASON 2024\nIIT Bombay Techfest RoboWars\nNational Heavyweight Combat Division · Undefeated Double Elimination Bracket\n🥇\n1ST PLACE NATIONAL CHAMPION\nTitan-60 // 14.8 kJ\nSEASON 2025\nBITS Pilani APOGEE Autonomous Survey\nCentimeter RTK Waypoint Tracking & Autonomous Aerial Photogrammetry\n🥇\nGOLD MEDAL AUTONOMOUS UAV\nAero-116 // 25 km\nSEASON 2025\nRobo Arena 2.0 National Tournament\nOfficial Host Lab · Engineered 4 Arena Obstacle Courses & Combat Pit Safety\n🥈\nHOST LAB & TRACK ARCHITECTURE\n4 Courses Deployed\nSEASON 2024\nNIT Warangal Technozion Combat\nFeatherweight Kinetic Strike Division · Semi-Final Knockout\n🥉\nPODIUM BRONZE LAUREL\nStrike-30 // 30kg\nCAMPAIGN ARCHIVE: 27 NATIONAL PODIUMS (2023 – 2026)\nBROWSE ALL 27 CHAMPIONSHIPS\n→\n02 · LABORATORY ARCHITECTURE & PERSONNEL\nThe Cadre\n\nOperational directory, research infrastructure, and engineering leads presiding over Room B-321 at VNRVJIET Hyderabad.\n\nINSTITUTIONAL CHARTER // EST. 2023\nThe Official Competitive Robotics Club of VNRVJIET.\n\nEstablished in 2023 by undergraduate engineers and formally designated as the university's premier technical robotics laboratory in 2025, AIRBOTS operates out of Room B-321 as an active hardware and prototyping facility.\n\nOur multidisciplinary cohort collaborates across structural dynamics, embedded firmware, high-speed motor control loops, autonomous telemetry links, and aerial robotics to engineer tournament-grade platforms for national collegiate championships across India.\n\nPHYSICAL LABORATORY\nRoom B-321\n\nDept. of Electronics & Instrumentation Eng, VNRVJIET\n\nDIVISION TIMELINE\n2023 → 2026\n\nFrom Student Initiative to Official University Lab\n\nTOURNAMENT PODIUMS\n27 Records\n\nNational Wins, Podiums & Autonomous Accolades\n\nCORE OBJECTIVES // STRATEGIC PILLARS\nOperational Focus Areas\n4 ACTIVE ENGINEERING WORKSTREAMS\nPILLAR 01\nTRN-01\nCOMPETITIVE ROBOTICS\nNational Tournaments\n\nDesign, build, and deploy high-performance combat robots and precision systems engineered to win national collegiate robotics tournaments across India.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 02\nRND-02\nRESEARCH & INNOVATION\nHardware R&D\n\nExperiment with custom sensor carrier boards, power distribution matrices, specialized kinematics, and rapid iterative hardware prototyping.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 03\nFAB-03\nHANDS-ON LEARNING\nPrototyping & Machining\n\nDirect practical mastery of CNC milling, additive 3D manufacturing, carbon fiber composites, and precision sheet metal fabrication.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 04\nSYS-04\nTECHNICAL TRAINING\nFirmware & Autonomy\n\nRigorous member development in bare-metal C/C++, discrete 400Hz PID control loops, ROS2 navigation stacks, and real-time computer vision.\n\nSTATUS\nACTIVE PROGRAM\nLEADERSHIP DIRECTORY // CADRE ROSTER\nTeam Leads & Mentors\nOFFICIAL ROSTER // 2025–2026 CYCLE\nROLE\tLEAD ENGINEER / TITLE\tDISCIPLINE & ENGINEERING DOMAIN\tSTATUS\n\nFACULTY ADVISOR\nFAC-ADV\n\t\nSenior Faculty Mentor (Dept. of Electronics & Instrumentation)\nDEPT. OF EIE\n\t\n\nAcademic Guidance, Technical Peer Review & University Administration Interface\n\n\tFACULTY MENTOR\n\nCLUB PRESIDENT\nEXEC-01\n\t\nChief Student Engineer\nOPERATIONS\n\t\n\nRobotics Operations, Tournament Architecture & Cross-Discipline Systems Integration\n\n\tACTIVE LEAD\n\nUAV & FLIGHT LEAD\nAERO-02\n\t\nAerospace Avionics Lead\nAVIONICS\n\t\n\nFixed-Wing UAVs, Long-Range Telemetry Links & Autonomous Aerodynamic Stability\n\n\tACTIVE LEAD\n\nMECHANICAL LEAD\nMECH-03\n\t\nStructural Dynamics Lead\nSTRUCTURES\n\t\n\nHardox Armor Shells, Finite Element Analysis (FEA) & 5-Axis CNC Precision Machining\n\n\tACTIVE LEAD\n\nFIRMWARE LEAD\nEMBD-04\n\t\nEmbedded Systems Lead\nFIRMWARE\n\t\n\nBare-Metal C/C++, 400Hz Discrete PID Control Loops & Low-Latency SPI/CAN Sensor Buses\n\n\tACTIVE LEAD\n\nAI & PERCEPTION LEAD\nNVAI-05\n\t\nNavigation & Robotics AI Lead\nAUTONOMY\n\t\n\nEdge Machine Vision, SLAM Trajectory Planning, Point-Cloud Processing & ROS2 Stacks\n\n\tACTIVE LEAD\n\nPOWER SYSTEMS LEAD\nPOWR-06\n\t\nHigh-Current Power Lead\nPOWER\n\t\n\nBattery Management Systems, Inverter Thermal Dissipation & 6S-12S LiPo Distribution\n\n\tACTIVE LEAD\n\nFOUNDING COHORT\nFND-00\n\t\nFounding Engineers (Est. 2023)\nFOUNDING\n\t\n\nFoundational System Architecture, Machine Tooling Acquisition & Laboratory Charter\n\n\tEST. 2023\nVNRVJIET HARDWARE FOUNDRY // CANDIDACY DOSSIER\nJOIN THE FOUNDRY · ROOM B-321 INTAKE ACTIVE\nCOHORT '26 ROLLING INTAKE\nLAB BADGE CLEARANCE REQUIRED\nOPEN SPECIALIZED DISCIPLINES & WORKSTREAMS:\nTRACK 01\nMechanical Dynamics\n\nSolidWorks FEA modeling, 5-axis CNC machining, Hardox 500 armor welding, and high-impact torsional kinetic analysis.\n\nHARDWARE FABRICATION\nTRACK 02\nEmbedded Firmware\n\nBare-metal C/C++, 400Hz discrete PID state estimation, low-jitter timer interrupts, and STM32/ATmega hardware peripherals.\n\nCONTROLS & FIRMWARE\nTRACK 03\nAvionics & Flight\n\nFixed-wing aerodynamic design, Pixhawk 6C / ArduPilot RTK mission planning, and 25km long-range RF telemetry links.\n\nAEROSPACE SYSTEMS\nTRACK 04\nComputer Vision & SLAM\n\nEdge AI on NVIDIA Jetson, ROS2 navigation, LiDAR point cloud registration, and real-time autonomous obstacle mapping.\n\nAUTONOMOUS AI\nOpen to all dedicated engineering undergraduates at VNRVJIET. Candidates are evaluated on technical curiosity, hands-on commitment, and collaborative problem-solving.\nSUBMIT CANDIDACY DOSSIER →\nINSTITUTIONAL REPOSITORY // AIRBOTS FOUNDRY\nAIRBOTS VNRVJIET\n\nDepartment of Electronics & Instrumentation Engineering, Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering & Technology.\n\nGEOLOCATION: 17.5385° N, 78.3860° E\nHARDWARE FACILITY ROOM B-321\nEST. 2023 · 27 NATIONAL PODIUM RECORDS\nPLATFORMS & HARDWARE\nFLT-01\nTitan-60 Combat Heavyweight\nAero-116 Fixed-Wing UAV\nHardox 500 Monocoque Shells\n5-Axis CNC & Rapid Prototyping\nTELEMETRY & CONTROLS\nTLM-02\n400Hz Discrete PID Kernel\nBare-Metal ATmega328P DMA\nReal-Time Step Response Tuning\n915MHz ExpressLRS Telemetry\nTOURNAMENTS & HONORS\nTRN-03\nIIT Bombay Techfest (1st Place)\nBITS Pilani APOGEE (Gold Medal)\nRobo Arena 2.0 (Host Laboratory)\n27-Podium Championship Archive\nLABORATORY & DISPATCH\nDIR-04\nRoom B-321 Hardware Foundry\nCadre Leadership Directory\nEngineering Candidate Intake\nInstitutional Safety Charter\nAIRBOTS FOUNDRY\n© 2026 AIRBOTS VNRVJIET. ALL RIGHTS RESERVED.\n|\nHYDERABAD, TELANGANA, INDIA\nCLUB CHARTER & SAFETY DIRECTIVE\nJOIN THE CADRE →"
+      ],
+      "aeroSpecsFound": true,
+      "aeroSpecsSample": [
+        "▲\nAIRBOTS\nROOM B-321 · VNRVJIET\nHOME\nROBOTS\nTELEMETRY\nTOURNAMENTS\nCADRE\nINTAKE\nPORTAL\nMEMBER PORTAL\n→\nAPERTURE STOP\n//\nFRAME 10 OF 10\n· 100% SHIFTED RAW\nEXPLORE FLEET & LAB\n↓\n01 · FLEET ARCHITECTURE & HEAVY COMBAT\nFleet Architecture\n\nIndustrial combat robotics and autonomous survey avionics engineered from first principles in Room B-321 at VNRVJIET.\n\nHEAVYWEIGHT PLATFORM · CHASSIS REV 4.2\n//\nSERIAL ID: TTN-60-HYD\nNATIONAL 1ST PLACE · IIT BOMBAY TECHFEST\nHARDOX 500 ARMOR PLATE\n8MM CNC-MILLED GLACIS // 1200 MPA YIELD\n6,500 RPM TUNGSTEN DRUM\nASYMMETRIC COUNTERWEIGHT // 14.8 KJ DISCHARGE\nCOMBAT MASS: 60.00 KG\nDUAL 24V 120A VESC INVERTERS\nBALLISTIC CALIBRATION CERTIFICATE\nCERTIFIED DYNAMICS\nTitan-60 Drum Spinner\n\nEngineered for catastrophic kinetic energy transfer in double-elimination heavyweight national tournaments. Driven by high-current brushless motor blocks with active thermal shunt sink.\n\nKINETIC ENERGY DISCHARGE AT TIP VELOCITY\n14.8\nkJ\nCALCULATED MOMENT OF INERTIA: 0.0712 kg·m² @ 680 rad/s\nWeapon Periphery Speed\n6,500 RPM\nChassis Material\nHardox 500 Monocoque\nDrive Inverter System\nDual 24V 120A VESC\nRF Telemetry Link\n915 MHz ExpressLRS 500Hz\nEXPLORE COMBAT ARSENAL\n→\nAUTONOMOUS AVIONICS DOSSIER // FLIGHT ENVELOPE\n//\nPLATFORM: AERO-116 WING\nGOLD MEDAL · BITS PILANI APOGEE\nCENTIMETER RTK GPS ACTIVE\nWINGSPAN: 1,160 MM\nAIRFOIL: MH-60 EPP\nAero-116 Fixed-Wing Autonomous Survey\n\nLong-range aerial reconnaissance platform featuring ArduPilot RTK mission navigation, carbon fiber spar reinforcement, and fail-safe return-to-launch (RTL) telemetry routines.\n\nTELEMETRY RANGE\n25 km\nBidirectional RF\nFLIGHT CEILING\n350 m\nAGL Envelope\nSPRINT VELOCITY\n88 km/h\nCruise: 62 km/h\nAUTONOMOUS CONTROLLER\nPixhawk 6C\nArduPlane RTK\nMISSION ARCHITECTURE: 48 MIN CONTINUOUS AUTONOMOUS SURVEY\nVIEW AVIONICS DOSSIER\n→\nIEEE TRANSACTIONS ON REAL-TIME CONTROL SYSTEMS // PAPER 8821\n400Hz Discrete State Estimation & PID Kernel\n\nHardware interrupt-driven feedback execution on bare-metal ATmega328P / STM32F4. Deterministic 2.5ms loop jitter controlled within 12 microseconds without RTOS preemption overhead.\n\nKERNEL: ATMEGA328P_TIMER1_CTC.C\nCLOCK: 16.000 MHz · PRESCALER 64\n// ATmega328P Timer1 CTC Vector @ 400Hz (2.5ms deterministic tick)\nISR(TIMER1_COMPA_vect) {\n    int16_t current_adc = ADC_read_dma();\n    int16_t error = target_setpoint - current_adc;\n\n    // Q8.8 Fixed-Point PID Execution (Zero Floating Point Penalty)\n    int32_t p_term = ((int32_t)kp_q8 * error) >> 8;\n    integral_accum += error;\n\n    // Dynamic Anti-Windup Clamping [-512, +512]\n    if (integral_accum > 512) integral_accum = 512;\n    else if (integral_accum < -512) integral_accum = -512;\n\n    int32_t i_term = ((int32_t)ki_q8 * integral_accum) >> 8;\n    int32_t d_term = ((int32_t)kd_q8 * (error - prev_error)) >> 8;\n    prev_error = error;\n\n    int16_t u_out = (int16_t)(p_term + i_term + d_term);\n    OCR1A = clamp_pwm(u_out);\n}\nISR Latency:\n1.82 µs Zero-Copy DMA\nLoop Determinism:\n< 0.04% Jitter Window\nFixed-Point:\nQ8.8 Scaled Integer\nSOURCE: /firmware/core/pid_timer1.c\nREV 3.14-PROD\nOSCILLOSCOPE TRACE: E(T) DECAY\n400 Hz REAL-TIME\nCH1: Closed-Loop Response\nCH2: Error e(t)\nCH3: Damping\nPHYSICAL GAIN VERNIER CALIBRATION\n1.82\nKP PROPORTIONAL\n1.820\n0.04\nKI INTEGRAL\n0.040\n0.42\nKD DERIVATIVE\n0.420\nLAUNCH CONTROL LOOP TELEMETRY →\n03 · RACING LEDGER & OLYMPIC PODIUMS\nChampionship Chronicle\n★\n27 NATIONAL PODIUMS · EST. 2023\n\nAuthentic collegiate robotics racing records and national titles secured by the AIRBOTS varsity team across India's premier competitive engineering arenas.\n\nSEASON 2024\nIIT Bombay Techfest RoboWars\nNational Heavyweight Combat Division · Undefeated Double Elimination Bracket\n🥇\n1ST PLACE NATIONAL CHAMPION\nTitan-60 // 14.8 kJ\nSEASON 2025\nBITS Pilani APOGEE Autonomous Survey\nCentimeter RTK Waypoint Tracking & Autonomous Aerial Photogrammetry\n🥇\nGOLD MEDAL AUTONOMOUS UAV\nAero-116 // 25 km\nSEASON 2025\nRobo Arena 2.0 National Tournament\nOfficial Host Lab · Engineered 4 Arena Obstacle Courses & Combat Pit Safety\n🥈\nHOST LAB & TRACK ARCHITECTURE\n4 Courses Deployed\nSEASON 2024\nNIT Warangal Technozion Combat\nFeatherweight Kinetic Strike Division · Semi-Final Knockout\n🥉\nPODIUM BRONZE LAUREL\nStrike-30 // 30kg\nCAMPAIGN ARCHIVE: 27 NATIONAL PODIUMS (2023 – 2026)\nBROWSE ALL 27 CHAMPIONSHIPS\n→\n02 · LABORATORY ARCHITECTURE & PERSONNEL\nThe Cadre\n\nOperational directory, research infrastructure, and engineering leads presiding over Room B-321 at VNRVJIET Hyderabad.\n\nINSTITUTIONAL CHARTER // EST. 2023\nThe Official Competitive Robotics Club of VNRVJIET.\n\nEstablished in 2023 by undergraduate engineers and formally designated as the university's premier technical robotics laboratory in 2025, AIRBOTS operates out of Room B-321 as an active hardware and prototyping facility.\n\nOur multidisciplinary cohort collaborates across structural dynamics, embedded firmware, high-speed motor control loops, autonomous telemetry links, and aerial robotics to engineer tournament-grade platforms for national collegiate championships across India.\n\nPHYSICAL LABORATORY\nRoom B-321\n\nDept. of Electronics & Instrumentation Eng, VNRVJIET\n\nDIVISION TIMELINE\n2023 → 2026\n\nFrom Student Initiative to Official University Lab\n\nTOURNAMENT PODIUMS\n27 Records\n\nNational Wins, Podiums & Autonomous Accolades\n\nCORE OBJECTIVES // STRATEGIC PILLARS\nOperational Focus Areas\n4 ACTIVE ENGINEERING WORKSTREAMS\nPILLAR 01\nTRN-01\nCOMPETITIVE ROBOTICS\nNational Tournaments\n\nDesign, build, and deploy high-performance combat robots and precision systems engineered to win national collegiate robotics tournaments across India.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 02\nRND-02\nRESEARCH & INNOVATION\nHardware R&D\n\nExperiment with custom sensor carrier boards, power distribution matrices, specialized kinematics, and rapid iterative hardware prototyping.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 03\nFAB-03\nHANDS-ON LEARNING\nPrototyping & Machining\n\nDirect practical mastery of CNC milling, additive 3D manufacturing, carbon fiber composites, and precision sheet metal fabrication.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 04\nSYS-04\nTECHNICAL TRAINING\nFirmware & Autonomy\n\nRigorous member development in bare-metal C/C++, discrete 400Hz PID control loops, ROS2 navigation stacks, and real-time computer vision.\n\nSTATUS\nACTIVE PROGRAM\nLEADERSHIP DIRECTORY // CADRE ROSTER\nTeam Leads & Mentors\nOFFICIAL ROSTER // 2025–2026 CYCLE\nROLE\tLEAD ENGINEER / TITLE\tDISCIPLINE & ENGINEERING DOMAIN\tSTATUS\n\nFACULTY ADVISOR\nFAC-ADV\n\t\nSenior Faculty Mentor (Dept. of Electronics & Instrumentation)\nDEPT. OF EIE\n\t\n\nAcademic Guidance, Technical Peer Review & University Administration Interface\n\n\tFACULTY MENTOR\n\nCLUB PRESIDENT\nEXEC-01\n\t\nChief Student Engineer\nOPERATIONS\n\t\n\nRobotics Operations, Tournament Architecture & Cross-Discipline Systems Integration\n\n\tACTIVE LEAD\n\nUAV & FLIGHT LEAD\nAERO-02\n\t\nAerospace Avionics Lead\nAVIONICS\n\t\n\nFixed-Wing UAVs, Long-Range Telemetry Links & Autonomous Aerodynamic Stability\n\n\tACTIVE LEAD\n\nMECHANICAL LEAD\nMECH-03\n\t\nStructural Dynamics Lead\nSTRUCTURES\n\t\n\nHardox Armor Shells, Finite Element Analysis (FEA) & 5-Axis CNC Precision Machining\n\n\tACTIVE LEAD\n\nFIRMWARE LEAD\nEMBD-04\n\t\nEmbedded Systems Lead\nFIRMWARE\n\t\n\nBare-Metal C/C++, 400Hz Discrete PID Control Loops & Low-Latency SPI/CAN Sensor Buses\n\n\tACTIVE LEAD\n\nAI & PERCEPTION LEAD\nNVAI-05\n\t\nNavigation & Robotics AI Lead\nAUTONOMY\n\t\n\nEdge Machine Vision, SLAM Trajectory Planning, Point-Cloud Processing & ROS2 Stacks\n\n\tACTIVE LEAD\n\nPOWER SYSTEMS LEAD\nPOWR-06\n\t\nHigh-Current Power Lead\nPOWER\n\t\n\nBattery Management Systems, Inverter Thermal Dissipation & 6S-12S LiPo Distribution\n\n\tACTIVE LEAD\n\nFOUNDING COHORT\nFND-00\n\t\nFounding Engineers (Est. 2023)\nFOUNDING\n\t\n\nFoundational System Architecture, Machine Tooling Acquisition & Laboratory Charter\n\n\tEST. 2023\nVNRVJIET HARDWARE FOUNDRY // CANDIDACY DOSSIER\nJOIN THE FOUNDRY · ROOM B-321 INTAKE ACTIVE\nCOHORT '26 ROLLING INTAKE\nLAB BADGE CLEARANCE REQUIRED\nOPEN SPECIALIZED DISCIPLINES & WORKSTREAMS:\nTRACK 01\nMechanical Dynamics\n\nSolidWorks FEA modeling, 5-axis CNC machining, Hardox 500 armor welding, and high-impact torsional kinetic analysis.\n\nHARDWARE FABRICATION\nTRACK 02\nEmbedded Firmware\n\nBare-metal C/C++, 400Hz discrete PID state estimation, low-jitter timer interrupts, and STM32/ATmega hardware peripherals.\n\nCONTROLS & FIRMWARE\nTRACK 03\nAvionics & Flight\n\nFixed-wing aerodynamic design, Pixhawk 6C / ArduPilot RTK mission planning, and 25km long-range RF telemetry links.\n\nAEROSPACE SYSTEMS\nTRACK 04\nComputer Vision & SLAM\n\nEdge AI on NVIDIA Jetson, ROS2 navigation, LiDAR point cloud registration, and real-time autonomous obstacle mapping.\n\nAUTONOMOUS AI\nOpen to all dedicated engineering undergraduates at VNRVJIET. Candidates are evaluated on technical curiosity, hands-on commitment, and collaborative problem-solving.\nSUBMIT CANDIDACY DOSSIER →\nINSTITUTIONAL REPOSITORY // AIRBOTS FOUNDRY\nAIRBOTS VNRVJIET\n\nDepartment of Electronics & Instrumentation Engineering, Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering & Technology.\n\nGEOLOCATION: 17.5385° N, 78.3860° E\nHARDWARE FACILITY ROOM B-321\nEST. 2023 · 27 NATIONAL PODIUM RECORDS\nPLATFORMS & HARDWARE\nFLT-01\nTitan-60 Combat Heavyweight\nAero-116 Fixed-Wing UAV\nHardox 500 Monocoque Shells\n5-Axis CNC & Rapid Prototyping\nTELEMETRY & CONTROLS\nTLM-02\n400Hz Discrete PID Kernel\nBare-Metal ATmega328P DMA\nReal-Time Step Response Tuning\n915MHz ExpressLRS Telemetry\nTOURNAMENTS & HONORS\nTRN-03\nIIT Bombay Techfest (1st Place)\nBITS Pilani APOGEE (Gold Medal)\nRobo Arena 2.0 (Host Laboratory)\n27-Podium Championship Archive\nLABORATORY & DISPATCH\nDIR-04\nRoom B-321 Hardware Foundry\nCadre Leadership Directory\nEngineering Candidate Intake\nInstitutional Safety Charter\nAIRBOTS FOUNDRY\n© 2026 AIRBOTS VNRVJIET. ALL RIGHTS RESERVED.\n|\nHYDERABAD, TELANGANA, INDIA\nCLUB CHARTER & SAFETY DIRECTIVE\nJOIN THE CADRE →",
+        "▲\nAIRBOTS\nROOM B-321 · VNRVJIET\nHOME\nROBOTS\nTELEMETRY\nTOURNAMENTS\nCADRE\nINTAKE\nPORTAL\nMEMBER PORTAL\n→\nAPERTURE STOP\n//\nFRAME 10 OF 10\n· 100% SHIFTED RAW\nEXPLORE FLEET & LAB\n↓\n01 · FLEET ARCHITECTURE & HEAVY COMBAT\nFleet Architecture\n\nIndustrial combat robotics and autonomous survey avionics engineered from first principles in Room B-321 at VNRVJIET.\n\nHEAVYWEIGHT PLATFORM · CHASSIS REV 4.2\n//\nSERIAL ID: TTN-60-HYD\nNATIONAL 1ST PLACE · IIT BOMBAY TECHFEST\nHARDOX 500 ARMOR PLATE\n8MM CNC-MILLED GLACIS // 1200 MPA YIELD\n6,500 RPM TUNGSTEN DRUM\nASYMMETRIC COUNTERWEIGHT // 14.8 KJ DISCHARGE\nCOMBAT MASS: 60.00 KG\nDUAL 24V 120A VESC INVERTERS\nBALLISTIC CALIBRATION CERTIFICATE\nCERTIFIED DYNAMICS\nTitan-60 Drum Spinner\n\nEngineered for catastrophic kinetic energy transfer in double-elimination heavyweight national tournaments. Driven by high-current brushless motor blocks with active thermal shunt sink.\n\nKINETIC ENERGY DISCHARGE AT TIP VELOCITY\n14.8\nkJ\nCALCULATED MOMENT OF INERTIA: 0.0712 kg·m² @ 680 rad/s\nWeapon Periphery Speed\n6,500 RPM\nChassis Material\nHardox 500 Monocoque\nDrive Inverter System\nDual 24V 120A VESC\nRF Telemetry Link\n915 MHz ExpressLRS 500Hz\nEXPLORE COMBAT ARSENAL\n→\nAUTONOMOUS AVIONICS DOSSIER // FLIGHT ENVELOPE\n//\nPLATFORM: AERO-116 WING\nGOLD MEDAL · BITS PILANI APOGEE\nCENTIMETER RTK GPS ACTIVE\nWINGSPAN: 1,160 MM\nAIRFOIL: MH-60 EPP\nAero-116 Fixed-Wing Autonomous Survey\n\nLong-range aerial reconnaissance platform featuring ArduPilot RTK mission navigation, carbon fiber spar reinforcement, and fail-safe return-to-launch (RTL) telemetry routines.\n\nTELEMETRY RANGE\n25 km\nBidirectional RF\nFLIGHT CEILING\n350 m\nAGL Envelope\nSPRINT VELOCITY\n88 km/h\nCruise: 62 km/h\nAUTONOMOUS CONTROLLER\nPixhawk 6C\nArduPlane RTK\nMISSION ARCHITECTURE: 48 MIN CONTINUOUS AUTONOMOUS SURVEY\nVIEW AVIONICS DOSSIER\n→\nIEEE TRANSACTIONS ON REAL-TIME CONTROL SYSTEMS // PAPER 8821\n400Hz Discrete State Estimation & PID Kernel\n\nHardware interrupt-driven feedback execution on bare-metal ATmega328P / STM32F4. Deterministic 2.5ms loop jitter controlled within 12 microseconds without RTOS preemption overhead.\n\nKERNEL: ATMEGA328P_TIMER1_CTC.C\nCLOCK: 16.000 MHz · PRESCALER 64\n// ATmega328P Timer1 CTC Vector @ 400Hz (2.5ms deterministic tick)\nISR(TIMER1_COMPA_vect) {\n    int16_t current_adc = ADC_read_dma();\n    int16_t error = target_setpoint - current_adc;\n\n    // Q8.8 Fixed-Point PID Execution (Zero Floating Point Penalty)\n    int32_t p_term = ((int32_t)kp_q8 * error) >> 8;\n    integral_accum += error;\n\n    // Dynamic Anti-Windup Clamping [-512, +512]\n    if (integral_accum > 512) integral_accum = 512;\n    else if (integral_accum < -512) integral_accum = -512;\n\n    int32_t i_term = ((int32_t)ki_q8 * integral_accum) >> 8;\n    int32_t d_term = ((int32_t)kd_q8 * (error - prev_error)) >> 8;\n    prev_error = error;\n\n    int16_t u_out = (int16_t)(p_term + i_term + d_term);\n    OCR1A = clamp_pwm(u_out);\n}\nISR Latency:\n1.82 µs Zero-Copy DMA\nLoop Determinism:\n< 0.04% Jitter Window\nFixed-Point:\nQ8.8 Scaled Integer\nSOURCE: /firmware/core/pid_timer1.c\nREV 3.14-PROD\nOSCILLOSCOPE TRACE: E(T) DECAY\n400 Hz REAL-TIME\nCH1: Closed-Loop Response\nCH2: Error e(t)\nCH3: Damping\nPHYSICAL GAIN VERNIER CALIBRATION\n1.82\nKP PROPORTIONAL\n1.820\n0.04\nKI INTEGRAL\n0.040\n0.42\nKD DERIVATIVE\n0.420\nLAUNCH CONTROL LOOP TELEMETRY →\n03 · RACING LEDGER & OLYMPIC PODIUMS\nChampionship Chronicle\n★\n27 NATIONAL PODIUMS · EST. 2023\n\nAuthentic collegiate robotics racing records and national titles secured by the AIRBOTS varsity team across India's premier competitive engineering arenas.\n\nSEASON 2024\nIIT Bombay Techfest RoboWars\nNational Heavyweight Combat Division · Undefeated Double Elimination Bracket\n🥇\n1ST PLACE NATIONAL CHAMPION\nTitan-60 // 14.8 kJ\nSEASON 2025\nBITS Pilani APOGEE Autonomous Survey\nCentimeter RTK Waypoint Tracking & Autonomous Aerial Photogrammetry\n🥇\nGOLD MEDAL AUTONOMOUS UAV\nAero-116 // 25 km\nSEASON 2025\nRobo Arena 2.0 National Tournament\nOfficial Host Lab · Engineered 4 Arena Obstacle Courses & Combat Pit Safety\n🥈\nHOST LAB & TRACK ARCHITECTURE\n4 Courses Deployed\nSEASON 2024\nNIT Warangal Technozion Combat\nFeatherweight Kinetic Strike Division · Semi-Final Knockout\n🥉\nPODIUM BRONZE LAUREL\nStrike-30 // 30kg\nCAMPAIGN ARCHIVE: 27 NATIONAL PODIUMS (2023 – 2026)\nBROWSE ALL 27 CHAMPIONSHIPS\n→\n02 · LABORATORY ARCHITECTURE & PERSONNEL\nThe Cadre\n\nOperational directory, research infrastructure, and engineering leads presiding over Room B-321 at VNRVJIET Hyderabad.\n\nINSTITUTIONAL CHARTER // EST. 2023\nThe Official Competitive Robotics Club of VNRVJIET.\n\nEstablished in 2023 by undergraduate engineers and formally designated as the university's premier technical robotics laboratory in 2025, AIRBOTS operates out of Room B-321 as an active hardware and prototyping facility.\n\nOur multidisciplinary cohort collaborates across structural dynamics, embedded firmware, high-speed motor control loops, autonomous telemetry links, and aerial robotics to engineer tournament-grade platforms for national collegiate championships across India.\n\nPHYSICAL LABORATORY\nRoom B-321\n\nDept. of Electronics & Instrumentation Eng, VNRVJIET\n\nDIVISION TIMELINE\n2023 → 2026\n\nFrom Student Initiative to Official University Lab\n\nTOURNAMENT PODIUMS\n27 Records\n\nNational Wins, Podiums & Autonomous Accolades\n\nCORE OBJECTIVES // STRATEGIC PILLARS\nOperational Focus Areas\n4 ACTIVE ENGINEERING WORKSTREAMS\nPILLAR 01\nTRN-01\nCOMPETITIVE ROBOTICS\nNational Tournaments\n\nDesign, build, and deploy high-performance combat robots and precision systems engineered to win national collegiate robotics tournaments across India.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 02\nRND-02\nRESEARCH & INNOVATION\nHardware R&D\n\nExperiment with custom sensor carrier boards, power distribution matrices, specialized kinematics, and rapid iterative hardware prototyping.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 03\nFAB-03\nHANDS-ON LEARNING\nPrototyping & Machining\n\nDirect practical mastery of CNC milling, additive 3D manufacturing, carbon fiber composites, and precision sheet metal fabrication.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 04\nSYS-04\nTECHNICAL TRAINING\nFirmware & Autonomy\n\nRigorous member development in bare-metal C/C++, discrete 400Hz PID control loops, ROS2 navigation stacks, and real-time computer vision.\n\nSTATUS\nACTIVE PROGRAM\nLEADERSHIP DIRECTORY // CADRE ROSTER\nTeam Leads & Mentors\nOFFICIAL ROSTER // 2025–2026 CYCLE\nROLE\tLEAD ENGINEER / TITLE\tDISCIPLINE & ENGINEERING DOMAIN\tSTATUS\n\nFACULTY ADVISOR\nFAC-ADV\n\t\nSenior Faculty Mentor (Dept. of Electronics & Instrumentation)\nDEPT. OF EIE\n\t\n\nAcademic Guidance, Technical Peer Review & University Administration Interface\n\n\tFACULTY MENTOR\n\nCLUB PRESIDENT\nEXEC-01\n\t\nChief Student Engineer\nOPERATIONS\n\t\n\nRobotics Operations, Tournament Architecture & Cross-Discipline Systems Integration\n\n\tACTIVE LEAD\n\nUAV & FLIGHT LEAD\nAERO-02\n\t\nAerospace Avionics Lead\nAVIONICS\n\t\n\nFixed-Wing UAVs, Long-Range Telemetry Links & Autonomous Aerodynamic Stability\n\n\tACTIVE LEAD\n\nMECHANICAL LEAD\nMECH-03\n\t\nStructural Dynamics Lead\nSTRUCTURES\n\t\n\nHardox Armor Shells, Finite Element Analysis (FEA) & 5-Axis CNC Precision Machining\n\n\tACTIVE LEAD\n\nFIRMWARE LEAD\nEMBD-04\n\t\nEmbedded Systems Lead\nFIRMWARE\n\t\n\nBare-Metal C/C++, 400Hz Discrete PID Control Loops & Low-Latency SPI/CAN Sensor Buses\n\n\tACTIVE LEAD\n\nAI & PERCEPTION LEAD\nNVAI-05\n\t\nNavigation & Robotics AI Lead\nAUTONOMY\n\t\n\nEdge Machine Vision, SLAM Trajectory Planning, Point-Cloud Processing & ROS2 Stacks\n\n\tACTIVE LEAD\n\nPOWER SYSTEMS LEAD\nPOWR-06\n\t\nHigh-Current Power Lead\nPOWER\n\t\n\nBattery Management Systems, Inverter Thermal Dissipation & 6S-12S LiPo Distribution\n\n\tACTIVE LEAD\n\nFOUNDING COHORT\nFND-00\n\t\nFounding Engineers (Est. 2023)\nFOUNDING\n\t\n\nFoundational System Architecture, Machine Tooling Acquisition & Laboratory Charter\n\n\tEST. 2023\nVNRVJIET HARDWARE FOUNDRY // CANDIDACY DOSSIER\nJOIN THE FOUNDRY · ROOM B-321 INTAKE ACTIVE\nCOHORT '26 ROLLING INTAKE\nLAB BADGE CLEARANCE REQUIRED\nOPEN SPECIALIZED DISCIPLINES & WORKSTREAMS:\nTRACK 01\nMechanical Dynamics\n\nSolidWorks FEA modeling, 5-axis CNC machining, Hardox 500 armor welding, and high-impact torsional kinetic analysis.\n\nHARDWARE FABRICATION\nTRACK 02\nEmbedded Firmware\n\nBare-metal C/C++, 400Hz discrete PID state estimation, low-jitter timer interrupts, and STM32/ATmega hardware peripherals.\n\nCONTROLS & FIRMWARE\nTRACK 03\nAvionics & Flight\n\nFixed-wing aerodynamic design, Pixhawk 6C / ArduPilot RTK mission planning, and 25km long-range RF telemetry links.\n\nAEROSPACE SYSTEMS\nTRACK 04\nComputer Vision & SLAM\n\nEdge AI on NVIDIA Jetson, ROS2 navigation, LiDAR point cloud registration, and real-time autonomous obstacle mapping.\n\nAUTONOMOUS AI\nOpen to all dedicated engineering undergraduates at VNRVJIET. Candidates are evaluated on technical curiosity, hands-on commitment, and collaborative problem-solving.\nSUBMIT CANDIDACY DOSSIER →\nINSTITUTIONAL REPOSITORY // AIRBOTS FOUNDRY\nAIRBOTS VNRVJIET\n\nDepartment of Electronics & Instrumentation Engineering, Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering & Technology.\n\nGEOLOCATION: 17.5385° N, 78.3860° E\nHARDWARE FACILITY ROOM B-321\nEST. 2023 · 27 NATIONAL PODIUM RECORDS\nPLATFORMS & HARDWARE\nFLT-01\nTitan-60 Combat Heavyweight\nAero-116 Fixed-Wing UAV\nHardox 500 Monocoque Shells\n5-Axis CNC & Rapid Prototyping\nTELEMETRY & CONTROLS\nTLM-02\n400Hz Discrete PID Kernel\nBare-Metal ATmega328P DMA\nReal-Time Step Response Tuning\n915MHz ExpressLRS Telemetry\nTOURNAMENTS & HONORS\nTRN-03\nIIT Bombay Techfest (1st Place)\nBITS Pilani APOGEE (Gold Medal)\nRobo Arena 2.0 (Host Laboratory)\n27-Podium Championship Archive\nLABORATORY & DISPATCH\nDIR-04\nRoom B-321 Hardware Foundry\nCadre Leadership Directory\nEngineering Candidate Intake\nInstitutional Safety Charter\nAIRBOTS FOUNDRY\n© 2026 AIRBOTS VNRVJIET. ALL RIGHTS RESERVED.\n|\nHYDERABAD, TELANGANA, INDIA\nCLUB CHARTER & SAFETY DIRECTIVE\nJOIN THE CADRE →",
+        "▲\nAIRBOTS\nROOM B-321 · VNRVJIET\nHOME\nROBOTS\nTELEMETRY\nTOURNAMENTS\nCADRE\nINTAKE\nPORTAL\nMEMBER PORTAL\n→\nAPERTURE STOP\n//\nFRAME 10 OF 10\n· 100% SHIFTED RAW\nEXPLORE FLEET & LAB\n↓\n01 · FLEET ARCHITECTURE & HEAVY COMBAT\nFleet Architecture\n\nIndustrial combat robotics and autonomous survey avionics engineered from first principles in Room B-321 at VNRVJIET.\n\nHEAVYWEIGHT PLATFORM · CHASSIS REV 4.2\n//\nSERIAL ID: TTN-60-HYD\nNATIONAL 1ST PLACE · IIT BOMBAY TECHFEST\nHARDOX 500 ARMOR PLATE\n8MM CNC-MILLED GLACIS // 1200 MPA YIELD\n6,500 RPM TUNGSTEN DRUM\nASYMMETRIC COUNTERWEIGHT // 14.8 KJ DISCHARGE\nCOMBAT MASS: 60.00 KG\nDUAL 24V 120A VESC INVERTERS\nBALLISTIC CALIBRATION CERTIFICATE\nCERTIFIED DYNAMICS\nTitan-60 Drum Spinner\n\nEngineered for catastrophic kinetic energy transfer in double-elimination heavyweight national tournaments. Driven by high-current brushless motor blocks with active thermal shunt sink.\n\nKINETIC ENERGY DISCHARGE AT TIP VELOCITY\n14.8\nkJ\nCALCULATED MOMENT OF INERTIA: 0.0712 kg·m² @ 680 rad/s\nWeapon Periphery Speed\n6,500 RPM\nChassis Material\nHardox 500 Monocoque\nDrive Inverter System\nDual 24V 120A VESC\nRF Telemetry Link\n915 MHz ExpressLRS 500Hz\nEXPLORE COMBAT ARSENAL\n→\nAUTONOMOUS AVIONICS DOSSIER // FLIGHT ENVELOPE\n//\nPLATFORM: AERO-116 WING\nGOLD MEDAL · BITS PILANI APOGEE\nCENTIMETER RTK GPS ACTIVE\nWINGSPAN: 1,160 MM\nAIRFOIL: MH-60 EPP\nAero-116 Fixed-Wing Autonomous Survey\n\nLong-range aerial reconnaissance platform featuring ArduPilot RTK mission navigation, carbon fiber spar reinforcement, and fail-safe return-to-launch (RTL) telemetry routines.\n\nTELEMETRY RANGE\n25 km\nBidirectional RF\nFLIGHT CEILING\n350 m\nAGL Envelope\nSPRINT VELOCITY\n88 km/h\nCruise: 62 km/h\nAUTONOMOUS CONTROLLER\nPixhawk 6C\nArduPlane RTK\nMISSION ARCHITECTURE: 48 MIN CONTINUOUS AUTONOMOUS SURVEY\nVIEW AVIONICS DOSSIER\n→\nIEEE TRANSACTIONS ON REAL-TIME CONTROL SYSTEMS // PAPER 8821\n400Hz Discrete State Estimation & PID Kernel\n\nHardware interrupt-driven feedback execution on bare-metal ATmega328P / STM32F4. Deterministic 2.5ms loop jitter controlled within 12 microseconds without RTOS preemption overhead.\n\nKERNEL: ATMEGA328P_TIMER1_CTC.C\nCLOCK: 16.000 MHz · PRESCALER 64\n// ATmega328P Timer1 CTC Vector @ 400Hz (2.5ms deterministic tick)\nISR(TIMER1_COMPA_vect) {\n    int16_t current_adc = ADC_read_dma();\n    int16_t error = target_setpoint - current_adc;\n\n    // Q8.8 Fixed-Point PID Execution (Zero Floating Point Penalty)\n    int32_t p_term = ((int32_t)kp_q8 * error) >> 8;\n    integral_accum += error;\n\n    // Dynamic Anti-Windup Clamping [-512, +512]\n    if (integral_accum > 512) integral_accum = 512;\n    else if (integral_accum < -512) integral_accum = -512;\n\n    int32_t i_term = ((int32_t)ki_q8 * integral_accum) >> 8;\n    int32_t d_term = ((int32_t)kd_q8 * (error - prev_error)) >> 8;\n    prev_error = error;\n\n    int16_t u_out = (int16_t)(p_term + i_term + d_term);\n    OCR1A = clamp_pwm(u_out);\n}\nISR Latency:\n1.82 µs Zero-Copy DMA\nLoop Determinism:\n< 0.04% Jitter Window\nFixed-Point:\nQ8.8 Scaled Integer\nSOURCE: /firmware/core/pid_timer1.c\nREV 3.14-PROD\nOSCILLOSCOPE TRACE: E(T) DECAY\n400 Hz REAL-TIME\nCH1: Closed-Loop Response\nCH2: Error e(t)\nCH3: Damping\nPHYSICAL GAIN VERNIER CALIBRATION\n1.82\nKP PROPORTIONAL\n1.820\n0.04\nKI INTEGRAL\n0.040\n0.42\nKD DERIVATIVE\n0.420\nLAUNCH CONTROL LOOP TELEMETRY →\n03 · RACING LEDGER & OLYMPIC PODIUMS\nChampionship Chronicle\n★\n27 NATIONAL PODIUMS · EST. 2023\n\nAuthentic collegiate robotics racing records and national titles secured by the AIRBOTS varsity team across India's premier competitive engineering arenas.\n\nSEASON 2024\nIIT Bombay Techfest RoboWars\nNational Heavyweight Combat Division · Undefeated Double Elimination Bracket\n🥇\n1ST PLACE NATIONAL CHAMPION\nTitan-60 // 14.8 kJ\nSEASON 2025\nBITS Pilani APOGEE Autonomous Survey\nCentimeter RTK Waypoint Tracking & Autonomous Aerial Photogrammetry\n🥇\nGOLD MEDAL AUTONOMOUS UAV\nAero-116 // 25 km\nSEASON 2025\nRobo Arena 2.0 National Tournament\nOfficial Host Lab · Engineered 4 Arena Obstacle Courses & Combat Pit Safety\n🥈\nHOST LAB & TRACK ARCHITECTURE\n4 Courses Deployed\nSEASON 2024\nNIT Warangal Technozion Combat\nFeatherweight Kinetic Strike Division · Semi-Final Knockout\n🥉\nPODIUM BRONZE LAUREL\nStrike-30 // 30kg\nCAMPAIGN ARCHIVE: 27 NATIONAL PODIUMS (2023 – 2026)\nBROWSE ALL 27 CHAMPIONSHIPS\n→\n02 · LABORATORY ARCHITECTURE & PERSONNEL\nThe Cadre\n\nOperational directory, research infrastructure, and engineering leads presiding over Room B-321 at VNRVJIET Hyderabad.\n\nINSTITUTIONAL CHARTER // EST. 2023\nThe Official Competitive Robotics Club of VNRVJIET.\n\nEstablished in 2023 by undergraduate engineers and formally designated as the university's premier technical robotics laboratory in 2025, AIRBOTS operates out of Room B-321 as an active hardware and prototyping facility.\n\nOur multidisciplinary cohort collaborates across structural dynamics, embedded firmware, high-speed motor control loops, autonomous telemetry links, and aerial robotics to engineer tournament-grade platforms for national collegiate championships across India.\n\nPHYSICAL LABORATORY\nRoom B-321\n\nDept. of Electronics & Instrumentation Eng, VNRVJIET\n\nDIVISION TIMELINE\n2023 → 2026\n\nFrom Student Initiative to Official University Lab\n\nTOURNAMENT PODIUMS\n27 Records\n\nNational Wins, Podiums & Autonomous Accolades\n\nCORE OBJECTIVES // STRATEGIC PILLARS\nOperational Focus Areas\n4 ACTIVE ENGINEERING WORKSTREAMS\nPILLAR 01\nTRN-01\nCOMPETITIVE ROBOTICS\nNational Tournaments\n\nDesign, build, and deploy high-performance combat robots and precision systems engineered to win national collegiate robotics tournaments across India.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 02\nRND-02\nRESEARCH & INNOVATION\nHardware R&D\n\nExperiment with custom sensor carrier boards, power distribution matrices, specialized kinematics, and rapid iterative hardware prototyping.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 03\nFAB-03\nHANDS-ON LEARNING\nPrototyping & Machining\n\nDirect practical mastery of CNC milling, additive 3D manufacturing, carbon fiber composites, and precision sheet metal fabrication.\n\nSTATUS\nACTIVE PROGRAM\nPILLAR 04\nSYS-04\nTECHNICAL TRAINING\nFirmware & Autonomy\n\nRigorous member development in bare-metal C/C++, discrete 400Hz PID control loops, ROS2 navigation stacks, and real-time computer vision.\n\nSTATUS\nACTIVE PROGRAM\nLEADERSHIP DIRECTORY // CADRE ROSTER\nTeam Leads & Mentors\nOFFICIAL ROSTER // 2025–2026 CYCLE\nROLE\tLEAD ENGINEER / TITLE\tDISCIPLINE & ENGINEERING DOMAIN\tSTATUS\n\nFACULTY ADVISOR\nFAC-ADV\n\t\nSenior Faculty Mentor (Dept. of Electronics & Instrumentation)\nDEPT. OF EIE\n\t\n\nAcademic Guidance, Technical Peer Review & University Administration Interface\n\n\tFACULTY MENTOR\n\nCLUB PRESIDENT\nEXEC-01\n\t\nChief Student Engineer\nOPERATIONS\n\t\n\nRobotics Operations, Tournament Architecture & Cross-Discipline Systems Integration\n\n\tACTIVE LEAD\n\nUAV & FLIGHT LEAD\nAERO-02\n\t\nAerospace Avionics Lead\nAVIONICS\n\t\n\nFixed-Wing UAVs, Long-Range Telemetry Links & Autonomous Aerodynamic Stability\n\n\tACTIVE LEAD\n\nMECHANICAL LEAD\nMECH-03\n\t\nStructural Dynamics Lead\nSTRUCTURES\n\t\n\nHardox Armor Shells, Finite Element Analysis (FEA) & 5-Axis CNC Precision Machining\n\n\tACTIVE LEAD\n\nFIRMWARE LEAD\nEMBD-04\n\t\nEmbedded Systems Lead\nFIRMWARE\n\t\n\nBare-Metal C/C++, 400Hz Discrete PID Control Loops & Low-Latency SPI/CAN Sensor Buses\n\n\tACTIVE LEAD\n\nAI & PERCEPTION LEAD\nNVAI-05\n\t\nNavigation & Robotics AI Lead\nAUTONOMY\n\t\n\nEdge Machine Vision, SLAM Trajectory Planning, Point-Cloud Processing & ROS2 Stacks\n\n\tACTIVE LEAD\n\nPOWER SYSTEMS LEAD\nPOWR-06\n\t\nHigh-Current Power Lead\nPOWER\n\t\n\nBattery Management Systems, Inverter Thermal Dissipation & 6S-12S LiPo Distribution\n\n\tACTIVE LEAD\n\nFOUNDING COHORT\nFND-00\n\t\nFounding Engineers (Est. 2023)\nFOUNDING\n\t\n\nFoundational System Architecture, Machine Tooling Acquisition & Laboratory Charter\n\n\tEST. 2023\nVNRVJIET HARDWARE FOUNDRY // CANDIDACY DOSSIER\nJOIN THE FOUNDRY · ROOM B-321 INTAKE ACTIVE\nCOHORT '26 ROLLING INTAKE\nLAB BADGE CLEARANCE REQUIRED\nOPEN SPECIALIZED DISCIPLINES & WORKSTREAMS:\nTRACK 01\nMechanical Dynamics\n\nSolidWorks FEA modeling, 5-axis CNC machining, Hardox 500 armor welding, and high-impact torsional kinetic analysis.\n\nHARDWARE FABRICATION\nTRACK 02\nEmbedded Firmware\n\nBare-metal C/C++, 400Hz discrete PID state estimation, low-jitter timer interrupts, and STM32/ATmega hardware peripherals.\n\nCONTROLS & FIRMWARE\nTRACK 03\nAvionics & Flight\n\nFixed-wing aerodynamic design, Pixhawk 6C / ArduPilot RTK mission planning, and 25km long-range RF telemetry links.\n\nAEROSPACE SYSTEMS\nTRACK 04\nComputer Vision & SLAM\n\nEdge AI on NVIDIA Jetson, ROS2 navigation, LiDAR point cloud registration, and real-time autonomous obstacle mapping.\n\nAUTONOMOUS AI\nOpen to all dedicated engineering undergraduates at VNRVJIET. Candidates are evaluated on technical curiosity, hands-on commitment, and collaborative problem-solving.\nSUBMIT CANDIDACY DOSSIER →\nINSTITUTIONAL REPOSITORY // AIRBOTS FOUNDRY\nAIRBOTS VNRVJIET\n\nDepartment of Electronics & Instrumentation Engineering, Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering & Technology.\n\nGEOLOCATION: 17.5385° N, 78.3860° E\nHARDWARE FACILITY ROOM B-321\nEST. 2023 · 27 NATIONAL PODIUM RECORDS\nPLATFORMS & HARDWARE\nFLT-01\nTitan-60 Combat Heavyweight\nAero-116 Fixed-Wing UAV\nHardox 500 Monocoque Shells\n5-Axis CNC & Rapid Prototyping\nTELEMETRY & CONTROLS\nTLM-02\n400Hz Discrete PID Kernel\nBare-Metal ATmega328P DMA\nReal-Time Step Response Tuning\n915MHz ExpressLRS Telemetry\nTOURNAMENTS & HONORS\nTRN-03\nIIT Bombay Techfest (1st Place)\nBITS Pilani APOGEE (Gold Medal)\nRobo Arena 2.0 (Host Laboratory)\n27-Podium Championship Archive\nLABORATORY & DISPATCH\nDIR-04\nRoom B-321 Hardware Foundry\nCadre Leadership Directory\nEngineering Candidate Intake\nInstitutional Safety Charter\nAIRBOTS FOUNDRY\n© 2026 AIRBOTS VNRVJIET. ALL RIGHTS RESERVED.\n|\nHYDERABAD, TELANGANA, INDIA\nCLUB CHARTER & SAFETY DIRECTIVE\nJOIN THE CADRE →",
+        "01 · FLEET ARCHITECTURE & HEAVY COMBAT\nFleet Architecture\n\nIndustrial combat robotics and autonomous survey avionics engineered from first principles in Room B-321 at VNRVJIET.\n\nHEAVYWEIGHT PLATFORM · CHASSIS REV 4.2\n//\nSERIAL ID: TTN-60-HYD\nNATIONAL 1ST PLACE · IIT BOMBAY TECHFEST\nHARDOX 500 ARMOR PLATE\n8MM CNC-MILLED GLACIS // 1200 MPA YIELD\n6,500 RPM TUNGSTEN DRUM\nASYMMETRIC COUNTERWEIGHT // 14.8 KJ DISCHARGE\nCOMBAT MASS: 60.00 KG\nDUAL 24V 120A VESC INVERTERS\nBALLISTIC CALIBRATION CERTIFICATE\nCERTIFIED DYNAMICS\nTitan-60 Drum Spinner\n\nEngineered for catastrophic kinetic energy transfer in double-elimination heavyweight national tournaments. Driven by high-current brushless motor blocks with active thermal shunt sink.\n\nKINETIC ENERGY DISCHARGE AT TIP VELOCITY\n14.8\nkJ\nCALCULATED MOMENT OF INERTIA: 0.0712 kg·m² @ 680 rad/s\nWeapon Periphery Speed\n6,500 RPM\nChassis Material\nHardox 500 Monocoque\nDrive Inverter System\nDual 24V 120A VESC\nRF Telemetry Link\n915 MHz ExpressLRS 500Hz\nEXPLORE COMBAT ARSENAL\n→\nAUTONOMOUS AVIONICS DOSSIER // FLIGHT ENVELOPE\n//\nPLATFORM: AERO-116 WING\nGOLD MEDAL · BITS PILANI APOGEE\nCENTIMETER RTK GPS ACTIVE\nWINGSPAN: 1,160 MM\nAIRFOIL: MH-60 EPP\nAero-116 Fixed-Wing Autonomous Survey\n\nLong-range aerial reconnaissance platform featuring ArduPilot RTK mission navigation, carbon fiber spar reinforcement, and fail-safe return-to-launch (RTL) telemetry routines.\n\nTELEMETRY RANGE\n25 km\nBidirectional RF\nFLIGHT CEILING\n350 m\nAGL Envelope\nSPRINT VELOCITY\n88 km/h\nCruise: 62 km/h\nAUTONOMOUS CONTROLLER\nPixhawk 6C\nArduPlane RTK\nMISSION ARCHITECTURE: 48 MIN CONTINUOUS AUTONOMOUS SURVEY\nVIEW AVIONICS DOSSIER\n→\nIEEE TRANSACTIONS ON REAL-TIME CONTROL SYSTEMS // PAPER 8821\n400Hz Discrete State Estimation & PID Kernel\n\nHardware interrupt-driven feedback execution on bare-metal ATmega328P / STM32F4. Deterministic 2.5ms loop jitter controlled within 12 microseconds without RTOS preemption overhead.\n\nKERNEL: ATMEGA328P_TIMER1_CTC.C\nCLOCK: 16.000 MHz · PRESCALER 64\n// ATmega328P Timer1 CTC Vector @ 400Hz (2.5ms deterministic tick)\nISR(TIMER1_COMPA_vect) {\n    int16_t current_adc = ADC_read_dma();\n    int16_t error = target_setpoint - current_adc;\n\n    // Q8.8 Fixed-Point PID Execution (Zero Floating Point Penalty)\n    int32_t p_term = ((int32_t)kp_q8 * error) >> 8;\n    integral_accum += error;\n\n    // Dynamic Anti-Windup Clamping [-512, +512]\n    if (integral_accum > 512) integral_accum = 512;\n    else if (integral_accum < -512) integral_accum = -512;\n\n    int32_t i_term = ((int32_t)ki_q8 * integral_accum) >> 8;\n    int32_t d_term = ((int32_t)kd_q8 * (error - prev_error)) >> 8;\n    prev_error = error;\n\n    int16_t u_out = (int16_t)(p_term + i_term + d_term);\n    OCR1A = clamp_pwm(u_out);\n}\nISR Latency:\n1.82 µs Zero-Copy DMA\nLoop Determinism:\n< 0.04% Jitter Window\nFixed-Point:\nQ8.8 Scaled Integer\nSOURCE: /firmware/core/pid_timer1.c\nREV 3.14-PROD\nOSCILLOSCOPE TRACE: E(T) DECAY\n400 Hz REAL-TIME\nCH1: Closed-Loop Response\nCH2: Error e(t)\nCH3: Damping\nPHYSICAL GAIN VERNIER CALIBRATION\n1.82\nKP PROPORTIONAL\n1.820\n0.04\nKI INTEGRAL\n0.040\n0.42\nKD DERIVATIVE\n0.420\nLAUNCH CONTROL LOOP TELEMETRY →\n03 · RACING LEDGER & OLYMPIC PODIUMS\nChampionship Chronicle\n★\n27 NATIONAL PODIUMS · EST. 2023\n\nAuthentic collegiate robotics racing records and national titles secured by the AIRBOTS varsity team across India's premier competitive engineering arenas.\n\nSEASON 2024\nIIT Bombay Techfest RoboWars\nNational Heavyweight Combat Division · Undefeated Double Elimination Bracket\n🥇\n1ST PLACE NATIONAL CHAMPION\nTitan-60 // 14.8 kJ\nSEASON 2025\nBITS Pilani APOGEE Autonomous Survey\nCentimeter RTK Waypoint Tracking & Autonomous Aerial Photogrammetry\n🥇\nGOLD MEDAL AUTONOMOUS UAV\nAero-116 // 25 km\nSEASON 2025\nRobo Arena 2.0 National Tournament\nOfficial Host Lab · Engineered 4 Arena Obstacle Courses & Combat Pit Safety\n🥈\nHOST LAB & TRACK ARCHITECTURE\n4 Courses Deployed\nSEASON 2024\nNIT Warangal Technozion Combat\nFeatherweight Kinetic Strike Division · Semi-Final Knockout\n🥉\nPODIUM BRONZE LAUREL\nStrike-30 // 30kg\nCAMPAIGN ARCHIVE: 27 NATIONAL PODIUMS (2023 – 2026)\nBROWSE ALL 27 CHAMPIONSHIPS\n→"
+      ]
+    },
+    "dualTonePalette": [
+      {
+        "name": "Hero",
+        "bg": "rgb(8, 14, 16)"
+      },
+      {
+        "name": "Fleet Architecture",
+        "bg": "rgb(11, 13, 14)",
+        "color": "rgb(240, 242, 245)"
+      },
+      {
+        "name": "Telemetry Core (Warm Paper)",
+        "bg": "rgb(244, 243, 239)",
+        "color": "rgb(17, 19, 21)",
+        "borderColor": "rgb(223, 218, 208)"
+      },
+      {
+        "name": "Championship Chronicle",
+        "bg": "rgb(11, 13, 14)",
+        "color": "rgb(240, 242, 245)"
+      },
+      {
+        "name": "Cadre Directorate (Dark)",
+        "bg": "rgb(11, 13, 14)",
+        "color": "rgb(240, 242, 245)"
+      },
+      {
+        "name": "Cadre Recruitment (Warm Paper)",
+        "bg": "rgb(244, 243, 239)",
+        "color": "rgb(17, 19, 21)"
+      },
+      {
+        "name": "Footer",
+        "bg": "rgb(11, 13, 14)",
+        "color": "rgb(240, 242, 245)"
+      }
+    ],
+    "buttonObjects": {
+      "btnActuator": {
+        "selector": "#test-btn-actuator",
+        "text": "ACTUATOR SWITCH",
+        "backgroundColor": "rgb(24, 28, 32)",
+        "color": "rgb(240, 242, 245)",
+        "border": "1px solid rgb(44, 50, 56)",
+        "boxShadow": "rgba(255, 255, 255, 0.12) 0px 1px 0px 0px inset, rgba(0, 0, 0, 0.4) 0px 4px 12px 0px",
+        "borderRadius": "6px",
+        "fontFamily": "__Space_Grotesk_c219ed, __Space_Grotesk_Fallback_c219ed, __Inter_d8ebd1, __Inter_Fallback_d8ebd1, system-ui, sans-serif",
+        "fontSize": "11px",
+        "letterSpacing": "0.88px",
+        "textTransform": "uppercase",
+        "cursor": "pointer"
+      },
+      "btnStamp": {
+        "selector": "#test-btn-stamp",
+        "text": "ARCHIVAL STAMP",
+        "backgroundColor": "rgb(17, 19, 21)",
+        "color": "rgb(244, 243, 239)",
+        "border": "1px solid rgb(17, 19, 21)",
+        "boxShadow": "none",
+        "borderRadius": "0px",
+        "fontFamily": "__Space_Grotesk_c219ed, __Space_Grotesk_Fallback_c219ed, system-ui, sans-serif",
+        "fontSize": "11px",
+        "letterSpacing": "1.54px",
+        "textTransform": "uppercase",
+        "cursor": "pointer"
+      },
+      "btnToggle": {
+        "selector": "#test-btn-toggle",
+        "text": "Bus State: NOMINAL",
+        "backgroundColor": "rgb(18, 21, 24)",
+        "color": "rgb(240, 242, 245)",
+        "border": "1px solid rgb(44, 50, 56)",
+        "boxShadow": "none",
+        "borderRadius": "4px",
+        "fontFamily": "__IBM_Plex_Mono_6e1ae4, __IBM_Plex_Mono_Fallback_6e1ae4, __Space_Mono_353f1a, __Space_Mono_Fallback_353f1a, monospace",
+        "fontSize": "11px",
+        "letterSpacing": "0.55px",
+        "textTransform": "none",
+        "cursor": "pointer"
+      },
+      "btnFolio": {
+        "selector": "#test-btn-folio",
+        "text": "FOLIO INDEX 01 →",
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "color": "rgb(156, 163, 175)",
+        "border": "",
+        "boxShadow": "none",
+        "borderRadius": "0px",
+        "fontFamily": "__Space_Grotesk_c219ed, __Space_Grotesk_Fallback_c219ed, system-ui, sans-serif",
+        "fontSize": "12px",
+        "letterSpacing": "0.96px",
+        "textTransform": "uppercase",
+        "cursor": "pointer"
+      }
+    },
+    "technicalIntegrity": {
+      "realSIUnits": [
+        {
+          "unit": "kJ",
+          "present": true
+        },
+        {
+          "unit": "RPM",
+          "present": true
+        },
+        {
+          "unit": "kg",
+          "present": true
+        },
+        {
+          "unit": "mm",
+          "present": true
+        },
+        {
+          "unit": "MHz",
+          "present": true
+        },
+        {
+          "unit": "µs",
+          "present": true
+        },
+        {
+          "unit": "Hz",
+          "present": true
+        },
+        {
+          "unit": "km/h",
+          "present": true
+        },
+        {
+          "unit": "rad/s",
+          "present": true
+        },
+        {
+          "unit": "V",
+          "present": true
+        },
+        {
+          "unit": "A",
+          "present": true
+        },
+        {
+          "unit": "MPa",
+          "present": false
+        }
+      ],
+      "technicalKeywords": [
+        {
+          "keyword": "Hardox 500",
+          "present": true
+        },
+        {
+          "keyword": "ATmega328P",
+          "present": true
+        },
+        {
+          "keyword": "Timer1 CTC",
+          "present": true
+        },
+        {
+          "keyword": "VESC",
+          "present": true
+        },
+        {
+          "keyword": "ArduPilot",
+          "present": true
+        },
+        {
+          "keyword": "Room B-321",
+          "present": true
+        },
+        {
+          "keyword": "VNRVJIET",
+          "present": true
+        },
+        {
+          "keyword": "ExpressLRS",
+          "present": true
+        },
+        {
+          "keyword": "Q8.8",
+          "present": true
+        },
+        {
+          "keyword": "SolidWorks FEA",
+          "present": true
+        },
+        {
+          "keyword": "Pixhawk 6C",
+          "present": true
+        }
+      ],
+      "hasLorem": false,
+      "hasFakeDumps": false
+    },
+    "heroIntegration": {
+      "hasHero": true,
+      "hasCanvas": true,
+      "hasHeadline": true,
+      "hasPortals": true,
+      "heroHeight": 5000,
+      "canvasActiveFrame": "9"
+    },
+    "tiltAndSpotlight": {
+      "resting": {
+        "transform": "perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)",
+        "willChange": "transform"
+      },
+      "hovered": {
+        "transform": "perspective(1000px) rotateX(7.63798deg) rotateY(-7.63798deg) scale3d(1, 1, 1)",
+        "spotlightVisible": "translateX(367.2px) translateY(190.4px) translateX(-50%) translateY(-50%)",
+        "spotlightOpacity": "1"
+      },
+      "reset": {
+        "transform": "perspective(1000px) rotateX(7.7deg) rotateY(-7.7deg) scale3d(1, 1, 1)"
+      }
+    },
+    "mobileOverflow": {
+      "docWidth": 390,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "bodyScrollWidth": 390,
+      "hasHorizontalOverflow": false,
+      "overflowingElementsCount": 59,
+      "overflowingSample": [
+        {
+          "tagName": "DIV",
+          "className": "absolute -top-32 left-1/4 w-[600px] h-[600px] bg-[#32a0a1]/1",
+          "right": 697.5,
+          "windowWidth": 390
+        },
+        {
+          "tagName": "DIV",
+          "className": "absolute top-1/2 -right-40 w-[500px] h-[500px] bg-[#8bd7d2]/",
+          "right": 550,
+          "windowWidth": 390
+        },
+        {
+          "tagName": "DIV",
+          "className": "absolute -bottom-32 left-10 w-[500px] h-[500px] bg-[#ff8d51]",
+          "right": 540,
+          "windowWidth": 390
+        },
+        {
+          "tagName": "DIV",
+          "className": "absolute -top-[15%] -bottom-[15%] -right-[25%] w-[85%] bg-[r",
+          "right": 487.5,
+          "windowWidth": 390
+        },
+        {
+          "tagName": "TABLE",
+          "className": "w-full text-left border-collapse min-w-[760px]",
+          "right": 776,
+          "windowWidth": 390
+        }
+      ]
+    }
+  },
+  "screenshots": [
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_01_hero_initial.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_02_hero_headline_hold.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_03_fleet_architecture_titan60.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_04_fleet_aero116_panoramic.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_05_telemetry_warm_ivory_spread.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_06_championship_chronicle.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_07_cadre_directorate_table.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_08_cadre_recruitment_banner.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_09_institutional_colophon_footer.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_10_arsenal.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_11_telemetry.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_12_arena.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_13_cadre_intake.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_14_legal.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_15_login.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\desktop_16_interaction_test.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\mobile_01_home_top.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\mobile_02_portals_fleet.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\mobile_03_telemetry_paper.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\mobile_04_cadre_mobile.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\mobile_05_navigation_drawer.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\mobile_06_arsenal.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\mobile_07_telemetry.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\mobile_08_arena.png",
+    "C:\\Users\\bandi\\OneDrive\\Desktop\\projects\\AIRBOTS  WEBSITE\\scripts\\screenshots\\mobile_09_cadre_intake.png"
+  ],
+  "consoleErrorsCount": 0,
+  "consoleErrors": [],
+  "overallVerdict": "PASS",
+  "consoleWarningsCount": 0,
+  "consoleWarnings": []
+}
