@@ -26,7 +26,7 @@ export type TiltProps = {
    */
   isReverse?: boolean;
   springOptions?: SpringOptions;
-} & React.HTMLAttributes<HTMLDivElement>;
+} & Omit<React.HTMLAttributes<HTMLDivElement>, "onAnimationStart" | "onDrag" | "onDragEnd" | "onDragStart">;
 
 const DEFAULT_SPRING: SpringOptions = {
   stiffness: 300,
