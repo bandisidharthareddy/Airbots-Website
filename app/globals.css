@@ -380,7 +380,7 @@ p {
   text-transform: uppercase;
   padding: 0.75rem 1.5rem;
   border-radius: 6px;
-  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   user-select: none;
   outline: none;
@@ -393,8 +393,13 @@ p {
 }
 
 .btn-actuator:active {
-  transform: translateY(2px);
+  transform: translateY(1px) scale(0.98);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-actuator:focus-visible {
+  outline: 2px solid #e05638;
+  outline-offset: 2px;
 }
 
 /* 2. Embossed Ink Stamp on Warm Ivory Stock */
@@ -417,6 +422,7 @@ p {
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   cursor: pointer;
   user-select: none;
+  outline: none;
 }
 
 .btn-stamp:hover {
@@ -427,7 +433,12 @@ p {
 }
 
 .btn-stamp:active {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-stamp:focus-visible {
+  outline: 2px solid #e05638;
+  outline-offset: 2px;
 }
 
 /* 3. Segmented Metal Casing with Active LED Signal Pip */
@@ -446,8 +457,9 @@ p {
   font-weight: 500;
   letter-spacing: 0.05em;
   cursor: pointer;
-  transition: all 0.15s ease-out;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   user-select: none;
+  outline: none;
 }
 
 .btn-toggle::before {
@@ -465,6 +477,15 @@ p {
 .btn-toggle:hover {
   background-color: #181c20;
   border-color: #3e454e;
+}
+
+.btn-toggle:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-toggle:focus-visible {
+  outline: 2px solid #e05638;
+  outline-offset: 2px;
 }
 
 .btn-toggle.state-safety::before,
@@ -495,15 +516,23 @@ p {
   padding-bottom: 3px;
   border-bottom: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
 }
 
 .btn-folio:hover {
   color: #f0f2f5;
   transform: translateX(4px);
   border-bottom-color: #e05638;
+}
+
+.btn-folio:active {
+  transform: translateX(2px) scale(0.98);
+}
+
+.btn-folio:focus-visible {
+  outline: 2px solid #e05638;
+  outline-offset: 2px;
 }
 
 /* ==========================================================================
