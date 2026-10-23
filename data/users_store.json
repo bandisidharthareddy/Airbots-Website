@@ -1,0 +1,15 @@
+[
+  {
+    "id": "USER#01",
+    "username": "CHERRY",
+    "password_hash": "$2a$10$H6wJT2uGjiSoYj/JpBDQkeYmsVlAg4qNHiap.ZcQ4sI9m42YhkmXa",
+    "role": "HOKAGE",
+    "village_affiliation": "Konohagakure",
+    "ninja_rank": "Grand Foundry Marshal (Kage)",
+    "chakra_nature": "Fire & Lightning (Katon / Raiton)",
+    "missions_completed": 142,
+    "club_projects": "[\"Foundry Core Architecture\",\"S-Rank Autonomous Heavy Combat Chassis\",\"Cadre Intake Command Matrix\",\"Room B-321 Kinetic Safety Interlock\"]",
+    "created_at": "2024-01-01T00:00:00.000Z",
+    "updated_at": "2026-10-13T15:04:06.831Z"
+  }
+]

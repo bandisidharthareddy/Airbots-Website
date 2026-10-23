@@ -1,0 +1,6 @@
+<svg width="720" height="720" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Sunagakure (Hidden Sand) Emblem: Sacred Sand Gourd / Hourglass Symbol -->
+  <path d="M50 12C36 12 28 22 28 34C28 44 38 48 44 50C38 52 28 56 28 66C28 78 36 88 50 88C64 88 72 78 72 66C72 56 62 52 56 50C62 48 72 44 72 34C72 22 64 12 50 12Z" stroke="black" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M50 20V42M50 58V80" stroke="black" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="4" fill="black"/>
+</svg>

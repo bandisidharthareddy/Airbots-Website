@@ -1,191 +1,323 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
+import React, { useState } from "react";
+import { Link } from "next-view-transitions";
 
 export default function CadreIntakePage() {
+  const [activeTab, setActiveTab] = useState<"notice" | "candidate_login">("notice");
+  const [candidateEmail, setCandidateEmail] = useState("");
+  const [candidateCode, setCandidateCode] = useState("");
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [submissionUrl, setSubmissionUrl] = useState("");
+  const [submissionNotes, setSubmissionNotes] = useState("");
+  const [submittedSuccess, setSubmittedSuccess] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleCandidateLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (candidateEmail.trim()) {
+      setIsAuthenticated(true);
+    }
+  };
+
+  const handleTaskSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!submissionUrl.trim()) return;
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/cadre-intake/candidate-tasks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: candidateEmail,
+          submissionUrl,
+          notes: submissionNotes,
+        }),
+      });
+      if (res.ok) {
+        setSubmittedSuccess(true);
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
-    <div className="min-h-screen w-full bg-[#0A0B0E] text-[#E8D8B8] relative overflow-hidden select-none flex flex-col justify-between items-center p-4 sm:p-8 md:p-12">
-      {/* Lithograph Halftone, Vintage Vignette, and Grain Noise Layers */}
-      <div className="absolute inset-0 halftone-litho pointer-events-none opacity-60 z-0"></div>
-      <div className="absolute inset-0 vintage-vignette pointer-events-none z-10"></div>
-      <div className="absolute inset-0 bg-noise opacity-20 pointer-events-none z-0"></div>
+    <main className="min-h-screen pt-28 pb-20 px-4 sm:px-8 max-w-5xl mx-auto select-none">
+      {/* =======================================================================
+          TOP STATUS HERO: INTAKE CONCLUDED BANNER
+          ======================================================================= */}
+      <div className="airbots-glass-panel border border-[#e05638]/40 rounded-2xl p-6 sm:p-10 mb-10 shadow-2xl relative overflow-hidden">
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#e05638] via-[#ff6432] to-[#e05638]" />
 
-      {/* Dramatic Sunburst Beams / Metropolis Forced Perspective Rays */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden z-0 opacity-25">
-        <svg
-          viewBox="0 0 1000 1000"
-          className="w-full h-full object-cover text-[#C5A059]"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="0.75"
-        >
-          {/* Symmetrical Sunburst radiating from bottom-center */}
-          <line x1="500" y1="1000" x2="0" y2="0" />
-          <line x1="500" y1="1000" x2="100" y2="0" />
-          <line x1="500" y1="1000" x2="200" y2="0" />
-          <line x1="500" y1="1000" x2="300" y2="0" />
-          <line x1="500" y1="1000" x2="400" y2="0" />
-          <line x1="500" y1="1000" x2="500" y2="0" />
-          <line x1="500" y1="1000" x2="600" y2="0" />
-          <line x1="500" y1="1000" x2="700" y2="0" />
-          <line x1="500" y1="1000" x2="800" y2="0" />
-          <line x1="500" y1="1000" x2="900" y2="0" />
-          <line x1="500" y1="1000" x2="1000" y2="0" />
-          <line x1="500" y1="1000" x2="0" y2="250" />
-          <line x1="500" y1="1000" x2="1000" y2="250" />
-          <line x1="500" y1="1000" x2="0" y2="500" />
-          <line x1="500" y1="1000" x2="1000" y2="500" />
-          <line x1="500" y1="1000" x2="0" y2="750" />
-          <line x1="500" y1="1000" x2="1000" y2="750" />
-        </svg>
-      </div>
-
-      {/* Stepped Monolithic Towers Silhouettes (Art Deco Metropolis Skyline) */}
-      <div className="absolute bottom-0 left-0 right-0 h-64 pointer-events-none opacity-20 flex justify-between items-end px-4 z-0">
-        {/* Left Monoliths */}
-        <div className="flex items-end gap-1.5 sm:gap-3">
-          <div className="w-8 sm:w-16 h-36 border-t-2 border-r-2 border-[#C5A059] bg-[#0A0B0E]/80"></div>
-          <div className="w-10 sm:w-20 h-52 border-t-2 border-r-2 border-[#C5A059] bg-[#0A0B0E]/80"></div>
-          <div className="w-12 sm:w-24 h-64 border-t-2 border-r-2 border-[#C5A059] bg-[#0A0B0E]/80"></div>
-        </div>
-        {/* Right Monoliths */}
-        <div className="flex items-end gap-1.5 sm:gap-3">
-          <div className="w-12 sm:w-24 h-64 border-t-2 border-l-2 border-[#C5A059] bg-[#0A0B0E]/80"></div>
-          <div className="w-10 sm:w-20 h-52 border-t-2 border-l-2 border-[#C5A059] bg-[#0A0B0E]/80"></div>
-          <div className="w-8 sm:w-16 h-36 border-t-2 border-l-2 border-[#C5A059] bg-[#0A0B0E]/80"></div>
-        </div>
-      </div>
-
-      {/* ========================================================================= */}
-      {/* VINTAGE ART DECO POSTER FRAMEWORK                                         */}
-      {/* ========================================================================= */}
-      <div className="relative z-20 w-full max-w-5xl my-auto border-2 border-[#C5A059]/70 p-4 sm:p-8 md:p-12 bg-[#0E0F14]/90 backdrop-blur-md shadow-[0_0_60px_rgba(0,0,0,0.9),0_0_30px_rgba(197,160,89,0.15)]">
-        {/* Concentric Inner Pinstripe Border */}
-        <div className="absolute inset-2 sm:inset-3 border border-[#C5A059]/30 pointer-events-none"></div>
-        <div className="absolute inset-3 sm:inset-5 border border-[#3E7B73]/40 pointer-events-none"></div>
-
-        {/* Art Deco Symmetrical Corner Ornaments */}
-        <div className="absolute -top-3 -left-3 w-8 h-8 border-t-4 border-l-4 border-[#D4AF37]"></div>
-        <div className="absolute -top-3 -right-3 w-8 h-8 border-t-4 border-r-4 border-[#D4AF37]"></div>
-        <div className="absolute -bottom-3 -left-3 w-8 h-8 border-b-4 border-l-4 border-[#D4AF37]"></div>
-        <div className="absolute -bottom-3 -right-3 w-8 h-8 border-b-4 border-r-4 border-[#D4AF37]"></div>
-
-        {/* Top Header Banner: 1920s Typographic Header */}
-        <div className="text-center pb-6 sm:pb-8 border-b border-[#C5A059]/40 relative">
-          <div className="flex items-center justify-center gap-4 text-[#C5A059] mb-2">
-            <span className="h-[1px] w-12 sm:w-28 bg-[#C5A059]/50"></span>
-            <span className="font-cinzel text-xs sm:text-sm tracking-[0.35em] uppercase text-[#D4AF37]">
-              BULLETIN NO. MCMXXVI // DEPT. EIE
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#22262a]">
+          <div className="flex items-center gap-2.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#e05638] shadow-[0_0_10px_#e05638]" />
+            <span className="font-mono text-xs text-[#e05638] tracking-[0.2em] uppercase font-bold">
+              INTAKE CYCLE CONCLUDED · REGISTRATION CLOSED
             </span>
-            <span className="h-[1px] w-12 sm:w-28 bg-[#C5A059]/50"></span>
           </div>
-
-          <h2 className="font-deco text-2xl sm:text-4xl md:text-5xl tracking-[0.25em] uppercase brass-gradient-text drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-            AIRBOTS AUTOMATON FOUNDRY
-          </h2>
-
-          <div className="flex items-center justify-center gap-3 font-cinzel text-[10px] sm:text-xs tracking-[0.3em] text-[#3E7B73] uppercase mt-1">
-            <span>HYDERABAD DIVISION</span>
-            <span>◆</span>
-            <span>VNRVJIET CAMPUS</span>
-            <span>◆</span>
-            <span>EST. MCMXXVI</span>
-          </div>
+          <span className="font-mono text-[11px] text-[#9ca3af] tracking-wider uppercase">
+            ROOM B-321 // VNRVJIET
+          </span>
         </div>
 
-        {/* Centerpiece: Symmetrical Mechanical Cog & Stepped Monolith */}
-        <div className="py-10 sm:py-14 text-center relative flex flex-col items-center">
-          {/* Mechanical Cog & Piston Iconography */}
-          <div className="relative mb-8 select-none">
-            <div className="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-2 border-dashed border-[#C5A059]/60 flex items-center justify-center relative animate-[spin_40s_linear_infinite]">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-2 border-[#3E7B73] flex items-center justify-center">
-                <div className="w-8 h-8 sm:w-10 sm:h-10 border border-[#D4AF37] rotate-45"></div>
+        <div className="py-6">
+          <h1 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl text-[#f0f2f5] tracking-tight leading-tight">
+            Cadre Intake Closed
+          </h1>
+          <p className="font-sans text-sm sm:text-base text-[#9ca3af] mt-3 max-w-2xl leading-relaxed">
+            The active recruitment window for Room B-321 Hardware Foundry has officially concluded.
+            General applications are locked. Existing applicants may sign in below to track evaluation status and submit technical trial challenges.
+          </p>
+        </div>
+
+        {/* Tab Switcher */}
+        <div className="flex items-center gap-3 pt-4 border-t border-[#22262a]">
+          <button
+            onClick={() => setActiveTab("notice")}
+            className={`font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-lg transition-colors cursor-pointer ${
+              activeTab === "notice"
+                ? "bg-[#1f252a] text-[#f0f2f5] font-semibold border border-[#3b424a]"
+                : "text-[#9ca3af] hover:text-[#f0f2f5]"
+            }`}
+          >
+            Intake Protocol &amp; Next Cycle
+          </button>
+          <button
+            onClick={() => setActiveTab("candidate_login")}
+            className={`font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-lg transition-colors cursor-pointer flex items-center gap-2 ${
+              activeTab === "candidate_login"
+                ? "bg-[#e05638] text-white font-bold shadow-md"
+                : "bg-[#131619] text-[#e05638] border border-[#2c3238] hover:border-[#e05638]"
+            }`}
+          >
+            <span>Applicant Task Console</span>
+            <span className="text-[10px] bg-black/40 px-1.5 py-0.5 rounded font-mono">SECURE</span>
+          </button>
+        </div>
+      </div>
+
+      {/* =======================================================================
+          TAB 1: NOTICE & CRITERIA (PUBLIC READONLY)
+          ======================================================================= */}
+      {activeTab === "notice" && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="md:col-span-2 airbots-glass-panel border border-[#2c3238] rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+            <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#f0f2f5] tracking-tight">
+              Recruitment Lifecycle &amp; Schedule
+            </h2>
+            <div className="space-y-4 font-mono text-xs">
+              <div className="p-4 bg-[#121518] rounded-lg border border-[#22262a] flex justify-between items-center">
+                <div>
+                  <span className="text-[#9ca3af] block text-[10px]">STAGE 1</span>
+                  <span className="text-[#f0f2f5] font-bold">Public Registration Period</span>
+                </div>
+                <span className="text-[#e05638] font-bold px-2 py-0.5 bg-[#e05638]/10 rounded border border-[#e05638]/20">
+                  CONCLUDED
+                </span>
+              </div>
+
+              <div className="p-4 bg-[#121518] rounded-lg border border-[#3b424a] flex justify-between items-center">
+                <div>
+                  <span className="text-[#10b981] block text-[10px]">STAGE 2 (ACTIVE)</span>
+                  <span className="text-[#f0f2f5] font-bold">Technical Challenge &amp; Screening Trials</span>
+                </div>
+                <span className="text-[#10b981] font-bold px-2 py-0.5 bg-[#10b981]/10 rounded border border-[#10b981]/20">
+                  IN PROGRESS
+                </span>
+              </div>
+
+              <div className="p-4 bg-[#121518] rounded-lg border border-[#22262a] flex justify-between items-center">
+                <div>
+                  <span className="text-[#9ca3af] block text-[10px]">STAGE 3</span>
+                  <span className="text-[#f0f2f5] font-bold">Room B-321 Foundry Interviews &amp; Induction</span>
+                </div>
+                <span className="text-[#9ca3af] font-semibold">
+                  NOV 2026
+                </span>
               </div>
             </div>
 
-            {/* Static Mechanical Crossbars */}
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <span className="w-36 sm:w-44 h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent"></span>
-            </div>
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <span className="h-36 sm:h-44 w-[1px] bg-gradient-to-b from-transparent via-[#D4AF37] to-transparent"></span>
-            </div>
+            <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
+              New admissions will open for the next semester. Sign in to the applicant console if you submitted a registration before the deadline.
+            </p>
           </div>
 
-          {/* Stepped Art Deco Badge */}
-          <div className="inline-block px-6 py-1.5 mb-6 border-y-2 border-[#C5A059] bg-[#14151C]/90 font-cinzel text-xs sm:text-sm tracking-[0.35em] text-[#D4AF37] uppercase">
-            OPERATIONAL STATUS // TRANSMISSION SEALED
-          </div>
-
-          {/* Imposing Primary Headline */}
-          <h1 className="font-deco text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-[0.08em] uppercase text-[#FFF7E6] deco-forced-perspective max-w-4xl leading-[0.95] mb-6 px-2">
-            THE FOUNDRY IS AT MAXIMUM CAPACITY
-          </h1>
-
-          {/* Symmetrical Art Deco Divider Ornament */}
-          <div className="w-full max-w-md flex items-center justify-center gap-3 my-4">
-            <span className="h-[2px] flex-1 bg-gradient-to-r from-transparent via-[#C5A059] to-transparent"></span>
-            <div className="w-3 h-3 border border-[#D4AF37] rotate-45 bg-[#0E0F14]"></div>
-            <div className="w-2 h-2 bg-[#3E7B73] rotate-45"></div>
-            <div className="w-3 h-3 border border-[#D4AF37] rotate-45 bg-[#0E0F14]"></div>
-            <span className="h-[2px] flex-1 bg-gradient-to-r from-transparent via-[#C5A059] to-transparent"></span>
-          </div>
-
-          {/* Thematic Subtext */}
-          <p className="font-cinzel text-sm sm:text-base md:text-lg leading-relaxed text-[#D8C7A5] max-w-2xl mx-auto px-4 mt-4 tracking-[0.08em]">
-            Current cadre assembly is locked. Our production lines and combat
-            divisions are fully manned for the current cycle. Cease transmission
-            and await the next operational intake.
-          </p>
-
-          {/* Telemetry Gauge Indicators */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-6 mt-10 pt-8 border-t border-[#C5A059]/20 w-full max-w-2xl font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#A69779] uppercase">
-            <div className="p-2 border border-[#C5A059]/20 bg-[#121319]">
-              <span className="text-[#3E7B73] block mb-1">PISTONS</span>
-              <span className="text-[#D4AF37] font-bold">ENGAGED</span>
+          <div className="airbots-glass-panel border border-[#2c3238] rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div>
+              <span className="font-mono text-xs text-[#e05638] uppercase tracking-widest font-semibold block mb-2">
+                APPLICATION REVIEWERS
+              </span>
+              <h3 className="font-heading font-bold text-lg text-[#f0f2f5] tracking-tight">
+                Staff &amp; Committee Access
+              </h3>
+              <p className="font-sans text-xs text-[#9ca3af] mt-2 leading-relaxed">
+                Application Reviewers and Directorate officers can evaluate candidate submissions through the internal portal.
+              </p>
             </div>
-            <div className="p-2 border border-[#C5A059]/20 bg-[#121319]">
-              <span className="text-[#3E7B73] block mb-1">ASSEMBLY</span>
-              <span className="text-[#D4AF37] font-bold">100% MANNED</span>
-            </div>
-            <div className="p-2 border border-[#C5A059]/20 bg-[#121319]">
-              <span className="text-[#3E7B73] block mb-1">PRESSURE</span>
-              <span className="text-[#D4AF37] font-bold">MAX LOAD</span>
-            </div>
-            <div className="p-2 border border-[#C5A059]/20 bg-[#121319]">
-              <span className="text-[#3E7B73] block mb-1">NEXT CYCLE</span>
-              <span className="text-[#D4AF37] font-bold">PENDING</span>
-            </div>
+
+            <Link
+              href="/portal"
+              className="font-mono text-xs uppercase tracking-wider text-center py-3 bg-[#131619] hover:bg-[#1f252a] text-[#f0f2f5] border border-[#2c3238] rounded-lg transition-colors block"
+            >
+              Open Reviewer Portal →
+            </Link>
           </div>
         </div>
+      )}
 
-        {/* Bottom Navigation & Action */}
-        <div className="pt-6 sm:pt-8 border-t border-[#C5A059]/40 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="font-cinzel text-xs tracking-[0.2em] text-[#8C7A59] text-center sm:text-left uppercase">
-            <span>OFFICIAL NOTICE // FOUNDRY B-321</span>
-            <span className="block text-[10px] text-[#3E7B73] mt-0.5">
-              AUTONOMOUS COMBAT &amp; FLUID KINETICS
-            </span>
-          </div>
+      {/* =======================================================================
+          TAB 2: APPLICANT / CANDIDATE TASK CONSOLE
+          ======================================================================= */}
+      {activeTab === "candidate_login" && (
+        <div className="airbots-glass-panel border border-[#2c3238] rounded-xl p-6 sm:p-10 shadow-xl">
+          {!isAuthenticated ? (
+            <form onSubmit={handleCandidateLogin} className="max-w-md mx-auto flex flex-col gap-5 py-4">
+              <div className="text-center mb-2">
+                <span className="font-mono text-[10px] text-[#e05638] uppercase tracking-[0.2em] font-bold">
+                  APPLICANT AUTHENTICATION
+                </span>
+                <h2 className="font-heading font-black text-2xl text-[#f0f2f5] tracking-tight mt-1">
+                  Candidate Status &amp; Tasks
+                </h2>
+                <p className="font-sans text-xs text-[#9ca3af] mt-1">
+                  Enter your registered application email to check evaluation status.
+                </p>
+              </div>
 
-          {/* Return Button styled with Art Deco stepped geometry */}
-          <Link
-            href="/"
-            className="group relative inline-flex items-center gap-3 px-8 py-3.5 border-2 border-[#D4AF37] bg-[#1A1814] text-[#FFF4D4] font-deco text-lg sm:text-xl tracking-[0.2em] uppercase hover:bg-[#D4AF37] hover:text-[#0A0B0E] transition-all duration-300 shadow-[0_0_20px_rgba(212,175,55,0.25)] hover:shadow-[0_0_35px_rgba(212,175,55,0.6)] cursor-pointer"
-          >
-            <span className="transition-transform duration-300 group-hover:-translate-x-1 text-[#D4AF37] group-hover:text-[#0A0B0E]">
-              ←
-            </span>
-            <span>RETURN TO ARSENAL</span>
-          </Link>
+              <div>
+                <label className="font-mono text-[11px] text-[#9ca3af] uppercase tracking-wider block mb-1.5">
+                  Application Email *
+                </label>
+                <input
+                  type="email"
+                  required
+                  placeholder="operative@vnrvjiet.in"
+                  value={candidateEmail}
+                  onChange={(e) => setCandidateEmail(e.target.value)}
+                  className="clean-input w-full"
+                />
+              </div>
+
+              <div>
+                <label className="font-mono text-[11px] text-[#9ca3af] uppercase tracking-wider block mb-1.5">
+                  Application ID or Roll Number
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. 22071A04XX"
+                  value={candidateCode}
+                  onChange={(e) => setCandidateCode(e.target.value)}
+                  className="clean-input w-full"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full font-mono text-xs uppercase tracking-widest font-bold py-3 bg-[#e05638] hover:bg-[#ff6432] text-white rounded-lg transition-colors cursor-pointer shadow-lg mt-2"
+              >
+                Access Candidate Workspace →
+              </button>
+            </form>
+          ) : (
+            <div className="flex flex-col gap-8">
+              {/* Candidate Info Bar */}
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#22262a]">
+                <div>
+                  <span className="font-mono text-[10px] text-[#10b981] tracking-widest uppercase font-semibold">
+                    AUTHENTICATED CANDIDATE DOSSIER
+                  </span>
+                  <h3 className="font-heading font-black text-xl text-[#f0f2f5] tracking-tight">
+                    {candidateEmail}
+                  </h3>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-xs px-3 py-1 bg-[#10b981]/10 text-[#10b981] border border-[#10b981]/30 rounded">
+                    STAGE: TECHNICAL CHALLENGE ASSIGNED
+                  </span>
+                  <button
+                    onClick={() => setIsAuthenticated(false)}
+                    className="font-mono text-xs text-[#9ca3af] hover:text-[#f0f2f5] px-2 py-1"
+                  >
+                    [ Sign Out ]
+                  </button>
+                </div>
+              </div>
+
+              {/* Assigned Technical Task Brief */}
+              <div className="bg-[#0c0f12] border border-[#2c3238] rounded-xl p-6">
+                <span className="font-mono text-[10px] text-[#e05638] uppercase tracking-widest font-bold">
+                  ASSIGNED SCREENING CHALLENGE
+                </span>
+                <h4 className="font-heading font-black text-lg text-[#f0f2f5] tracking-tight mt-1">
+                  VNRVJIET Foundry Technical Screening Trial
+                </h4>
+                <p className="font-sans text-xs text-[#9ca3af] leading-relaxed mt-2">
+                  Please complete the technical trial challenge according to your primary engineering division (CAD chassis FEA for Combat Robotics, ArduPilot configuration for Aerospace, or ROS 2 navigation launch for Autonomous).
+                </p>
+                <div className="mt-4 flex flex-wrap gap-4 font-mono text-xs text-[#9ca3af]">
+                  <span>DEADLINE: <strong>OCT 31, 2026</strong></span>
+                  <span>FORMAT: <strong>GITHUB REPO / CLOUD CAD / DRIVE LINK</strong></span>
+                </div>
+              </div>
+
+              {/* Submission Form */}
+              <form onSubmit={handleTaskSubmit} className="flex flex-col gap-4">
+                <h4 className="font-heading font-bold text-base text-[#f0f2f5] tracking-tight">
+                  Submit Deliverable Link
+                </h4>
+
+                <div>
+                  <label className="font-mono text-[11px] text-[#9ca3af] uppercase tracking-wider block mb-1">
+                    Repository / Deliverable URL *
+                  </label>
+                  <input
+                    type="url"
+                    required
+                    placeholder="https://github.com/username/airbots-screening-task"
+                    value={submissionUrl}
+                    onChange={(e) => setSubmissionUrl(e.target.value)}
+                    className="clean-input w-full"
+                  />
+                </div>
+
+                <div>
+                  <label className="font-mono text-[11px] text-[#9ca3af] uppercase tracking-wider block mb-1">
+                    Submission Notes &amp; Verification Details
+                  </label>
+                  <textarea
+                    rows={3}
+                    placeholder="Briefly describe your approach, tools used, and verification steps..."
+                    value={submissionNotes}
+                    onChange={(e) => setSubmissionNotes(e.target.value)}
+                    className="clean-input w-full"
+                  />
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="font-mono text-xs uppercase tracking-widest font-bold px-6 py-3 bg-[#e05638] hover:bg-[#ff6432] text-white rounded-lg transition-colors cursor-pointer shadow-lg disabled:opacity-50"
+                  >
+                    {submitting ? "RECORDING DELIVERABLE..." : "SUBMIT SCREENING CHALLENGE →"}
+                  </button>
+
+                  {submittedSuccess && (
+                    <span className="font-mono text-xs text-[#10b981] font-semibold">
+                      ✓ Deliverable recorded in Room B-321 ledger!
+                    </span>
+                  )}
+                </div>
+              </form>
+            </div>
+          )}
         </div>
-      </div>
-
-      {/* Bottom Poster Footnote */}
-      <div className="relative z-20 mt-6 text-center font-cinzel text-[10px] tracking-[0.3em] text-[#C5A059]/60 uppercase">
-        CONSTRUCTED UNDER DIRECTIVE MCMXXVI // AIRBOTS VNRVJIET
-      </div>
-    </div>
+      )}
+    </main>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 
 interface Pillar {
   num: string;
@@ -42,81 +42,140 @@ const STRATEGIC_PILLARS: Pillar[] = [
   },
 ];
 
-interface CadreMember {
+export type CadreTier = "faculty" | "core" | "founders";
+
+export interface CadreMember {
   role: string;
   code: string;
   title: string;
   domain: string;
   status: string;
   division: string;
+  tier: CadreTier;
 }
 
 const CADRE_ROSTER: CadreMember[] = [
+  // TIER 1: FACULTY & ACADEMIC PATRONAGE
   {
-    role: "FACULTY ADVISOR",
-    code: "FAC-ADV",
-    title: "Senior Faculty Mentor (Dept. of Electronics & Instrumentation)",
-    domain: "Academic Guidance, Technical Peer Review & University Administration Interface",
-    status: "FACULTY MENTOR",
+    role: "FACULTY COORDINATOR",
+    code: "FAC-COORD",
+    title: "Dr. Senthil Kumar Selvaraj",
+    domain: "Assistant Professor, Dept. of EIE · Faculty Coordinator & Research Lead, AIRBOTS VNRVJIET",
+    status: "FACULTY LEAD",
     division: "DEPT. OF EIE",
+    tier: "faculty",
   },
   {
-    role: "CLUB PRESIDENT",
-    code: "EXEC-01",
-    title: "Chief Student Engineer",
-    domain: "Robotics Operations, Tournament Architecture & Cross-Discipline Systems Integration",
-    status: "ACTIVE LEAD",
-    division: "OPERATIONS",
+    role: "HEAD OF DEPARTMENT",
+    code: "HOD-EIE",
+    title: "Dr. M. Harikrishna",
+    domain: "Professor & HoD, Dept. of Electronics & Instrumentation Engineering · Academic Patronage & Lab Allocation",
+    status: "DEPT. HEAD",
+    division: "ADMINISTRATION",
+    tier: "faculty",
   },
   {
-    role: "UAV & FLIGHT LEAD",
-    code: "AERO-02",
-    title: "Aerospace Avionics Lead",
-    domain: "Fixed-Wing UAVs, Long-Range Telemetry Links & Autonomous Aerodynamic Stability",
-    status: "ACTIVE LEAD",
-    division: "AVIONICS",
+    role: "DEAN PROGRESSION",
+    code: "DEAN-STU",
+    title: "Dr. T. Srinivasa Rao",
+    domain: "Dean Student Progression, VNRVJIET · Strategic Oversight & Inter-Collegiate Competition Approval",
+    status: "DEANATE",
+    division: "INSTITUTION",
+    tier: "faculty",
+  },
+
+  // TIER 2: CORE STUDENT COMMITTEE
+  {
+    role: "STUDENT LEAD / CORE",
+    code: "CORE-01",
+    title: "K. Ritheesh Dath",
+    domain: "4th Year, EIE (Roll: 23071A1039) · Lead Student Coordinator & Core Committee Chair, AIRBOTS",
+    status: "STUDENT LEAD",
+    division: "CORE COMMITTEE",
+    tier: "core",
   },
   {
-    role: "MECHANICAL LEAD",
-    code: "MECH-03",
-    title: "Structural Dynamics Lead",
-    domain: "Hardox Armor Shells, Finite Element Analysis (FEA) & 5-Axis CNC Precision Machining",
-    status: "ACTIVE LEAD",
-    division: "STRUCTURES",
+    role: "CORE COMMITTEE",
+    code: "CORE-02",
+    title: "Y. Yashashree",
+    domain: "2nd Year, RAI - Robotics & Artificial Intelligence (Roll: 25071A3963) · Core Committee & Systems Architect",
+    status: "CORE LEAD",
+    division: "ROBOTICS & AI",
+    tier: "core",
   },
+
+  // TIER 3: STUDENT FOUNDERS
   {
-    role: "FIRMWARE LEAD",
-    code: "EMBD-04",
-    title: "Embedded Systems Lead",
-    domain: "Bare-Metal C/C++, 400Hz Discrete PID Control Loops & Low-Latency SPI/CAN Sensor Buses",
-    status: "ACTIVE LEAD",
-    division: "FIRMWARE",
-  },
-  {
-    role: "AI & PERCEPTION LEAD",
-    code: "NVAI-05",
-    title: "Navigation & Robotics AI Lead",
-    domain: "Edge Machine Vision, SLAM Trajectory Planning, Point-Cloud Processing & ROS2 Stacks",
-    status: "ACTIVE LEAD",
-    division: "AUTONOMY",
-  },
-  {
-    role: "POWER SYSTEMS LEAD",
-    code: "POWR-06",
-    title: "High-Current Power Lead",
-    domain: "Battery Management Systems, Inverter Thermal Dissipation & 6S-12S LiPo Distribution",
-    status: "ACTIVE LEAD",
-    division: "POWER",
-  },
-  {
-    role: "FOUNDING COHORT",
-    code: "FND-00",
-    title: "Founding Engineers (Est. 2023)",
-    domain: "Foundational System Architecture, Machine Tooling Acquisition & Laboratory Charter",
-    status: "EST. 2023",
-    division: "FOUNDING",
+    role: "STUDENT FOUNDERS",
+    code: "FND-2025",
+    title: "Sharath & Karthikeya",
+    domain: "Founding Student Engineers · Established the competitive robotics foundation at VNRVJIET in 2025; pioneered the first-generation high-speed Line Following chassis and proving grounds.",
+    status: "EST. 2025",
+    division: "FOUNDING COHORT",
+    tier: "founders",
   },
 ];
+
+const TIER_CONFIG: Record<
+  CadreTier,
+  {
+    tierName: string;
+    tierBadge: string;
+    rowBg: string;
+    rowHover: string;
+    borderAccent: string;
+    dotColor: string;
+    roleColor: string;
+    divisionColor: string;
+    badgeStyle: string;
+    headerBannerBg: string;
+    headerBannerBorder: string;
+    headerBannerText: string;
+  }
+> = {
+  faculty: {
+    tierName: "DIVISION 01 · FACULTY ADVISORY & ACADEMIC PATRONAGE",
+    tierBadge: "ACADEMIC LEADERSHIP",
+    rowBg: "bg-[#0a1828]/60",
+    rowHover: "hover:bg-[#0f243a]/80",
+    borderAccent: "border-l-4 border-l-[#38bdf8]",
+    dotColor: "bg-[#38bdf8]",
+    roleColor: "text-[#7dd3fc]",
+    divisionColor: "text-[#38bdf8]",
+    badgeStyle: "border-[#38bdf8]/40 bg-[#38bdf8]/15 text-[#7dd3fc]",
+    headerBannerBg: "bg-[#091726]",
+    headerBannerBorder: "border-[#38bdf8]/30",
+    headerBannerText: "text-[#38bdf8]",
+  },
+  core: {
+    tierName: "DIVISION 02 · CORE STUDENT COMMITTEE & OPERATIONS",
+    tierBadge: "STUDENT GOVERNANCE",
+    rowBg: "bg-[#241309]/60",
+    rowHover: "hover:bg-[#341b0d]/80",
+    borderAccent: "border-l-4 border-l-[#ff6432]",
+    dotColor: "bg-[#ff6432]",
+    roleColor: "text-[#ffaa75]",
+    divisionColor: "text-[#ff8d51]",
+    badgeStyle: "border-[#ff6432]/40 bg-[#ff6432]/15 text-[#ffaa75]",
+    headerBannerBg: "bg-[#1c0d05]",
+    headerBannerBorder: "border-[#ff6432]/30",
+    headerBannerText: "text-[#ff8d51]",
+  },
+  founders: {
+    tierName: "DIVISION 03 · STUDENT FOUNDERS",
+    tierBadge: "FOUNDING COHORT · EST. 2025",
+    rowBg: "bg-[#201906]/60",
+    rowHover: "hover:bg-[#2e2409]/80",
+    borderAccent: "border-l-4 border-l-[#eab308]",
+    dotColor: "bg-[#eab308]",
+    roleColor: "text-[#fde047]",
+    divisionColor: "text-[#fbbf24]",
+    badgeStyle: "border-[#eab308]/40 bg-[#eab308]/15 text-[#fde047]",
+    headerBannerBg: "bg-[#181304]",
+    headerBannerBorder: "border-[#eab308]/30",
+    headerBannerText: "text-[#fbbf24]",
+  },
+};
 
 export default function Cadre() {
   return (
@@ -126,7 +185,7 @@ export default function Cadre() {
           PART 1: THE DIRECTORATE (TRANSLUCENT CONTINUOUS BACKGROUND)
           Left gutter lg:pl-48 xl:pl-56 guarantees ZERO text behind left rail
           ===================================================================== */}
-      <div className="w-full bg-[#080e10]/84 backdrop-blur-md py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:pl-48 lg:pr-12 xl:pl-56 xl:pr-16 border-t border-b border-[#22262a]">
+      <div className="w-full airbots-glass-panel py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:pl-48 lg:pr-12 xl:pl-56 xl:pr-16 border-t border-b border-[#22262a]">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-16 sm:gap-24">
           
           {/* Section Eyebrow & Headline */}
@@ -151,13 +210,13 @@ export default function Cadre() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pb-16 sm:pb-20 border-b border-[#22262a]">
             <div className="lg:col-span-8 flex flex-col justify-center">
               <div className="font-mono text-xs text-[#9ca3af] uppercase tracking-wider mb-3">
-                INSTITUTIONAL CHARTER // EST. 2023
+                INSTITUTIONAL CHARTER // EST. 2025
               </div>
               <h3 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-[#f0f2f5] mb-5 leading-snug tracking-tight">
                 The Official Competitive Robotics Club of VNRVJIET.
               </h3>
               <p className="font-sans text-base text-[#9ca3af] leading-relaxed mb-4">
-                Established in <span className="text-[#f0f2f5] font-semibold">2023</span> by undergraduate engineers and formally designated as the university&apos;s premier technical robotics laboratory in <span className="text-[#f0f2f5] font-semibold">2025</span>, AIRBOTS operates out of <span className="text-[#f0f2f5] font-semibold">Room B-321</span> as an active hardware and prototyping facility.
+                Founded in <span className="text-[#f0f2f5] font-semibold">2025</span> by student engineers <span className="text-[#f0f2f5] font-semibold">Sharath &amp; Karthikeya</span> and formally designated as the university&apos;s premier technical robotics laboratory, AIRBOTS operates out of <span className="text-[#f0f2f5] font-semibold">Room B-321</span> as an active hardware and prototyping facility.
               </p>
               <p className="font-sans text-base text-[#9ca3af] leading-relaxed">
                 Our multidisciplinary cohort collaborates across structural dynamics, embedded firmware, high-speed motor control loops, autonomous telemetry links, and aerial robotics to engineer tournament-grade platforms for national collegiate championships across India.
@@ -178,7 +237,7 @@ export default function Cadre() {
                 <span className="font-mono text-[11px] text-[#9ca3af] tracking-[0.2em] uppercase block mb-1">
                   DIVISION TIMELINE
                 </span>
-                <span className="font-mono font-bold text-2xl sm:text-3xl text-[#f0f2f5]">2023 → 2026</span>
+                <span className="font-mono font-bold text-2xl sm:text-3xl text-[#f0f2f5]">2025 → 2026</span>
                 <p className="font-sans text-xs text-[#9ca3af] mt-1">From Student Initiative to Official University Lab</p>
               </div>
 
@@ -266,7 +325,7 @@ export default function Cadre() {
               </span>
             </div>
 
-            <div className="w-full overflow-x-auto border-t border-b border-[#22262a]">
+            <div className="w-full overflow-x-auto border-t border-b border-[#22262a] cv-auto-section">
               <table className="w-full text-left border-collapse min-w-[760px]">
                 <thead>
                   <tr className="border-b border-[#22262a] text-[11px] font-mono text-[#9ca3af] uppercase tracking-wider">
@@ -277,42 +336,68 @@ export default function Cadre() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#22262a]">
-                  {CADRE_ROSTER.map((member) => (
-                    <tr
-                      key={member.role}
-                      className="hover:bg-[#181c20] transition-colors duration-150 group"
-                    >
-                      <td className="py-4 px-4 align-top">
-                        <div className="flex items-center gap-2">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#9ca3af]/40 group-hover:bg-[#e05638] transition-colors" />
-                          <span className="font-mono text-xs font-semibold text-[#f0f2f5] tracking-wider">
-                            {member.role}
-                          </span>
-                        </div>
-                        <span className="font-mono text-[10px] text-[#9ca3af] block mt-1 pl-3.5">
-                          {member.code}
-                        </span>
-                      </td>
-                      <td className="py-4 px-4 align-top">
-                        <div className="font-sans font-semibold text-sm sm:text-base text-[#f0f2f5]">
-                          {member.title}
-                        </div>
-                        <span className="font-mono text-[11px] text-[#9ca3af] block mt-0.5">
-                          {member.division}
-                        </span>
-                      </td>
-                      <td className="py-4 px-4 align-top">
-                        <p className="font-sans text-xs sm:text-sm text-[#9ca3af] leading-relaxed max-w-xl">
-                          {member.domain}
-                        </p>
-                      </td>
-                      <td className="py-4 px-4 align-top text-right">
-                        <span className="inline-block px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider uppercase border border-[#22262a] rounded bg-[#131619] text-[#f0f2f5]">
-                          {member.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
+                  {(["faculty", "core", "founders"] as CadreTier[]).map((tierKey) => {
+                    const config = TIER_CONFIG[tierKey];
+                    const members = CADRE_ROSTER.filter((m) => m.tier === tierKey);
+                    return (
+                      <React.Fragment key={tierKey}>
+                        {/* Division Header Banner */}
+                        <tr className={`${config.headerBannerBg} ${config.headerBannerBorder} border-t-2 border-b`}>
+                          <td colSpan={4} className="py-3 px-4">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex items-center gap-2.5">
+                                <span className={`w-2.5 h-2.5 rounded-full ${config.dotColor}`} />
+                                <span className={`font-mono text-xs font-bold tracking-[0.2em] uppercase ${config.headerBannerText}`}>
+                                  {config.tierName}
+                                </span>
+                              </div>
+                              <span className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-0.5 rounded border ${config.badgeStyle} font-bold`}>
+                                {config.tierBadge}
+                              </span>
+                            </div>
+                          </td>
+                        </tr>
+
+                        {/* Division Members with Distinct Coloured Backgrounds */}
+                        {members.map((member) => (
+                          <tr
+                            key={member.code}
+                            className={`${config.rowBg} ${config.rowHover} ${config.borderAccent} transition-colors duration-150 group`}
+                          >
+                            <td className="py-4 px-4 align-top">
+                              <div className="flex items-center gap-2">
+                                <span className={`w-1.5 h-1.5 rounded-full ${config.dotColor} opacity-75 group-hover:opacity-100 transition-opacity`} />
+                                <span className={`font-mono text-xs font-semibold ${config.roleColor} tracking-wider`}>
+                                  {member.role}
+                                </span>
+                              </div>
+                              <span className="font-mono text-[10px] text-[#9ca3af] block mt-1 pl-3.5">
+                                {member.code}
+                              </span>
+                            </td>
+                            <td className="py-4 px-4 align-top">
+                              <div className="font-sans font-semibold text-sm sm:text-base text-[#f0f2f5]">
+                                {member.title}
+                              </div>
+                              <span className={`font-mono text-[11px] ${config.divisionColor} block mt-0.5 font-medium`}>
+                                {member.division}
+                              </span>
+                            </td>
+                            <td className="py-4 px-4 align-top">
+                              <p className="font-sans text-xs sm:text-sm text-[#9ca3af] leading-relaxed max-w-xl">
+                                {member.domain}
+                              </p>
+                            </td>
+                            <td className="py-4 px-4 align-top text-right">
+                              <span className={`inline-block px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider uppercase border rounded ${config.badgeStyle}`}>
+                                {member.status}
+                              </span>
+                            </td>
+                          </tr>
+                        ))}
+                      </React.Fragment>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>
@@ -325,7 +410,7 @@ export default function Cadre() {
           PART 2: RECRUITMENT INTAKE (TRANSLUCENT CONTINUOUS BACKGROUND)
           Left gutter lg:pl-48 xl:pl-56 guarantees ZERO text behind left rail
           ===================================================================== */}
-      <div id="intake-section" className="w-full bg-[#080e10]/90 backdrop-blur-md text-[#f0f2f5] py-20 px-4 sm:px-8 md:px-12 lg:pl-48 lg:pr-12 xl:pl-56 xl:pr-16 border-t border-[#22262a]">
+      <div id="intake-section" className="w-full airbots-glass-panel text-[#f0f2f5] py-20 px-4 sm:px-8 md:px-12 lg:pl-48 lg:pr-12 xl:pl-56 xl:pr-16 border-t border-[#22262a]">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-10">
           
           {/* Constructivist Poster Banner on Dark Translucent Surface */}
@@ -352,83 +437,155 @@ export default function Cadre() {
               </div>
             </div>
 
-            {/* 4 Specialized Engineering Tracks */}
-            <div>
+            {/* 8 Official Specialized Recruitment Disciplines */}
+            <div className="cv-auto-section">
               <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-[0.16em] block mb-4 font-bold">
-                OPEN SPECIALIZED DISCIPLINES &amp; WORKSTREAMS:
+                8 AUTHORIZED RECRUITMENT DOMAINS &amp; WORKSTREAMS:
               </span>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 
-                {/* Track 1 */}
+                {/* Track 1: Design */}
                 <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
                   <div>
                     <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      TRACK 01
+                      DOMAIN 01
                     </span>
                     <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Mechanical Dynamics
+                      Design &amp; UI/UX
                     </h4>
                     <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      SolidWorks FEA modeling, 5-axis CNC machining, Hardox 500 armor welding, and high-impact torsional kinetic analysis.
+                      Figma UI/UX prototyping, event posters, club logos, presentation decks, and visual communication assets for national expositions.
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    HARDWARE FABRICATION
+                    VISUAL ASSETS
                   </div>
                 </div>
 
-                {/* Track 2 */}
+                {/* Track 2: Management */}
                 <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
                   <div>
                     <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      TRACK 02
+                      DOMAIN 02
                     </span>
                     <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Embedded Firmware
+                      Operations &amp; Management
                     </h4>
                     <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      Bare-metal C/C++, 400Hz discrete PID state estimation, low-jitter timer interrupts, and STM32/ATmega hardware peripherals.
+                      Event timelines, campus logistics, workshop operations, student coordination, and administrative alignment across departments.
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    CONTROLS &amp; FIRMWARE
+                    OPERATIONS
                   </div>
                 </div>
 
-                {/* Track 3 */}
+                {/* Track 3: Programming */}
                 <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
                   <div>
                     <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      TRACK 03
+                      DOMAIN 03
                     </span>
                     <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Avionics &amp; Flight
+                      Embedded Programming
                     </h4>
                     <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      Fixed-wing aerodynamic design, Pixhawk 6C / ArduPilot RTK mission planning, and 25km long-range RF telemetry links.
+                      Arduino, ESP32 &amp; STM32 firmware in C/C++, high-speed discrete PID line follower loops, obstacle avoidance, and sensor polling.
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    AEROSPACE SYSTEMS
+                    FIRMWARE &amp; ALGORITHMS
                   </div>
                 </div>
 
-                {/* Track 4 */}
+                {/* Track 4: Mechanical & CAD */}
                 <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
                   <div>
                     <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      TRACK 04
+                      DOMAIN 04
                     </span>
                     <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Computer Vision &amp; SLAM
+                      Mechanical &amp; CAD
                     </h4>
                     <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      Edge AI on NVIDIA Jetson, ROS2 navigation, LiDAR point cloud registration, and real-time autonomous obstacle mapping.
+                      SolidWorks / Fusion 360 modeling, custom LFR chassis development, planetary gearboxes, and AICTE IDEA Lab 3D printing fabrication.
                     </p>
                   </div>
                   <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    AUTONOMOUS AI
+                    CAD &amp; 3D PROTOTYPING
+                  </div>
+                </div>
+
+                {/* Track 5: Electronics */}
+                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
+                  <div>
+                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
+                      DOMAIN 05
+                    </span>
+                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
+                      Electronics &amp; Hardware
+                    </h4>
+                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
+                      Schematic capture, breadboard prototyping, sensor interfacing (IR arrays, ultrasonic), power rails, and Tinkercad/Proteus simulation.
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
+                    CIRCUITS &amp; SENSORS
+                  </div>
+                </div>
+
+                {/* Track 6: Research */}
+                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
+                  <div>
+                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
+                      DOMAIN 06
+                    </span>
+                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
+                      Robotics Research
+                    </h4>
+                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
+                      Technical paper authorship, literature review, and advanced tactile perception research including the SuperTac multimodal artificial skin.
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
+                    R&amp;D PUBLICATIONS
+                  </div>
+                </div>
+
+                {/* Track 7: Finance & Procurement */}
+                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
+                  <div>
+                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
+                      DOMAIN 07
+                    </span>
+                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
+                      Finance &amp; Procurement
+                    </h4>
+                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
+                      Component budgeting, BOM tracking, and active sourcing with verified vendors: Hiraa Robotics, RoboKreeda, Potential Labs, and Leap Robots.
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
+                    VENDOR LOGISTICS
+                  </div>
+                </div>
+
+                {/* Track 8: Troubleshooting */}
+                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
+                  <div>
+                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
+                      DOMAIN 08
+                    </span>
+                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
+                      Troubleshooting &amp; QA
+                    </h4>
+                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
+                      Motor driver diagnostics (L298N/TB6612FNG), hardware isolation, soldering inspection, and pre-tournament bench testing.
+                    </p>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
+                    HARDWARE DEBUGGING
                   </div>
                 </div>
 

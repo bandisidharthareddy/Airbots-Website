@@ -125,6 +125,8 @@ import GlobalCinematicBackground from "@/components/layout/GlobalCinematicBackgr
 import { HudProvider } from "@/components/context/HudContext";
 import HudVisibilityToggle from "@/components/ui/HudVisibilityToggle";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
+import { ViewTransitions } from "next-view-transitions";
+import RouteAnnouncer from "@/components/routing/RouteAnnouncer";
 
 export default function RootLayout({
   children,
@@ -132,18 +134,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${ronzino.variable} ${blackbird.variable} ${spaceMono.variable} ${ibmPlexMono.variable} ${bebasNeue.variable} ${spaceGrotesk.variable}`}>
-      <body className="text-[#f0f2f5] font-sans antialiased min-h-screen bg-[#0b0d0e] selection:bg-[#e05638] selection:text-[#f0f2f5]">
-        <SmoothScrollProvider>
-          <HudProvider>
-            <GlobalCinematicBackground />
-            <CinematicTexture />
-            <CustomCursor />
-            {children}
-          </HudProvider>
-        </SmoothScrollProvider>
-      </body>
-    </html>
+    <ViewTransitions>
+      <html lang="en" className={`${inter.variable} ${ronzino.variable} ${blackbird.variable} ${spaceMono.variable} ${ibmPlexMono.variable} ${bebasNeue.variable} ${spaceGrotesk.variable}`}>
+        <body className="text-[#f0f2f5] font-sans antialiased min-h-screen bg-[#0b0d0e] selection:bg-[#e05638] selection:text-[#f0f2f5]">
+          <RouteAnnouncer />
+          <SmoothScrollProvider>
+            <HudProvider>
+              <GlobalCinematicBackground />
+              <CinematicTexture />
+              <CustomCursor />
+              <div id="main-content">
+                {children}
+              </div>
+            </HudProvider>
+          </SmoothScrollProvider>
+        </body>
+      </html>
+    </ViewTransitions>
   );
 }
 

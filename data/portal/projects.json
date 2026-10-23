@@ -1,0 +1,155 @@
+[
+  {
+    "id": "PROJ-AICTE-ARM",
+    "title": "4-DOF Robotic Arm with Integrated Competition Gripper",
+    "subtitle": "AICTE IDEA Lab Additive Prototyping for IIT Bombay Techfest Zonals",
+    "summary": "Custom 4-Degrees-of-Freedom articulated robotic manipulator designed for mounting onto a mobile ground chassis for competition challenges at IIT Bombay Techfest Zonals. Engineered for high rigidity, precision servo actuation, and payload retrieval.",
+    "status": "proposal",
+    "lead": "M. Aishwarya (Student Coordinator) / Faculty Lead: Dr. Senthil Kumar Selvaraj",
+    "division": "Mechanical Dynamics & AICTE IDEA Lab",
+    "specs": {
+      "Total Printing Duration": "7 hr 25 min (7.4214 hr)",
+      "Total Filament Usage": "288.04 grams",
+      "Filament Unit Rate": "\u20b94.00 per gram",
+      "3D Printing Unit Rate": "\u20b9150.00 per hour",
+      "GST Rate": "18%",
+      "Calculated Net Cost": "\u20b92,673.14",
+      "Contingency Allowance": "\u20b9426.86",
+      "Total Requested Grant": "\u20b93,100.00"
+    },
+    "bom": [
+      {
+        "item": "Top Base Component",
+        "qty": 1,
+        "rate": "33m 16s / 19.30g",
+        "estimated_cost": "\u20b9160.37",
+        "notes": "Structural arm mount"
+      },
+      {
+        "item": "Bottom Base Component",
+        "qty": 1,
+        "rate": "38m 51s / 24.10g",
+        "estimated_cost": "\u20b9193.53",
+        "notes": "Chassis interface turntable"
+      },
+      {
+        "item": "Link 1 Primary Arm Section",
+        "qty": 1,
+        "rate": "1h 15m / 58.96g",
+        "estimated_cost": "\u20b9423.34",
+        "notes": "High-torque shoulder member"
+      },
+      {
+        "item": "Ball Bearings Carrier Retainer",
+        "qty": 1,
+        "rate": "12m 46s / 0.96g",
+        "estimated_cost": "\u20b935.75",
+        "notes": "Precision rotational races"
+      },
+      {
+        "item": "Link 2 Forearm + Rotation Base",
+        "qty": 1,
+        "rate": "3h 25m / 133.27g",
+        "estimated_cost": "\u20b91,045.58",
+        "notes": "Elbow pivot and yaw bracket"
+      },
+      {
+        "item": "Competition End-Effector Gripper",
+        "qty": 1,
+        "rate": "1h 20m (1.34h) / 51.45g",
+        "estimated_cost": "\u20b9406.80",
+        "notes": "Object grasping claw"
+      }
+    ],
+    "cost_summary": {
+      "filament_cost": "\u20b91,152.16 (288.04g @ \u20b94/g)",
+      "printing_cost": "\u20b91,113.21 (7.4214hr @ \u20b9150/hr)",
+      "subtotal": "\u20b92,265.37",
+      "gst_18": "\u20b9407.77",
+      "contingency": "\u20b9426.86 (reprints & dimensional tuning)",
+      "total_requested": "\u20b93,100.00"
+    },
+    "documentation_links": [
+      {
+        "title": "Original 3D Printing Requisition Letter",
+        "url": "/assets/docs/originals/3D printing AICTE.docx"
+      }
+    ],
+    "funding_status": "proposal_pending",
+    "created_at": "2026-10-08T00:00:00.000Z"
+  },
+  {
+    "id": "PROJ-TITAN-60",
+    "title": "TITAN-60 Heavyweight Combat Prototype",
+    "subtitle": "60.0 KG National Heavyweight Kinetic Weapon Platform",
+    "summary": "Flagship 60-kilogram battle robot engineered with Hardox 500 armor, dual high-current brushless drive, and a 6,500 RPM tungsten carbide drum delivering 14.8 kJ of stored kinetic impact energy.",
+    "status": "active_build",
+    "lead": "K. Ritheesh Dath",
+    "division": "Mechanical & Mechatronics",
+    "specs": {
+      "Combat Weight": "60.0 kg (National Heavyweight Regulation)",
+      "Kinetic Impact Energy": "14.8 kJ",
+      "Weapon Drum Speed": "6,500 RPM (Tungsten Teeth)",
+      "Armor Material": "Hardox 500 Steel + 7075-T6 Billet Aluminum",
+      "Powertrain Inverters": "Dual 24V 120A VESC Motor Controllers",
+      "Radio Link": "915 MHz ExpressLRS with telemetry telemetry"
+    },
+    "documentation_links": [
+      {
+        "title": "Fleet Architecture Dossier",
+        "url": "/arsenal"
+      }
+    ],
+    "funding_status": "approved",
+    "created_at": "2025-06-01T00:00:00.000Z"
+  },
+  {
+    "id": "PROJ-AERO-116",
+    "title": "Aero-116 Autonomous Tactical Fixed-Wing UAV",
+    "subtitle": "1160mm Wingspan Reconnaissance & Telemetry Airframe",
+    "summary": "Long-range fixed-wing autonomous aerial surveyor constructed from carbon-reinforced EPO foam. Equipped with ArduPilot RTK GPS autonomy, 4K digital video downlink, and 25km bidirectional telemetry.",
+    "status": "completed",
+    "lead": "Aerospace Avionics Lead",
+    "division": "Avionics & Flight Systems",
+    "specs": {
+      "Wingspan": "1160 mm",
+      "Airspeed Range": "36 km/h Cruise \u00b7 88 km/h Sprint",
+      "Autopilot": "STM32H7 Dual-Core Flight Controller (ArduPlane)",
+      "Operating Ceiling": "350 m AGL",
+      "Telemetry Range": "25.0 km Bidirectional",
+      "Endurance": "42 Minutes (4S 5200mAh LiPo)"
+    },
+    "documentation_links": [
+      {
+        "title": "UAV Avionics Schematics",
+        "url": "/arsenal"
+      }
+    ],
+    "funding_status": "approved",
+    "created_at": "2025-03-15T00:00:00.000Z"
+  },
+  {
+    "id": "PROJ-LFR-APEX",
+    "title": "APEX-3T High-Speed Optical Line Follower",
+    "subtitle": "400Hz Discrete PID Optical Ground Solver",
+    "summary": "Micro-chassis line racing robot engineered with high-frequency 8-channel infrared reflectance bar, dual coreless DC motors, neodymium downforce magnetics, and discrete fixed-point PID loop execution.",
+    "status": "completed",
+    "lead": "Y. Yashashree",
+    "division": "Embedded Firmware & Controls",
+    "specs": {
+      "Sensor Bar": "8-Channel Analog IR Reflectance Array",
+      "Loop Rate": "400 Hz Discrete Timer1 Interrupt",
+      "Chassis": "Custom 1.6mm FR4 Carbon Stiffened PCB",
+      "Top Sprint Speed": "3.2 m/s on calibrated test tracks",
+      "National Record": "1st Place Champion, Robotec 2025 (Fastest Lap)"
+    },
+    "documentation_links": [
+      {
+        "title": "Firmware & PID Telemetry",
+        "url": "/telemetry"
+      }
+    ],
+    "funding_status": "approved",
+    "created_at": "2025-02-10T00:00:00.000Z"
+  }
+]

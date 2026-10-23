@@ -1,7 +1,8 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
+import Image from "next/image";
 
 export default function Footer() {
   const editorialNavColumns = [
@@ -9,63 +10,79 @@ export default function Footer() {
       heading: "PLATFORMS & HARDWARE",
       code: "FLT-01",
       links: [
-        { label: "Titan-60 Combat Heavyweight", href: "/arsenal" },
-        { label: "Aero-116 Fixed-Wing UAV", href: "/arsenal" },
-        { label: "Hardox 500 Monocoque Shells", href: "/arsenal" },
-        { label: "5-Axis CNC & Rapid Prototyping", href: "/arsenal" },
+        { label: "4-DOF Robotic Arm (AICTE IDEA Lab)", href: "/arsenal" },
+        { label: "Precision Line Follower (1st Place)", href: "/arsenal" },
+        { label: "All-Terrain Robo Racer (SRM AP Podium)", href: "/arsenal" },
+        { label: "Autonomous Maze Solver (IIT H Finalist)", href: "/arsenal" },
+        { label: "SuperTac Multimodal Skin Research", href: "/arsenal" },
       ],
     },
     {
       heading: "TELEMETRY & CONTROLS",
       code: "TLM-02",
       links: [
-        { label: "400Hz Discrete PID Kernel", href: "/telemetry" },
-        { label: "Bare-Metal ATmega328P DMA", href: "/telemetry" },
-        { label: "Real-Time Step Response Tuning", href: "/telemetry" },
-        { label: "915MHz ExpressLRS Telemetry", href: "/telemetry" },
+        { label: "Discrete 400Hz PID Control Loop", href: "/telemetry" },
+        { label: "Bare-Metal ATmega328P Timer1 CTC", href: "/telemetry" },
+        { label: "Embedded Servo & Motor Control", href: "/telemetry" },
+        { label: "Vendor Logistics & Procurement Network", href: "/telemetry" },
       ],
     },
     {
       heading: "TOURNAMENTS & HONORS",
       code: "TRN-03",
       links: [
-        { label: "IIT Bombay Techfest (1st Place)", href: "/arena" },
-        { label: "BITS Pilani APOGEE (Gold Medal)", href: "/arena" },
-        { label: "Robo Arena 2.0 (Host Laboratory)", href: "/arena" },
+        { label: "Yukthi Hackathon BVRIT (1st Place)", href: "/arena" },
+        { label: "Robotec 2025 MLRIT (1st Place LFR)", href: "/arena" },
+        { label: "Infinitus 2026 SRM AP (2nd Place)", href: "/arena" },
         { label: "27-Podium Championship Archive", href: "/arena" },
       ],
     },
     {
-      heading: "LABORATORY & DISPATCH",
+      heading: "LABORATORY & CADRE",
       code: "DIR-04",
       links: [
         { label: "Room B-321 Hardware Foundry", href: "/#cadre" },
-        { label: "Cadre Leadership Directory", href: "/#cadre" },
-        { label: "Engineering Candidate Intake", href: "/cadre-intake" },
+        { label: "Faculty & Student Directorate", href: "/#cadre" },
+        { label: "Members Portal & Archive", href: "/portal" },
+        { label: "8-Domain Recruitment Intake", href: "/cadre-intake" },
         { label: "Institutional Safety Charter", href: "/legal" },
       ],
     },
   ];
 
   return (
-    <footer className="w-full bg-[#080e10]/92 backdrop-blur-md pt-20 pb-12 relative overflow-hidden border-t border-[#22262a] z-20 select-none">
+    <footer className="w-full airbots-glass-panel pt-20 pb-12 relative overflow-hidden border-t border-[#22262a] z-20 select-none">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 md:px-12 lg:pl-48 lg:pr-12 xl:pl-56 xl:pr-16 flex flex-col gap-16">
         
         {/* Top Institutional Header Band */}
         <div className="flex flex-col md:flex-row md:items-end justify-between pb-12 border-b border-[#22262a] gap-8">
-          <div>
-            <div className="flex items-center gap-3 mb-3">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#e05638]" />
-              <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-[0.2em] font-semibold">
-                INSTITUTIONAL REPOSITORY // AIRBOTS FOUNDRY
-              </span>
+          <div className="flex items-start gap-4">
+            <div className="w-12 h-12 rounded-full overflow-hidden flex items-center justify-center bg-[#131619] border border-[#2c3238] flex-shrink-0 relative shadow-md mt-1">
+              <Image
+                src="/images/airbots-logo-circle.png"
+                alt="AIRBOTS Emblem"
+                width={48}
+                height={48}
+                className="w-full h-full object-cover"
+              />
             </div>
-            <h2 className="font-heading font-black text-3xl sm:text-4xl text-[#f0f2f5] tracking-tight">
-              AIRBOTS VNRVJIET
-            </h2>
-            <p className="font-sans text-sm text-[#9ca3af] mt-1 max-w-md">
-              Department of Electronics &amp; Instrumentation Engineering, Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering &amp; Technology.
-            </p>
+            <div>
+              <div className="flex items-center gap-3 mb-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#e05638]" />
+                <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-[0.2em] font-semibold">
+                  INSTITUTIONAL REPOSITORY · ROOM B-321
+                </span>
+              </div>
+              <h2 className="font-heading font-black text-3xl sm:text-4xl text-[#f0f2f5] tracking-tight">
+                AIRBOTS VNRVJIET
+              </h2>
+              <p className="font-sans text-sm text-[#9ca3af] mt-1 max-w-md">
+                Department of Electronics &amp; Instrumentation Engineering, Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering &amp; Technology.
+              </p>
+              <div className="mt-2 flex items-center gap-3 text-xs font-mono text-[#9ca3af]">
+                <span>FACULTY COORDINATOR: DR. SENTHIL KUMAR SELVARAJ</span>
+              </div>
+            </div>
           </div>
 
           <div className="flex flex-col items-start md:items-end font-mono text-xs text-[#9ca3af] gap-1">
@@ -74,7 +91,7 @@ export default function Footer() {
             </span>
             <span>HARDWARE FACILITY ROOM B-321</span>
             <span className="text-[#e05638] font-semibold mt-1">
-              EST. 2023 · 27 NATIONAL PODIUM RECORDS
+              EST. 2025 · 27 AUTHENTIC COMPETITION RECORDS
             </span>
           </div>
         </div>

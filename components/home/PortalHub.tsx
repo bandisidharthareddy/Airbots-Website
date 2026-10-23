@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 
 export default function PortalHub() {
   return (
@@ -10,7 +10,7 @@ export default function PortalHub() {
       {/* =====================================================================
           SECTION 1: FLEET ARCHITECTURE (DARK ARCHITECTURAL SPREAD #0b0d0e)
           ===================================================================== */}
-      <div className="w-full bg-[#0b0d0e] py-20 sm:py-28 px-4 sm:px-8 md:px-12 border-b border-[#22262a]">
+      <div className="w-full bg-[#0b0d0e] py-20 sm:py-28 px-4 sm:px-8 md:px-12 border-b border-[#22262a] cv-auto-section">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-16 sm:gap-24">
           
           {/* Section Header & Eyebrow */}
@@ -69,7 +69,7 @@ export default function PortalHub() {
                 <div className="absolute top-1/4 left-6 sm:left-10 z-10 flex flex-col pointer-events-none">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-[#e05638] shadow-[0_0_8px_#e05638]" />
-                    <span className="font-mono text-[11px] font-bold text-[#f0f2f5] tracking-wider uppercase bg-[#181c20]/90 px-2 py-0.5 border border-[#2c3238] backdrop-blur-md">
+                    <span className="font-mono text-[11px] font-bold text-[#f0f2f5] tracking-wider uppercase border border-[#2c3238] airbots-glass-subtle px-2 py-0.5">
                       HARDOX 500 ARMOR PLATE
                     </span>
                   </div>
@@ -82,7 +82,7 @@ export default function PortalHub() {
                 {/* Vector Leader Callout 2: 6500 RPM Tungsten Drum Weapon */}
                 <div className="absolute bottom-16 right-6 sm:right-10 z-10 flex flex-col items-end pointer-events-none text-right">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] font-bold text-[#ff6432] tracking-wider uppercase bg-[#181c20]/90 px-2 py-0.5 border border-[#2c3238] backdrop-blur-md">
+                    <span className="font-mono text-[11px] font-bold text-[#ff6432] tracking-wider uppercase border border-[#2c3238] airbots-glass-subtle px-2 py-0.5">
                       6,500 RPM TUNGSTEN DRUM
                     </span>
                     <span className="w-2 h-2 rounded-full bg-[#ff6432] shadow-[0_0_8px_#ff6432]" />
@@ -206,7 +206,7 @@ export default function PortalHub() {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0b0d0e]/90 via-transparent to-transparent pointer-events-none" />
 
                 {/* RTK Positioning Tag */}
-                <div className="absolute top-3 left-3 px-2.5 py-1 bg-[#181c20]/90 backdrop-blur-md border border-[#2c3238] rounded font-mono text-[10px] text-[#f0f2f5] font-semibold flex items-center gap-1.5">
+                <div className="absolute top-3 left-3 px-2.5 py-1 border border-[#2c3238] rounded font-mono text-[10px] text-[#f0f2f5] font-semibold flex items-center gap-1.5 airbots-glass-subtle">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#10b981]" />
                   <span>CENTIMETER RTK GPS ACTIVE</span>
                 </div>
@@ -295,7 +295,7 @@ export default function PortalHub() {
       {/* =====================================================================
           SECTION 2: TELEMETRY CORE (DELIBERATE RHYTHMIC SHIFT TO WARM IVORY PAPER #f4f3ef)
           ===================================================================== */}
-      <div id="telemetry-section" className="w-full bg-[#f4f3ef] text-[#111315] py-20 px-4 sm:px-8 md:px-12 border-y border-[#dfdad0]">
+      <div id="telemetry-section" className="w-full bg-[#f4f3ef] text-[#111315] py-20 px-4 sm:px-8 md:px-12 border-y border-[#dfdad0] cv-auto-section">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-14">
           
           {/* IEEE Journal Paper Header */}
@@ -487,7 +487,7 @@ ISR(TIMER1_COMPA_vect) {
       {/* =====================================================================
           SECTION 3: CHAMPIONSHIP CHRONICLE (RETURN TO DEEP CHARCOAL #0b0d0e)
           ===================================================================== */}
-      <div id="arena-section" className="w-full bg-[#0b0d0e] py-20 sm:py-28 px-4 sm:px-8 md:px-12 border-b border-[#22262a]">
+      <div id="arena-section" className="w-full bg-[#0b0d0e] py-20 sm:py-28 px-4 sm:px-8 md:px-12 border-b border-[#22262a] cv-auto-section">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-12">
           
           <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-6 border-b border-[#22262a] gap-4">
@@ -504,7 +504,7 @@ ISR(TIMER1_COMPA_vect) {
             </div>
             <span className="px-3.5 py-1.5 rounded bg-[#181c20] border border-[#2c3238] font-mono text-xs text-[#f59e0b] font-bold self-start sm:self-auto flex items-center gap-2">
               <span>★</span>
-              <span>27 NATIONAL PODIUMS · EST. 2023</span>
+              <span>27 NATIONAL PODIUMS · EST. 2025</span>
             </span>
           </div>
 
@@ -623,7 +623,7 @@ ISR(TIMER1_COMPA_vect) {
 
           <div className="pt-6 border-t border-[#22262a] flex flex-col sm:flex-row items-center justify-between gap-4">
             <span className="font-mono text-xs text-[#9ca3af]">
-              CAMPAIGN ARCHIVE: 27 NATIONAL PODIUMS (2023 – 2026)
+              CAMPAIGN ARCHIVE: 27 NATIONAL PODIUMS (2025 – 2026)
             </span>
             <Link
               href="/arena"

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "SUB-01",
+    "task_id": "TASK-03-PROG",
+    "user_id": "usr_member_04",
+    "user_name": "Arjun Sharma",
+    "domain_id": "programming",
+    "submission_url": "https://github.com/airbots-vnrvjiet/lfr-pid-sample",
+    "submission_text": "Completed 400Hz discrete PID routine with dual IR sensor calibration and corner turn compensation.",
+    "status": "under_review",
+    "feedback": "Code structure is solid. Ensure baud rate is configured to 115200 for telemetry transmission.",
+    "reviewer_id": "usr_lead_03",
+    "submitted_at": "2026-09-15T14:30:00.000Z",
+    "updated_at": "2026-09-16T10:00:00.000Z"
+  }
+]

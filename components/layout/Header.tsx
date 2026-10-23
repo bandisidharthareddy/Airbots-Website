@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useHud } from "@/components/context/HudContext";
@@ -55,7 +56,9 @@ export default function Header() {
     };
     checkViewport();
 
-    const handleScroll = () => {
+    let isTicking = false;
+
+    const updateScrollMetrics = () => {
       const hero = document.getElementById("hero-scene");
       if (hero) {
         const rect = hero.getBoundingClientRect();
@@ -85,9 +88,19 @@ export default function Header() {
       }
     };
 
+    const handleScroll = () => {
+      if (!isTicking) {
+        window.requestAnimationFrame(() => {
+          updateScrollMetrics();
+          isTicking = false;
+        });
+        isTicking = true;
+      }
+    };
+
     window.addEventListener("resize", checkViewport, { passive: true });
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
+    updateScrollMetrics();
 
     return () => {
       window.removeEventListener("resize", checkViewport);
@@ -105,6 +118,17 @@ export default function Header() {
     }
     return pathname.startsWith(item.href);
   };
+
+  // Close mobile drawer on Escape key press
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
 
   // Smooth scroll handler for anchor links when already on homepage
   const handleNavClick = (e: React.MouseEvent, item: NavItem) => {
@@ -132,13 +156,14 @@ export default function Header() {
         {isDesktop && (
           <motion.header
             data-testid="floating-nav-desktop"
+            style={{ viewTransitionName: "airbots-header" }}
             initial={false}
             animate={{
               top: isRail ? "50vh" : "24px",
               left: isRail ? "24px" : "50vw",
               x: isRail ? 0 : "-50%",
               y: isRail ? "-50%" : 0,
-              width: isRail ? 136 : 772,
+              width: isRail ? 136 : 810,
               height: isRail ? 356 : 46,
               borderRadius: isRail ? 16 : 9999,
             }}
@@ -148,7 +173,7 @@ export default function Header() {
               damping: 26,
               mass: 0.8,
             }}
-            className={`fixed z-50 select-none overflow-hidden bg-[#0c0f12]/90 backdrop-blur-md border border-[#2c3238] shadow-[0_16px_40px_rgba(0,0,0,0.65)] ${
+            className={`fixed z-50 select-none overflow-hidden airbots-glass-dock border border-[#2c3238] shadow-[0_16px_40px_rgba(0,0,0,0.65)] ${
               isHudVisible ? "opacity-100" : "opacity-0 pointer-events-none"
             }`}
           >
@@ -172,17 +197,22 @@ export default function Header() {
                 className="group flex items-center gap-2.5 pr-1 flex-shrink-0"
                 aria-label="AIRBOTS Home"
               >
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-[#131619] border border-[#22262a] group-hover:border-[#e05638] transition-colors flex-shrink-0">
-                  <span className="font-mono text-xs font-bold text-[#e05638]">
-                    ▲
-                  </span>
+                <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center bg-[#131619] border border-[#22262a] group-hover:border-[#e05638] transition-colors flex-shrink-0 relative shadow-sm">
+                  <Image
+                    src="/images/airbots-logo-circle.png"
+                    alt="AIRBOTS Logo"
+                    width={32}
+                    height={32}
+                    className="w-full h-full object-cover"
+                    priority
+                  />
                 </div>
                 <div className="flex flex-col">
                   <span className="font-heading font-black text-sm text-[#f0f2f5] tracking-tight leading-none group-hover:text-white transition-colors">
                     AIRBOTS
                   </span>
-                  <span className="font-mono text-[8px] text-[#9ca3af] tracking-[0.2em] uppercase mt-0.5">
-                    B-321
+                  <span className="font-mono text-[8px] text-[#9ca3af] tracking-[0.16em] uppercase mt-0.5">
+                    VNRVJIET ROBOTICS
                   </span>
                 </div>
               </Link>
@@ -219,7 +249,7 @@ export default function Header() {
 
               {/* Member Portal CTA */}
               <Link
-                href="/profile"
+                href="/portal"
                 className="font-mono text-[10px] font-semibold tracking-wider transition-all rounded-full px-3.5 py-1.5 bg-[#131619] hover:bg-[#181c20] text-[#f0f2f5] border border-[#2c3238] hover:border-[#e05638] flex items-center flex-shrink-0"
                 aria-label="Access Member Portal"
               >
@@ -248,10 +278,14 @@ export default function Header() {
                 className="group flex flex-col items-center gap-1 py-1 w-full text-center"
                 aria-label="AIRBOTS Home"
               >
-                <div className="w-7 h-7 rounded-lg flex items-center justify-center bg-[#131619] border border-[#22262a] group-hover:border-[#e05638] transition-colors">
-                  <span className="font-mono text-[11px] font-bold text-[#e05638]">
-                    ▲
-                  </span>
+                <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center bg-[#131619] border border-[#22262a] group-hover:border-[#e05638] transition-colors relative shadow-sm">
+                  <Image
+                    src="/images/airbots-logo-circle.png"
+                    alt="AIRBOTS Logo"
+                    width={32}
+                    height={32}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 <span className="font-heading font-black text-[10px] text-[#f0f2f5] tracking-wider leading-none group-hover:text-[#e05638] transition-colors">
                   AIRBOTS
@@ -290,7 +324,7 @@ export default function Header() {
 
               {/* Member Portal CTA */}
               <Link
-                href="/profile"
+                href="/portal"
                 className="w-full py-1 px-1.5 bg-[#131619] hover:bg-[#181c20] text-[#f0f2f5] border border-[#2c3238] hover:border-[#e05638] font-mono text-[9px] font-semibold tracking-wider rounded-md text-center flex items-center justify-center gap-1"
                 aria-label="Access Member Portal"
               >
@@ -309,11 +343,12 @@ export default function Header() {
       {!isDesktop && (
         <header
           data-testid="floating-nav-mobile"
+          style={{ viewTransitionName: "airbots-header" }}
           className={`fixed top-4 left-4 right-4 z-50 select-none transition-all duration-300 ${
             isHudVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
           }`}
         >
-          <div className="w-full max-w-md mx-auto flex items-center justify-between px-3.5 py-2 rounded-full bg-[#0c0f12]/90 backdrop-blur-md border border-[#22262a] shadow-[0_8px_32px_rgba(0,0,0,0.65)]">
+          <div className="w-full max-w-md mx-auto flex items-center justify-between px-3.5 py-2 rounded-full airbots-glass-dock border border-[#22262a] shadow-[0_8px_32px_rgba(0,0,0,0.65)]">
             {/* Mobile Brand Monogram */}
             <Link
               href="/"
@@ -325,10 +360,14 @@ export default function Header() {
               }}
               className="flex items-center gap-2.5"
             >
-              <div className="w-7 h-7 rounded-md flex items-center justify-center bg-[#131619] border border-[#22262a]">
-                <span className="font-mono text-[10px] font-bold text-[#e05638]">
-                  ▲
-                </span>
+              <div className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center bg-[#131619] border border-[#22262a] relative">
+                <Image
+                  src="/images/airbots-logo-circle.png"
+                  alt="AIRBOTS Logo"
+                  width={28}
+                  height={28}
+                  className="w-full h-full object-cover"
+                />
               </div>
               <span className="font-heading font-black text-base text-[#f0f2f5] tracking-tight">
                 AIRBOTS
@@ -358,7 +397,7 @@ export default function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
-                className="mt-2 w-full max-w-md mx-auto rounded-2xl bg-[#0c0f12]/95 backdrop-blur-xl border border-[#2c3238] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col gap-2"
+                className="mt-2 w-full max-w-md mx-auto rounded-2xl airbots-glass-panel border border-[#2c3238] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col gap-2"
               >
                 {NAV_ITEMS.map((item) => {
                   const isActive = getIsActive(item);
@@ -387,7 +426,7 @@ export default function Header() {
                 <div className="border-t border-[#22262a] my-1" />
 
                 <Link
-                  href="/profile"
+                  href="/portal"
                   onClick={() => setMobileMenuOpen(false)}
                   className="font-mono text-xs font-semibold tracking-wider text-center py-2.5 bg-[#e05638] hover:bg-[#ff6432] text-white rounded-lg transition-colors flex items-center justify-center gap-1.5"
                 >

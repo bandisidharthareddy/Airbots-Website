@@ -43,3 +43,11 @@ Thumbs.db
 *.mp4
 !/public/videos/hero.mp4
 scratch/
+
+# Testing & Temporary Profiling
+scripts/.temp-*
+scripts/screenshots/
+scripts/screenshots-rebuild/
+.agents/
+.antigravity/
+

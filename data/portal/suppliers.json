@@ -1,0 +1,68 @@
+[
+  {
+    "id": "SUPP-01",
+    "name": "Hiraa Robotics Pvt. Ltd.",
+    "location": "Bowrampet, Hyderabad",
+    "phone": "+91 93908 73540",
+    "useful_for": "Robotics & project requirements, structural hardware, gearboxes, prototyping modules",
+    "category": "Robotics & Hardware Prototyping",
+    "priority_tier": 1,
+    "priority_label": "Tier 1: Preferred Proximity",
+    "rationale": "Located closest to VNRVJIET Bachupally campus (Bowrampet). Offers comprehensive specialized robotics materials with fast in-person pickup."
+  },
+  {
+    "id": "SUPP-02",
+    "name": "RoboKreeda",
+    "location": "Kondapur, Hyderabad",
+    "phone": "+91 73963 72530",
+    "useful_for": "Arduino boards, optical/IR sensors, coreless motors, robot chassis kits, line follower parts",
+    "category": "Microcontrollers & Actuators",
+    "priority_tier": 1,
+    "priority_label": "Tier 1: High Specialization",
+    "rationale": "High focus on competitive student robotics. Reliable source for LFR sensors, high-RPM DC gear motors, and chassis hardware."
+  },
+  {
+    "id": "SUPP-03",
+    "name": "Potential Labs",
+    "location": "Kondapur, Hyderabad",
+    "phone": "+91 90300 33049",
+    "useful_for": "Electronic components, discrete ICs, sensor modules, breadboards, voltage regulators",
+    "category": "Semiconductors & Passives",
+    "priority_tier": 1,
+    "priority_label": "Tier 1: Electronics Depth",
+    "rationale": "Deep catalog of discreet semiconductors, power buck converters, and sensor carrier breakouts."
+  },
+  {
+    "id": "SUPP-04",
+    "name": "Leap Robots",
+    "location": "Kukatpally / JNTU Area, Hyderabad",
+    "phone": "+91 80741 43384",
+    "useful_for": "Robotics project kits, telemetry transceivers, motor controllers, brackets",
+    "category": "Robotics Kits & Mechanical Brackets",
+    "priority_tier": 2,
+    "priority_label": "Tier 2: Regional Backup",
+    "rationale": "Accessible location in Kukatpally near JNTU. Ideal for competitive pricing cross-checks and bulk order quotes."
+  },
+  {
+    "id": "SUPP-05",
+    "name": "MIKROBOTIX",
+    "location": "Kondapur, Hyderabad",
+    "phone": "+91 85550 21685",
+    "useful_for": "Robotics and electronics, development boards, sensors",
+    "category": "Robotics & Sensor Systems",
+    "priority_tier": 2,
+    "priority_label": "Tier 2: Alternative Supplier",
+    "rationale": "Strong inventory of modern sensor breakouts and robotics accessories."
+  },
+  {
+    "id": "SUPP-06",
+    "name": "Balaji Electronics",
+    "location": "Bachupally, Hyderabad",
+    "phone": "+91 94942 98415",
+    "useful_for": "General electronic requirements, soldering consumables, wire spools, connectors, heat-shrink",
+    "category": "Consumables & Rapid Bench Spares",
+    "priority_tier": 3,
+    "priority_label": "Tier 3: Immediate Proximity",
+    "rationale": "Located directly in Bachupally right next to college campus. Vital for emergency parts, soldering wire, heat-shrink tubing, and connectors."
+  }
+]

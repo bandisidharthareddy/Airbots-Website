@@ -1,0 +1,221 @@
+{
+  "/": {
+    "urlPath": "/",
+    "title": "AIRBOTS // Hardware Foundry & Robotics Division | Room B-321 VNRVJIET",
+    "slashCount": 40,
+    "bracketCount": 16,
+    "uppercaseWordCount": 340,
+    "uniqueFonts": [
+      "__Space_Mono_353f1a",
+      "__ronzino_bf6108",
+      "__Bebas_Neue_e75d01"
+    ],
+    "uniqueFontSizes": [
+      "9px",
+      "10px",
+      "11px",
+      "12px",
+      "13px",
+      "14px",
+      "16px",
+      "18px",
+      "20px",
+      "24px",
+      "30px",
+      "36px",
+      "60px",
+      "72px",
+      "96px",
+      "128px",
+      "253.12px"
+    ],
+    "cardCount": 113,
+    "pulseCount": 6,
+    "pingCount": 2,
+    "images": [
+      "http://localhost:3000/assets/combat_robot.jpg",
+      "http://localhost:3000/assets/combat_robot.jpg",
+      "http://localhost:3000/assets/aerospace_drone.jpg",
+      "http://localhost:3000/assets/lfr_tracker.jpg",
+      "http://localhost:3000/assets/research_chassis.jpg",
+      "http://localhost:3000/assets/combat_robot.jpg",
+      "http://localhost:3000/assets/aerospace_drone.jpg",
+      "http://localhost:3000/assets/lfr_tracker.jpg"
+    ],
+    "techLabels": [
+      "AIRBOTS // Hardware Foundry & Robotics Division | Room B-321 VNRVJIET",
+      "ROOM B-321 // VNRVJIET",
+      "AIRBOTS // HARDWARE FOUNDRY",
+      "PHASE 1 // THE VEIL (0-15%)",
+      "AIRBOTS // HARDWARE FOUNDRY",
+      "// CAMERA ADVANCING INTO VECTOR 01 //",
+      "ATMOSPHERIC VEIL PARTING // CHASSIS SHIFTING TO FLANK",
+      "//",
+      "PHASE 1 // THE VEIL (0-15%)",
+      "ROOM B-321 HARDWARE LAB",
+      "//",
+      "//",
+      "//",
+      "//",
+      "//"
+    ],
+    "linksCount": 31
+  },
+  "/arsenal": {
+    "urlPath": "/arsenal",
+    "title": "AIRBOTS // Hardware Foundry & Robotics Division | Room B-321 VNRVJIET",
+    "slashCount": 16,
+    "bracketCount": 4,
+    "uppercaseWordCount": 115,
+    "uniqueFonts": [
+      "__Space_Mono_353f1a",
+      "__ronzino_bf6108"
+    ],
+    "uniqueFontSizes": [
+      "9px",
+      "10px",
+      "11px",
+      "12px",
+      "16px",
+      "18px",
+      "30px",
+      "72px",
+      "253.12px"
+    ],
+    "cardCount": 30,
+    "pulseCount": 3,
+    "pingCount": 0,
+    "images": [],
+    "techLabels": [
+      "AIRBOTS // Hardware Foundry & Robotics Division | Room B-321 VNRVJIET",
+      "ROOM B-321 // VNRVJIET",
+      "FOUNDRY B-321 // COMPLETE FLEET DIRECTORY",
+      "1160mm Wingspan // 840mm Fuselage",
+      "ENGINEERING NOTES // ROOM B-321",
+      "AEROSPACE // FIXED-WING",
+      "POWERTRAIN // MOTORS",
+      "A2212 1400KV Brushless // 30A SimonK ESC",
+      "AVIONICS // CONTROL",
+      "ArduPilot / Matek F405-WTE // RTK GNSS",
+      "88 km/h Sprint // 36 km/h Cruise",
+      "AIRBOTS // VNRVJIET COMPETITIVE ROBOTICS",
+      "HARDWARE FOUNDRY B-321 // VNRVJIET CAMPUS // HYDERABAD",
+      "17.5385° N, 78.3860° E // DEPT. OF ELECTRONICS & INSTRUMENTATION ENGINEERING",
+      "EST. 2023 // 27 NATIONAL TOURNAMENT AWARDS // COMBAT ROBOTICS & DRONES"
+    ],
+    "linksCount": 17
+  },
+  "/arena": {
+    "urlPath": "/arena",
+    "title": "AIRBOTS // Hardware Foundry & Robotics Division | Room B-321 VNRVJIET",
+    "slashCount": 64,
+    "bracketCount": 28,
+    "uppercaseWordCount": 367,
+    "uniqueFonts": [
+      "__Space_Mono_353f1a",
+      "__ronzino_bf6108"
+    ],
+    "uniqueFontSizes": [
+      "9px",
+      "10px",
+      "11px",
+      "12px",
+      "13px",
+      "16px",
+      "20px",
+      "30px",
+      "36px",
+      "72px",
+      "253.12px"
+    ],
+    "cardCount": 29,
+    "pulseCount": 2,
+    "pingCount": 0,
+    "images": [],
+    "techLabels": [
+      "AIRBOTS // Hardware Foundry & Robotics Division | Room B-321 VNRVJIET",
+      "ROOM B-321 // VNRVJIET",
+      "COMPETITIVE ARENAS // 27 NATIONAL CAMPAIGNS",
+      "HOST TRACK BLUEPRINTS // VNRVJIET CAMPUS",
+      "TRACK 01 // MAZE",
+      "16X16 GRID // CELL SPRINT",
+      "TRACK 02 // COMBAT",
+      "60KG CLASS // HARDOX ENCLOSURE",
+      "TRACK 03 // LFR",
+      "PID DAMPER // MAGNETIC DOWNFORCE",
+      "TRACK 04 // SPRINT",
+      "CLOSED CIRCUIT // LAP TIME MATRIX",
+      "CAMPAIGN DATABASE // 27 TOURNAMENTS",
+      "TOURNAMENT // VENUE",
+      "BVRIT Hyderabad // Apr 24, 2024"
+    ],
+    "linksCount": 16
+  },
+  "/cadre-intake": {
+    "urlPath": "/cadre-intake",
+    "title": "AIRBOTS // Hardware Foundry & Robotics Division | Room B-321 VNRVJIET",
+    "slashCount": 3,
+    "bracketCount": 0,
+    "uppercaseWordCount": 53,
+    "uniqueFonts": [
+      "__Space_Mono_353f1a",
+      "__ronzino_bf6108"
+    ],
+    "uniqueFontSizes": [
+      "10px",
+      "11px",
+      "12px",
+      "13px",
+      "14px",
+      "16px",
+      "24px",
+      "60px"
+    ],
+    "cardCount": 5,
+    "pulseCount": 1,
+    "pingCount": 0,
+    "images": [],
+    "techLabels": [
+      "AIRBOTS // Hardware Foundry & Robotics Division | Room B-321 VNRVJIET",
+      "ROOM B-321 // RECRUITMENT PORTAL",
+      "FOUNDRY B-321 // VNRVJIET",
+      "self.__next_f.push([1,\"f:[[\\\"$\\\",\\\"meta\\\",\\\"0\\\",{\\\"name\\\":\\\"viewport\\\",\\\"content\\\":\\\"width=device-width, initial-scale=1, maximum-scale=5\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"theme-color\\\",\\\"content\\\":\\\"#000000\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"2\\\",{\\\"charSet\\\":\\\"utf-8\\\"}],[\\\"$\\\",\\\"title\\\",\\\"3\\\",{\\\"children\\\":\\\"AIRBOTS // Hardware Foundry \\u0026 Robotics Division | Room B-321 VNRVJIET\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"4\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"Official Competitive Robotics and Hardware Foundry of VNRVJIET. Room B-321. Precision kinematics, discrete PID loops, high-energy kinetic impact systems, and UAV aerospace engineering.\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"5\\\",{\\\"name\\\":\\\"author\\\",\\\"content\\\":\\\"AIRBOTS Varsity Division\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"6\\\",{\\\"name\\\":\\\"keywords\\\",\\\"content\\\":\\\"AIRBOTS,VNRVJIET,Robotics,Room B-321,Hardox 500,RC Trainer,Robo Arena 2.0,EIE\\\"}]]\\n3:null\\n\"])"
+    ],
+    "linksCount": 2
+  },
+  "/login": {
+    "urlPath": "/profile",
+    "title": "AIRBOTS // Hardware Foundry & Robotics Division | Room B-321 VNRVJIET",
+    "slashCount": 8,
+    "bracketCount": 0,
+    "uppercaseWordCount": 56,
+    "uniqueFonts": [
+      "__Space_Mono_353f1a",
+      "__ronzino_bf6108"
+    ],
+    "uniqueFontSizes": [
+      "9px",
+      "10px",
+      "11px",
+      "12px",
+      "16px",
+      "30px",
+      "253.12px"
+    ],
+    "cardCount": 14,
+    "pulseCount": 1,
+    "pingCount": 0,
+    "images": [],
+    "techLabels": [
+      "AIRBOTS // Hardware Foundry & Robotics Division | Room B-321 VNRVJIET",
+      "self.__next_f.push([1,\"f:[[\\\"$\\\",\\\"meta\\\",\\\"0\\\",{\\\"name\\\":\\\"viewport\\\",\\\"content\\\":\\\"width=device-width, initial-scale=1, maximum-scale=5\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"1\\\",{\\\"name\\\":\\\"theme-color\\\",\\\"content\\\":\\\"#000000\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"2\\\",{\\\"charSet\\\":\\\"utf-8\\\"}],[\\\"$\\\",\\\"title\\\",\\\"3\\\",{\\\"children\\\":\\\"AIRBOTS // Hardware Foundry \\u0026 Robotics Division | Room B-321 VNRVJIET\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"4\\\",{\\\"name\\\":\\\"description\\\",\\\"content\\\":\\\"Official Competitive Robotics and Hardware Foundry of VNRVJIET. Room B-321. Precision kinematics, discrete PID loops, high-energy kinetic impact systems, and UAV aerospace engineering.\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"5\\\",{\\\"name\\\":\\\"author\\\",\\\"content\\\":\\\"AIRBOTS Varsity Division\\\"}],[\\\"$\\\",\\\"meta\\\",\\\"6\\\",{\\\"name\\\":\\\"keywords\\\",\\\"content\\\":\\\"AIRBOTS,VNRVJIET,Robotics,Room B-321,Hardox 500,RC Trainer,Robo Arena 2.0,EIE\\\"}]]\\n3:null\\n\"])",
+      "ROOM B-321 // VNRVJIET",
+      "LOADING MEMBER PORTAL // VERIFYING SESSION...",
+      "AIRBOTS // VNRVJIET COMPETITIVE ROBOTICS",
+      "HARDWARE FOUNDRY B-321 // VNRVJIET CAMPUS // HYDERABAD",
+      "17.5385° N, 78.3860° E // DEPT. OF ELECTRONICS & INSTRUMENTATION ENGINEERING",
+      "EST. 2023 // 27 NATIONAL TOURNAMENT AWARDS // COMBAT ROBOTICS & DRONES"
+    ],
+    "linksCount": 16
+  }
+}

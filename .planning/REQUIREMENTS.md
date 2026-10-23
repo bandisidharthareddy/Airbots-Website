@@ -1,29 +1,39 @@
-# Project Requirements // Frontend Modernization
+# Project Requirements // Frontend Modernization & Kinetic Scrub
 
 ## Milestone Goal
-Elevate the AIRBOTS web platform with modern web standards, compositor-driven motion, fluid View Transitions, optimized GPU glassmorphism, and a clean, maintainable modular codebase.
+Deliver a premier collegiate robotics web platform combining industrial cybernetic brutalism with high-performance compositor-driven motion, responsive robot canvas scrubbing, fluid navigation, and stable operative portal infrastructure.
 
-## Functional & Technical Requirements
+## Requirements Matrix
 
-### 1. Compositor-Driven Scroll Animations (FR-01)
-- **FR-01.1**: The HUD Telemetry Ruler and reading progress indicators must use native `@supports (animation-timeline: scroll())` with keyframes scaling `transform: scaleX(...)` on the compositor thread.
-- **FR-01.2**: Decorative visual gauges and indicators must include `aria-hidden="true"` to prevent accessibility screen reader pollution.
-- **FR-01.3**: Fallback JavaScript scroll listeners should only activate in browsers where `CSS.supports('animation-timeline', 'scroll()')` is false.
-- **FR-01.4**: All animations must obey `@media (prefers-reduced-motion: reduce)`.
+### 1. Kinetic Robot Scroll Animation (FR-01) — Completed & Validated
+- [x] **FR-01.1**: The hero robot animation must render via hardware-accelerated 2D Canvas with zero main-thread allocation per frame.
+- [x] **FR-01.2**: Sequence expanded from 10 stepped frames to 20 motion-interpolated frames using Dense Inverse Search (DIS) Optical Flow ($t=0.5$ midpoints + final hold).
+- [x] **FR-01.3**: The hero section height calibrated to `220vh` (~1,085px scrollable travel) so that each standard mouse wheel tick (~100px) visibly advances exactly 2 frames.
+- [x] **FR-01.4**: Sub-frame canvas micro-blending (`ctx.globalAlpha = blendAlpha`) eliminates stepped snapping while maintaining crisp edge contrast.
+- [x] **FR-01.5**: Priority asset preloading: initial frame and milestone keyframes load immediately, followed by remaining frames in high-efficiency WebP with automatic PNG fallback.
+- [x] **FR-01.6**: Aperture Stop HUD telemetry bar reflects `FRAME XX / 20 · 2 FRAMES PER SCROLL` with responsive 20-pip filmstrip segments.
 
-### 2. View Transitions & Navigation (FR-02)
-- **FR-02.1**: Implement smooth Document View Transitions for transitions between main chapters (`/`, `/arena`, `/arsenal`, `/telemetry`, `/cadre-intake`, `/profile`).
-- **FR-02.2**: Use `content-visibility: auto` on inactive or offscreen sections to minimize layout reflow and rendering strain.
-- **FR-02.3**: Preserve accessibility and focus management when navigating between distinct route sections.
+### 2. Continuous Hero Background & Atmospheric Shaders (FR-02) — Validated
+- [x] **FR-02.1**: Persistent fixed background system (`#080e10`) maintains depth across hero, Cadre, and portal sections.
+- [x] **FR-02.2**: WebGL GLSL CloudShader parts bilaterally during downward scroll and suspends execution when out of view.
+- [x] **FR-02.3**: First-scroll wordmark exit behavior: "AIRBOTS" wordmark smoothly fades out and drifts upward (-36px) within the first 4% of scroll, remaining hidden downstream.
 
-### 3. Liquid Glassmorphic & GPU Shader Optimization (FR-03)
-- **FR-03.1**: Isolate heavy `backdrop-filter: blur(...)` elements to prevent continuous repaint cycles across large viewport areas.
-- **FR-03.2**: Ensure Three.js R3F canvas viewports unmount or pause frame loops when scrolled outside the active viewport using `IntersectionObserver` or `@react-three/drei` visibility triggers.
+### 3. View Transitions & Navigation (FR-03) — Completed & Validated
+- [x] **FR-03.1**: Implement native Document View Transitions API between `/`, `/arena`, `/arsenal`, `/telemetry`, `/cadre-intake`, and `/portal`.
+- [x] **FR-03.2**: Apply `content-visibility: auto` to offscreen portal tabs and sections to prevent layout reflow.
+- [x] **FR-03.3**: Maintain accessible focus management and keyboard accessibility across route transitions.
 
-### 4. Working Tree Stabilization (FR-04)
-- **FR-04.1**: Clean up, stage, and commit the existing modified files (`app/page.tsx`, `components/home/`, `components/layout/`, `components/ui/`, `app/cadre-intake/`) so the working branch is in a verifiable clean state.
+### 4. Liquid Glassmorphic & GPU Shader Optimization (FR-04) — Active
+- [ ] **FR-04.1**: Hardware acceleration isolation (`will-change: transform`, transform boundaries) for heavy `backdrop-filter: blur(...)` elements.
+- [ ] **FR-04.2**: Three.js R3F canvas lifecycle management (pause/throttle animation loop when offscreen).
+
+### 5. Working Tree Stabilization (FR-05) — Active
+- [ ] **FR-05.1**: Clean up, stage, and commit untracked assets and script harnesses into clear git history.
 
 ## Definition of Done
-- All 5 active requirements validated and implemented.
-- Next.js build (`npm run build`) completes cleanly without TypeScript or ESLint errors.
-- Modern Web Guidance rules for `motion`, `faster-spa-view-transitions`, and `scroll-progress-indicator` satisfied.
+- Next.js production build (`npm run build`) succeeds cleanly without TypeScript or lint errors.
+- Verification test scripts in `scripts/` confirm 20-frame scroll checkpoints and responsive layout.
+- Modern Web Guidance compliance for motion accessibility (`prefers-reduced-motion`) satisfied.
+
+---
+*Last updated: 2026-10-18 after 20-frame scrub verification*

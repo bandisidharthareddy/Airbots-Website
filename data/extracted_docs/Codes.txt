@@ -1,0 +1,7 @@
+Blink an LED in Arduino IDE
+
+Delay timing can be changed accordingly, here it is 1000 milliseconds or simply 1 second.
+
+Controlling Servo Motor
+
+The angles are an example a servo moves many angles

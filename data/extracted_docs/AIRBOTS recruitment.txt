@@ -1,0 +1,55 @@
+AIRBOTS Recruitment Tasks
+
+Welcome to the AIRBOTS Recruitment! Below are the domain-wise tasks for applicants. Choose your domain and complete the respective tasks as outlined below.
+
+1. Design
+
+Poster Design: Design a promotional poster for a robotics workshop or any robotics-related event you would like to host.
+
+Website Design: Create a user interface (UI) design for the AIRBOTS website. (Note: Maintain the original color palette and logo without modifications.)
+
+Logo Design
+
+2. Management
+
+Event Proposal: Outline a comprehensive plan/proposal for hosting a robotics workshop or event.
+
+Project Timeline: Create a detailed 2-week itinerary/timeline to build and complete a robot for an upcoming competition.
+
+3. Programming
+
+Basic Microcontroller Program: Write a simple program (e.g., Arduino/Embedded C/Python) to blink an LED or control a DC/Servo motor.
+
+Line Follower Robot (LFR): Write functional code for a line follower robot using 2 IR sensors.
+
+Obstacle Avoidance: Provide the logic/algorithm for an obstacle avoidance robot using 3 sensors.
+
+4. Mechanical & CAD Design
+
+Line Follower Base: Design a 3D CAD model for a line follower robot chassis/base.
+
+Gear Mechanism: Create a 3D CAD design for a planetary gear system.
+
+Custom Design: Create a 3D model of any innovative mechanical part or robotic component of your choice.
+
+5. Electronics
+
+Obstacle Avoidance Algorithm: Detail the circuit setup and logic for an obstacle-avoiding robot using 3 sensors.
+
+Tinkercad Simulation 1: Build and simulate a distance measurement circuit using an Ultrasonic Sensor in Tinkercad.
+
+Tinkercad Simulation 2: Build and simulate a basic alerting system using an LED, Buzzer, and Sensor/Switch in Tinkercad.
+
+6. Research
+
+Mini Research Paper: Write a short research paper or technical report summarizing a recent innovation or breakthrough in robotics.
+
+7. Finance & Procurement
+
+Component Vendor Sourcing: Identify local/nearest hardware suppliers that provide reliable components at competitive prices for projects like Line Follower Robots, Maze Solvers, or Drones. Include supplier names, locations, and contact numbers.
+
+8. Troubleshooting & General Robotics (Extra)
+
+Debugging Challenge: A robot's left motor is non-functional. List potential root causes (hardware, wiring, firmware, driver issues) and step-by-step troubleshooting procedures.
+
+Component Analysis: List essential components used in a Line Follower Robot, Maze Solver, or Drone, and explain their specific roles and working principles.

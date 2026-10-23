@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 
@@ -80,7 +80,7 @@ export default function LegalPage() {
               </div>
 
               <p className="text-sm sm:text-base text-[#9ca3af] leading-relaxed font-body">
-                <strong className="text-[#f0f2f5]">AIRBOTS</strong> is the official collegiate competitive robotics organization of Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering and Technology (VNRVJIET), Hyderabad, established in 2023.
+                <strong className="text-[#f0f2f5]">AIRBOTS</strong> is the official collegiate competitive robotics organization of Vallurupalli Nageswara Rao Vignana Jyothi Institute of Engineering and Technology (VNRVJIET), Hyderabad, established in 2025.
               </p>
 
               <div className="p-5 rounded-lg bg-[#0b0d0e] border border-[#22262a] text-[#f0f2f5] font-body text-sm leading-relaxed">

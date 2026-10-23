@@ -6,7 +6,32 @@ interface VectorSchematicProps {
   vesselId: string;
 }
 
+interface SchematicIds {
+  arrowStartId: string;
+  arrowEndId: string;
+  coralStartId: string;
+  coralEndId: string;
+}
+
+const SchematicIdsContext = React.createContext<SchematicIds>({
+  arrowStartId: "dim-arrow-start",
+  arrowEndId: "dim-arrow-end",
+  coralStartId: "dim-coral-start",
+  coralEndId: "dim-coral-end",
+});
+
+const useSchematicIds = () => React.useContext(SchematicIdsContext);
+
 export default function VectorSchematic({ vesselId }: VectorSchematicProps) {
+  const rawId = React.useId();
+  const uid = rawId.replace(/:/g, "_");
+  const arrowStartId = `dim-arrow-start-${uid}`;
+  const arrowEndId = `dim-arrow-end-${uid}`;
+  const coralStartId = `dim-coral-start-${uid}`;
+  const coralEndId = `dim-coral-end-${uid}`;
+  const gridSubId = `cad-grid-sub-${uid}`;
+  const gridMainId = `cad-grid-main-${uid}`;
+
   return (
     <div className="w-full h-full relative bg-[#0d1114] select-none flex items-center justify-center overflow-hidden">
       <svg
@@ -19,7 +44,7 @@ export default function VectorSchematic({ vesselId }: VectorSchematicProps) {
         <defs>
           {/* Technical Arrow Markers */}
           <marker
-            id="dim-arrow-start"
+            id={arrowStartId}
             viewBox="0 0 10 10"
             refX="3"
             refY="5"
@@ -30,7 +55,7 @@ export default function VectorSchematic({ vesselId }: VectorSchematicProps) {
             <path d="M 10 2 L 0 5 L 10 8 z" fill="#8bd7d2" />
           </marker>
           <marker
-            id="dim-arrow-end"
+            id={arrowEndId}
             viewBox="0 0 10 10"
             refX="7"
             refY="5"
@@ -42,7 +67,7 @@ export default function VectorSchematic({ vesselId }: VectorSchematicProps) {
           </marker>
 
           <marker
-            id="dim-coral-start"
+            id={coralStartId}
             viewBox="0 0 10 10"
             refX="3"
             refY="5"
@@ -53,7 +78,7 @@ export default function VectorSchematic({ vesselId }: VectorSchematicProps) {
             <path d="M 10 2 L 0 5 L 10 8 z" fill="#e05638" />
           </marker>
           <marker
-            id="dim-coral-end"
+            id={coralEndId}
             viewBox="0 0 10 10"
             refX="7"
             refY="5"
@@ -65,18 +90,18 @@ export default function VectorSchematic({ vesselId }: VectorSchematicProps) {
           </marker>
 
           {/* Blueprint Orthographic Grid Patterns */}
-          <pattern id="cad-grid-sub" width="10" height="10" patternUnits="userSpaceOnUse">
+          <pattern id={gridSubId} width="10" height="10" patternUnits="userSpaceOnUse">
             <path d="M 10 0 L 0 0 0 10" fill="none" stroke="#14181c" strokeWidth="0.5" />
           </pattern>
-          <pattern id="cad-grid-main" width="40" height="40" patternUnits="userSpaceOnUse">
-            <rect width="40" height="40" fill="url(#cad-grid-sub)" />
+          <pattern id={gridMainId} width="40" height="40" patternUnits="userSpaceOnUse">
+            <rect width="40" height="40" fill={`url(#${gridSubId})`} />
             <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1d232a" strokeWidth="0.8" />
           </pattern>
         </defs>
 
         {/* Blueprint Canvas Background */}
         <rect width="800" height="500" fill="#0d1114" />
-        <rect width="800" height="500" fill="url(#cad-grid-main)" />
+        <rect width="800" height="500" fill={`url(#${gridMainId})`} />
 
         {/* Architectural Border & Registration Frame */}
         <rect x="16" y="16" width="768" height="468" stroke="#22262a" strokeWidth="1" fill="none" />
@@ -113,10 +138,12 @@ export default function VectorSchematic({ vesselId }: VectorSchematicProps) {
         </g>
 
         {/* Dynamic Vessel Blueprint Rendering */}
-        {vesselId === "01" && <AeroSchematic />}
-        {vesselId === "02" && <TitanSchematic />}
-        {vesselId === "03" && <ApexSchematic />}
-        {vesselId === "04" && <VanguardSchematic />}
+        <SchematicIdsContext.Provider value={{ arrowStartId, arrowEndId, coralStartId, coralEndId }}>
+          {vesselId === "01" && <AeroSchematic />}
+          {vesselId === "02" && <TitanSchematic />}
+          {vesselId === "03" && <ApexSchematic />}
+          {vesselId === "04" && <VanguardSchematic />}
+        </SchematicIdsContext.Provider>
 
         {/* Technical Title Block in Lower Right */}
         <TitleBlock vesselId={vesselId} />
@@ -130,10 +157,10 @@ export default function VectorSchematic({ vesselId }: VectorSchematicProps) {
 // --------------------------------------------------------------------------
 function TitleBlock({ vesselId }: { vesselId: string }) {
   const meta: Record<string, { dwg: string; name: string; scale: string; tol: string }> = {
-    "01": { dwg: "DWG-VSL-01-AERO", name: "AERO-116 UAV", scale: "1:10", tol: "±0.50 MM" },
-    "02": { dwg: "DWG-VSL-02-TITAN", name: "TITAN-60 COMBAT", scale: "1:5", tol: "±0.25 MM" },
-    "03": { dwg: "DWG-VSL-03-APEX", name: "APEX-3T SOLVER", scale: "1:2", tol: "±0.10 MM" },
-    "04": { dwg: "DWG-VSL-04-VANG", name: "VANGUARD-6 SLAM", scale: "1:8", tol: "±0.50 MM" },
+    "01": { dwg: "DWG-ARM-4DOF", name: "4-DOF ROBOTIC ARM (AICTE)", scale: "1:4", tol: "±0.20 MM" },
+    "02": { dwg: "DWG-LFR-SPEC", name: "PRECISION LFR TRACKER", scale: "1:2", tol: "±0.10 MM" },
+    "03": { dwg: "DWG-RACE-01", name: "ROBO RACE SPRINT VEHICLE", scale: "1:5", tol: "±0.25 MM" },
+    "04": { dwg: "DWG-MAZE-01", name: "AUTONOMOUS MAZE SOLVER", scale: "1:3", tol: "±0.15 MM" },
   };
 
   const current = meta[vesselId] || meta["01"];
@@ -179,6 +206,7 @@ function TitleBlock({ vesselId }: { vesselId: string }) {
 // Vessel 01: AERO-116 Fixed-Wing UAV Schematic
 // --------------------------------------------------------------------------
 function AeroSchematic() {
+  const { arrowStartId, arrowEndId } = useSchematicIds();
   const fontStyle = { fontFamily: "var(--font-space-mono), monospace" };
 
   return (
@@ -353,8 +381,8 @@ function AeroSchematic() {
           y2="122"
           stroke="#8bd7d2"
           strokeWidth="1"
-          markerStart="url(#dim-arrow-start)"
-          markerEnd="url(#dim-arrow-end)"
+          markerStart={`url(#${arrowStartId})`}
+          markerEnd={`url(#${arrowEndId})`}
         />
         <rect x="330" y="112" width="140" height="20" fill="#0d1114" stroke="#22262a" strokeWidth="0.8" />
         <text x="400" y="126" fontSize="9" fill="#8bd7d2" fontWeight="bold" textAnchor="middle">
@@ -373,8 +401,8 @@ function AeroSchematic() {
           y2="399"
           stroke="#8bd7d2"
           strokeWidth="1"
-          markerStart="url(#dim-arrow-start)"
-          markerEnd="url(#dim-arrow-end)"
+          markerStart={`url(#${arrowStartId})`}
+          markerEnd={`url(#${arrowEndId})`}
         />
         <rect x="702" y="240" width="92" height="18" fill="#0d1114" stroke="#22262a" strokeWidth="0.8" />
         <text x="748" y="252" fontSize="8" fill="#8bd7d2" textAnchor="middle">
@@ -439,6 +467,7 @@ function AeroSchematic() {
 // Vessel 02: TITAN-60 Combat Bot Schematic
 // --------------------------------------------------------------------------
 function TitanSchematic() {
+  const { arrowStartId, arrowEndId, coralEndId } = useSchematicIds();
   const fontStyle = { fontFamily: "var(--font-space-mono), monospace" };
 
   return (
@@ -537,7 +566,7 @@ function TitanSchematic() {
           d="M 75 -12 A 45 45 0 0 1 120 10"
           stroke="#e05638"
           strokeWidth="1"
-          markerEnd="url(#dim-coral-end)"
+          markerEnd={`url(#${coralEndId})`}
           fill="none"
         />
         <text x="125" y="8" fontSize="7.5" fill="#e05638" fontWeight="bold" style={fontStyle}>
@@ -710,8 +739,8 @@ function TitanSchematic() {
           y2="72"
           stroke="#8bd7d2"
           strokeWidth="1"
-          markerStart="url(#dim-arrow-start)"
-          markerEnd="url(#dim-arrow-end)"
+          markerStart={`url(#${arrowStartId})`}
+          markerEnd={`url(#${arrowEndId})`}
         />
         <rect x="330" y="62" width="140" height="20" fill="#0d1114" stroke="#22262a" strokeWidth="0.8" />
         <text x="400" y="76" fontSize="9" fill="#8bd7d2" fontWeight="bold" textAnchor="middle">
@@ -730,8 +759,8 @@ function TitanSchematic() {
           y2="369"
           stroke="#8bd7d2"
           strokeWidth="1"
-          markerStart="url(#dim-arrow-start)"
-          markerEnd="url(#dim-arrow-end)"
+          markerStart={`url(#${arrowStartId})`}
+          markerEnd={`url(#${arrowEndId})`}
         />
         <rect x="635" y="225" width="90" height="18" fill="#0d1114" stroke="#22262a" strokeWidth="0.8" />
         <text x="680" y="237" fontSize="8" fill="#8bd7d2" textAnchor="middle">
@@ -789,6 +818,7 @@ function TitanSchematic() {
 // Vessel 03: APEX-3T Discrete 400Hz Optical Line Solver Schematic
 // --------------------------------------------------------------------------
 function ApexSchematic() {
+  const { arrowStartId, arrowEndId } = useSchematicIds();
   const fontStyle = { fontFamily: "var(--font-space-mono), monospace" };
 
   return (
@@ -1063,8 +1093,8 @@ function ApexSchematic() {
           y2="72"
           stroke="#8bd7d2"
           strokeWidth="1"
-          markerStart="url(#dim-arrow-start)"
-          markerEnd="url(#dim-arrow-end)"
+          markerStart={`url(#${arrowStartId})`}
+          markerEnd={`url(#${arrowEndId})`}
         />
         <rect x="330" y="62" width="140" height="20" fill="#0d1114" stroke="#22262a" strokeWidth="0.8" />
         <text x="400" y="76" fontSize="9" fill="#8bd7d2" fontWeight="bold" textAnchor="middle">
@@ -1083,8 +1113,8 @@ function ApexSchematic() {
           y2="369"
           stroke="#8bd7d2"
           strokeWidth="1"
-          markerStart="url(#dim-arrow-start)"
-          markerEnd="url(#dim-arrow-end)"
+          markerStart={`url(#${arrowStartId})`}
+          markerEnd={`url(#${arrowEndId})`}
         />
         <rect x="635" y="225" width="90" height="18" fill="#0d1114" stroke="#22262a" strokeWidth="0.8" />
         <text x="680" y="237" fontSize="8" fill="#8bd7d2" textAnchor="middle">
@@ -1142,6 +1172,7 @@ function ApexSchematic() {
 // Vessel 04: VANGUARD-6 6-Wheel Rocker-Bogie SLAM Rover Schematic
 // --------------------------------------------------------------------------
 function VanguardSchematic() {
+  const { arrowStartId, arrowEndId } = useSchematicIds();
   const fontStyle = { fontFamily: "var(--font-space-mono), monospace" };
 
   return (
@@ -1355,7 +1386,7 @@ function VanguardSchematic() {
 
       {/* Ground Clearance Dimension Line */}
       <g style={fontStyle}>
-        <line x1="230" y1="245" x2="230" y2="400" stroke="#8bd7d2" strokeWidth="0.8" markerStart="url(#dim-arrow-start)" markerEnd="url(#dim-arrow-end)" />
+        <line x1="230" y1="245" x2="230" y2="400" stroke="#8bd7d2" strokeWidth="0.8" markerStart={`url(#${arrowStartId})`} markerEnd={`url(#${arrowEndId})`} />
         <line x1="210" y1="245" x2="250" y2="245" stroke="#8bd7d2" strokeWidth="0.6" strokeDasharray="2 2" />
         <rect x="238" y="315" width="112" height="18" fill="#0d1114" stroke="#22262a" strokeWidth="0.8" />
         <text x="294" y="327" fontSize="7.5" fill="#8bd7d2" textAnchor="middle">
@@ -1374,8 +1405,8 @@ function VanguardSchematic() {
           y2="62"
           stroke="#8bd7d2"
           strokeWidth="1"
-          markerStart="url(#dim-arrow-start)"
-          markerEnd="url(#dim-arrow-end)"
+          markerStart={`url(#${arrowStartId})`}
+          markerEnd={`url(#${arrowEndId})`}
         />
         <rect x="330" y="52" width="140" height="20" fill="#0d1114" stroke="#22262a" strokeWidth="0.8" />
         <text x="400" y="66" fontSize="9" fill="#8bd7d2" fontWeight="bold" textAnchor="middle">
@@ -1394,8 +1425,8 @@ function VanguardSchematic() {
           y2="394"
           stroke="#8bd7d2"
           strokeWidth="1"
-          markerStart="url(#dim-arrow-start)"
-          markerEnd="url(#dim-arrow-end)"
+          markerStart={`url(#${arrowStartId})`}
+          markerEnd={`url(#${arrowEndId})`}
         />
         <rect x="660" y="225" width="90" height="18" fill="#0d1114" stroke="#22262a" strokeWidth="0.8" />
         <text x="705" y="237" fontSize="8" fill="#8bd7d2" textAnchor="middle">

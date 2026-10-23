@@ -1,0 +1,27 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                  String   @id @default(cuid())
+  username            String   @unique
+  password_hash       String
+  role                String   @default("SHINOBI") // SHINOBI, CHUNIN, JONIN, ANBU, FOUNDRY_LEAD
+  village_affiliation String   // Konohagakure, Sunagakure, Kirigakure, Kumogakure, Iwagakure
+  ninja_rank          String   @default("Genin")   // Genin, Chunin, Special Jonin, Jonin, ANBU, Kage
+  chakra_nature       String   @default("Fire")    // Fire (Katon), Wind (Futon), Lightning (Raiton), Earth (Doton), Water (Suiton)
+  missions_completed  Int      @default(0)
+  club_projects       String   @default("[]")      // JSON array of project badges/titles
+  created_at          DateTime @default(now())
+  updated_at          DateTime @updatedAt
+
+  @@map("users")
+}

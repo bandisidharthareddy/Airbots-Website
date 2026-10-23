@@ -1,0 +1,9 @@
+<svg width="720" height="720" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Iwagakure (Hidden Stone) Emblem: Two Twin Rock Boulders of the Land of Earth -->
+  <!-- Upper Rock -->
+  <polygon points="36,22 56,18 64,36 46,44 32,34" stroke="black" stroke-width="6" stroke-linejoin="round" fill="none"/>
+  <!-- Lower Major Rock -->
+  <polygon points="22,54 44,46 68,52 80,74 54,84 26,76" stroke="black" stroke-width="6" stroke-linejoin="round" fill="none"/>
+  <!-- Internal Rock facets -->
+  <line x1="46" y1="44" x2="54" y2="84" stroke="black" stroke-width="4" stroke-linecap="round"/>
+</svg>

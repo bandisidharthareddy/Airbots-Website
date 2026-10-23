@@ -3,19 +3,13 @@
 import React, { useEffect, useRef, useState, useCallback, useMemo } from "react";
 import { CloudShader } from "@/components/ui/cloud-shader";
 
-// Explicit ordered manifest of the 10 sequential robot animation frames
-const ROBOT_FRAME_MANIFEST = [
-  "/assets/robot-sequence/frame_001.png",
-  "/assets/robot-sequence/frame_002.png",
-  "/assets/robot-sequence/frame_003.png",
-  "/assets/robot-sequence/frame_004.png",
-  "/assets/robot-sequence/frame_005.png",
-  "/assets/robot-sequence/frame_006.png",
-  "/assets/robot-sequence/frame_007.png",
-  "/assets/robot-sequence/frame_008.png",
-  "/assets/robot-sequence/frame_009.png",
-  "/assets/robot-sequence/frame_010.png",
-];
+// Explicit ordered manifest of the 20 punchy robot animation frames (10 keyframes + 9 midpoints + hold)
+const TOTAL_FRAMES = 20;
+const KEYFRAME_INDICES = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 19];
+const ROBOT_FRAME_MANIFEST = Array.from(
+  { length: TOTAL_FRAMES },
+  (_, i) => `/assets/robot-sequence/frame_${String(i + 1).padStart(3, "0")}.webp`
+);
 
 export default function CinematicRobotHero() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -47,22 +41,43 @@ export default function CinematicRobotHero() {
     return () => mq.removeEventListener("change", handler);
   }, []);
 
-  // Responsive Canvas Drawing Engine (High Performance, zero allocation per frame)
-  const drawFrame = useCallback((index: number) => {
+  // Responsive Canvas Drawing Engine with Sub-Frame Cross-Fading (Ultra-smooth 60fps+ scrubbing)
+  const drawFrame = useCallback((fractionalIndex: number) => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
 
-    let img: HTMLImageElement | null | undefined = imagesRef.current[index];
-    let isTargetLoaded = true;
-    if (!img || !img.complete || img.naturalWidth === 0) {
-      isTargetLoaded = false;
-      img = imagesRef.current.find((i) => i && i.complete && i.naturalWidth > 0) || null;
+    const total = imagesRef.current.length;
+    if (total === 0) return;
+
+    const clamped = Math.max(0, Math.min(total - 1, fractionalIndex));
+    const baseIndex = Math.floor(clamped);
+    const nextIndex = Math.min(total - 1, baseIndex + 1);
+    const blendAlpha = clamped - baseIndex;
+
+    let img1: HTMLImageElement | null | undefined = imagesRef.current[baseIndex];
+    const img2: HTMLImageElement | null | undefined = imagesRef.current[nextIndex];
+
+    // Fallback: If base frame isn't loaded yet, find nearest loaded frame
+    if (!img1 || !img1.complete || img1.naturalWidth === 0) {
+      let bestDist = Infinity;
+      let fallbackImg: HTMLImageElement | null = null;
+      for (let i = 0; i < imagesRef.current.length; i++) {
+        const candidate = imagesRef.current[i];
+        if (candidate && candidate.complete && candidate.naturalWidth > 0) {
+          const dist = Math.abs(i - baseIndex);
+          if (dist < bestDist) {
+            bestDist = dist;
+            fallbackImg = candidate;
+          }
+        }
+      }
+      img1 = fallbackImg;
     }
 
-    if (!img) return;
+    if (!img1) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const displayWidth = canvas.clientWidth;
@@ -77,8 +92,8 @@ export default function CinematicRobotHero() {
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, displayWidth, displayHeight);
 
-    const imgWidth = img.naturalWidth;
-    const imgHeight = img.naturalHeight;
+    const imgWidth = img1.naturalWidth;
+    const imgHeight = img1.naturalHeight;
     const imgAspect = imgWidth / imgHeight;
     const canvasAspect = displayWidth / displayHeight;
 
@@ -99,15 +114,28 @@ export default function CinematicRobotHero() {
 
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
-    ctx.restore();
 
-    if (isTargetLoaded) {
-      currentRenderedIndexRef.current = index;
+    // Draw primary base frame
+    ctx.globalAlpha = 1.0;
+    ctx.drawImage(img1, offsetX, offsetY, drawWidth, drawHeight);
+
+    // Sub-frame micro cross-fade between consecutive optical-flow frames
+    if (
+      blendAlpha > 0.008 &&
+      nextIndex !== baseIndex &&
+      img2 &&
+      img2.complete &&
+      img2.naturalWidth > 0
+    ) {
+      ctx.globalAlpha = blendAlpha;
+      ctx.drawImage(img2, offsetX, offsetY, drawWidth, drawHeight);
     }
+
+    ctx.restore();
+    currentRenderedIndexRef.current = fractionalIndex;
   }, []);
 
-  // Preload and decode all 10 sequential image frames
+  // Preload and decode all 20 sequential optical-flow frames with Keyframe Priority
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -115,14 +143,25 @@ export default function CinematicRobotHero() {
     const frameCount = ROBOT_FRAME_MANIFEST.length;
     const imgs: HTMLImageElement[] = new Array(frameCount);
 
-    ROBOT_FRAME_MANIFEST.forEach((src, idx) => {
+    const loadImageAtIndex = (idx: number) => {
+      const src = ROBOT_FRAME_MANIFEST[idx];
       const img = new Image();
-      img.src = src;
+
+      // Error handler: fallback to PNG if WebP fails
+      img.onerror = () => {
+        if (img.src.endsWith(".webp")) {
+          img.src = src.replace(/\.webp$/, ".png");
+        }
+      };
 
       const onImageReady = () => {
         if (!mounted) return;
-        if (idx === targetIndexRef.current || (idx === 0 && currentRenderedIndexRef.current === -1)) {
-          drawFrame(targetIndexRef.current);
+        const currentTarget = targetIndexRef.current;
+        if (
+          Math.abs(idx - currentTarget) < 1.0 ||
+          (idx === 0 && currentRenderedIndexRef.current === -1)
+        ) {
+          drawFrame(currentTarget);
         }
       };
 
@@ -130,7 +169,11 @@ export default function CinematicRobotHero() {
         img.decode()
           .then(onImageReady)
           .catch(() => {
-            if (img.complete && img.naturalWidth > 0) onImageReady();
+            if (img.complete && img.naturalWidth > 0) {
+              onImageReady();
+            } else {
+              img.src = src.replace(/\.webp$/, ".png");
+            }
           });
       } else {
         if (img.complete && img.naturalWidth > 0) {
@@ -140,8 +183,21 @@ export default function CinematicRobotHero() {
         }
       }
 
+      img.src = src;
       imgs[idx] = img;
+    };
+
+    // Step 1: Preload priority milestone keyframes immediately
+    KEYFRAME_INDICES.forEach((idx) => {
+      if (idx < frameCount) loadImageAtIndex(idx);
     });
+
+    // Step 2: Stream remaining in-between frames
+    for (let i = 0; i < frameCount; i++) {
+      if (!KEYFRAME_INDICES.includes(i)) {
+        loadImageAtIndex(i);
+      }
+    }
 
     imagesRef.current = imgs;
 
@@ -161,7 +217,7 @@ export default function CinematicRobotHero() {
     return () => window.removeEventListener("resize", handleResize);
   }, [drawFrame]);
 
-  // High-performance continuous scroll scrubbing logic
+  // High-performance continuous scroll scrubbing logic with sub-frame precision
   // Decoupled from React virtual DOM renders: updates canvas directly via RAF
   useEffect(() => {
     let lastReportedProgress = -1;
@@ -215,23 +271,21 @@ export default function CinematicRobotHero() {
       }
 
       const frameCount = ROBOT_FRAME_MANIFEST.length;
-      const targetIndex = Math.min(
-        frameCount - 1,
-        Math.floor(progress * frameCount)
-      );
-      targetIndexRef.current = targetIndex;
+      // High-precision continuous float index [0, frameCount - 1]
+      const targetFloatIndex = Math.max(0, Math.min(frameCount - 1, progress * (frameCount - 1)));
+      targetIndexRef.current = targetFloatIndex;
 
-      if (targetIndex !== currentRenderedIndexRef.current) {
-        drawFrame(targetIndex);
+      // Directly draw frame with sub-frame micro-blending
+      drawFrame(targetFloatIndex);
+
+      // Only update React state when frame integer step changes to avoid unnecessary re-renders
+      const targetIntIndex = Math.round(targetFloatIndex);
+      if (targetIntIndex !== lastReportedFrame) {
+        lastReportedFrame = targetIntIndex;
+        setActiveFrameIndex(targetIntIndex);
       }
 
-      // Only update React state when frame or progress step changes significantly
-      if (targetIndex !== lastReportedFrame) {
-        lastReportedFrame = targetIndex;
-        setActiveFrameIndex(targetIndex);
-      }
-
-      if (Math.abs(progress - lastReportedProgress) > 0.008) {
+      if (Math.abs(progress - lastReportedProgress) > 0.004) {
         lastReportedProgress = progress;
         setScrollProgress(progress);
       }
@@ -251,7 +305,7 @@ export default function CinematicRobotHero() {
     };
   }, [drawFrame]);
 
-  // Subtle Mouse Parallax using direct DOM styling (Zero React Re-render)
+  // Subtle Mouse Parallax using direct DOM styling with Viewport Pausing (Zero React Re-render)
   useEffect(() => {
     if (prefersReducedMotion || typeof window === "undefined") return;
 
@@ -259,7 +313,8 @@ export default function CinematicRobotHero() {
     let targetY = 0;
     let currentX = 0;
     let currentY = 0;
-    let animId: number;
+    let animId: number | null = null;
+    let isVisible = true;
 
     const handleMouseMove = (e: MouseEvent) => {
       targetX = (e.clientX / window.innerWidth) * 2 - 1;
@@ -267,6 +322,10 @@ export default function CinematicRobotHero() {
     };
 
     const updateMouse = () => {
+      if (!isVisible) {
+        animId = null;
+        return;
+      }
       currentX += (targetX - currentX) * 0.06;
       currentY += (targetY - currentY) * 0.06;
       mouseCoordsRef.current = { x: currentX, y: currentY };
@@ -278,12 +337,28 @@ export default function CinematicRobotHero() {
       animId = requestAnimationFrame(updateMouse);
     };
 
+    let observer: IntersectionObserver | null = null;
+    if ("IntersectionObserver" in window && containerRef.current) {
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          isVisible = entry.isIntersecting;
+          if (isVisible && animId === null) {
+            animId = requestAnimationFrame(updateMouse);
+          }
+        },
+        { threshold: 0 }
+      );
+      observer.observe(containerRef.current);
+    }
+
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     animId = requestAnimationFrame(updateMouse);
 
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
-      cancelAnimationFrame(animId);
+      if (animId !== null) cancelAnimationFrame(animId);
+      if (observer) observer.disconnect();
     };
   }, [prefersReducedMotion]);
 
@@ -329,6 +404,37 @@ export default function CinematicRobotHero() {
     }
   }
 
+  // AIRBOTS Wordmark — First-Scroll Exit Behaviour
+  // At scrollProgress = 0, wordmark is 100% visible above clouds.
+  // Within the first 3-5% of scroll (0.00 -> 0.04), smoothly fades out and moves slightly upward (-36px).
+  // Remains hidden (opacity = 0) throughout the rest of the downward journey.
+  // Smoothly restored when scrolling back to the very top.
+  const wordmarkOpacity = useMemo(() => {
+    const exitThreshold = 0.04; // 4% of hero scroll
+    if (scrollProgress <= 0) return 1;
+    if (scrollProgress >= exitThreshold) return 0;
+    const t = scrollProgress / exitThreshold;
+    // Smooth cosine ease-out
+    return (1 + Math.cos(t * Math.PI)) / 2;
+  }, [scrollProgress]);
+
+  const wordmarkY = useMemo(() => {
+    const exitThreshold = 0.04;
+    if (scrollProgress <= 0) return 0;
+    if (scrollProgress >= exitThreshold) return -36;
+    const t = scrollProgress / exitThreshold;
+    // Smooth upward drift from 0px to -36px
+    return -36 * Math.sin((t * Math.PI) / 2);
+  }, [scrollProgress]);
+
+  const wordmarkScale = useMemo(() => {
+    const exitThreshold = 0.04;
+    if (scrollProgress <= 0) return 1;
+    if (scrollProgress >= exitThreshold) return 0.96;
+    const t = scrollProgress / exitThreshold;
+    return 1 - t * 0.04;
+  }, [scrollProgress]);
+
   // Release out at the end into Cadre
   const heroOverlayOpacity = scrollProgress > 0.86
     ? Math.max(0, 1 - (scrollProgress - 0.86) / 0.14)
@@ -341,7 +447,7 @@ export default function CinematicRobotHero() {
       data-testid="hero-scene"
       data-active-frame={activeFrameIndex}
       data-scroll-progress={scrollProgress.toFixed(2)}
-      className="relative w-full h-[380vh] select-none"
+      className="relative w-full h-[220vh] select-none"
     >
       {/* =====================================================================
           CONTINUOUS HERO BACKGROUND SYSTEM (FIXED INSET-0 Z-0)
@@ -389,6 +495,67 @@ export default function CinematicRobotHero() {
           ===================================================================== */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col justify-between z-10 pointer-events-none">
         
+        {/* =====================================================================
+            LAYER 3.5: CINEMATIC AIRBOTS WORDMARK — FIRST-SCROLL EXIT BEHAVIOUR
+            Sits at z-30, clearly ABOVE all cloud layers (z-20) and silhouettes (z-25).
+            Visible at scroll = 0, smoothly fades out and drifts upward in first 3-5% of scroll.
+            Kept hidden throughout the rest of the downward journey; restored at top.
+            ===================================================================== */}
+        <div
+          id="hero-wordmark-layer"
+          data-testid="hero-wordmark-layer"
+          aria-hidden={wordmarkOpacity < 0.01}
+          style={{
+            opacity: wordmarkOpacity,
+            transform: `translate3d(calc(var(--m-x, 0px) * 0.4), calc(${wordmarkY}px + var(--m-y, 0px) * 0.4), 0) scale(${wordmarkScale})`,
+            display: wordmarkOpacity > 0.005 ? "flex" : "none",
+          }}
+          className="absolute inset-0 z-30 pointer-events-none flex flex-col items-center justify-center text-center px-4 will-change-transform"
+        >
+          {/* Eyebrow Stencil Badge */}
+          <div className="flex items-center gap-2 sm:gap-3 mb-2 sm:mb-4 select-none">
+            <span className="w-6 sm:w-16 h-[1px] bg-gradient-to-r from-transparent to-[#ff6432]/70" />
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-[#131619]/80 border border-[#2c3238] backdrop-blur-sm">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#e05638] shadow-[0_0_8px_rgba(224,86,56,0.8)]" />
+              <span className="font-mono text-[9px] sm:text-[11px] tracking-[0.28em] text-[#f0f2f5] uppercase font-bold">
+                ROBOTICS CLUB OF VNRVJIET · ROOM B-321
+              </span>
+            </div>
+            <span className="w-6 sm:w-16 h-[1px] bg-gradient-to-l from-transparent to-[#ff6432]/70" />
+          </div>
+
+          {/* Oversized Cinematic Wordmark */}
+          <div className="relative">
+            {/* Core Specular Ambient Aura */}
+            <div
+              className="absolute -inset-x-12 -inset-y-8 bg-[radial-gradient(ellipse_at_center,rgba(255,100,50,0.20)_0%,transparent_70%)] blur-3xl pointer-events-none"
+            />
+            
+            <h1
+              className="relative font-heading font-black uppercase text-[15vw] sm:text-[14vw] md:text-[13vw] lg:text-[12vw] xl:text-[11rem] leading-[0.82] tracking-[0.12em] sm:tracking-[0.16em] text-[#f4f3ef] select-none"
+              style={{
+                backgroundImage: "linear-gradient(180deg, #ffffff 0%, #ede8dc 40%, #aba79d 78%, #524f48 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+                filter: "drop-shadow(0 0 32px rgba(255,100,50,0.25)) drop-shadow(0 20px 60px rgba(0,0,0,0.95))",
+              }}
+            >
+              AIRBOTS
+            </h1>
+          </div>
+
+          {/* Sub-Mark Alignment Coordinates & Telemetry */}
+          <div className="flex items-center gap-3 sm:gap-6 mt-3 sm:mt-5 text-[#9ca3af] font-mono text-[8px] sm:text-[10px] tracking-[0.22em] uppercase select-none">
+            <span className="hidden sm:inline">LAT 17.5385° N</span>
+            <span className="w-1 h-1 rounded-full bg-[#e05638] hidden sm:inline" />
+            <span className="text-[#f0f2f5]/90 font-semibold">HARDWARE FOUNDRY</span>
+            <span className="w-1 h-1 rounded-full bg-[#e05638]" />
+            <span className="text-[#e05638] font-bold">EST. 2025</span>
+            <span className="w-1 h-1 rounded-full bg-[#e05638] hidden sm:inline" />
+            <span className="hidden sm:inline">LON 78.3860° E</span>
+          </div>
+        </div>
+
         {/* Layer 4: Volumetric Cloud Curtain (Sleeping WebGL Shader when parted) */}
         {cloudCurtainOpacity > 0.005 && (
           <div
@@ -471,7 +638,7 @@ export default function CinematicRobotHero() {
                 <span>AIRBOTS FOUNDRY · ROOM B-321 · VNRVJIET HYDERABAD</span>
               </div>
               <span className="font-mono text-[10px] text-[#9ca3af] tracking-[0.2em] uppercase hidden sm:inline">
-                VOL. 04 · ISSUE 2026 // EST. 2023
+                VOL. 04 · ISSUE 2026 // EST. 2025
               </span>
             </div>
 
@@ -498,19 +665,19 @@ export default function CinematicRobotHero() {
             <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.22em] uppercase text-[#9ca3af]">
               <span className="text-[#e05638] font-semibold">APERTURE STOP</span>
               <span>//</span>
-              <span>FRAME {String(activeFrameIndex + 1).padStart(2, "0")} OF 10</span>
-              <span className="hidden sm:inline">· 100% SHIFTED RAW</span>
+              <span>FRAME {String(activeFrameIndex + 1).padStart(2, "0")} / 20</span>
+              <span className="hidden sm:inline">· 2 FRAMES PER SCROLL</span>
             </div>
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1 sm:gap-1.5">
               {ROBOT_FRAME_MANIFEST.map((_, idx) => (
                 <div
                   key={idx}
-                  className={`h-1.5 rounded-sm transition-all duration-200 ${
+                  className={`h-1.5 rounded-sm transition-all duration-150 ${
                     idx === activeFrameIndex
-                      ? "w-7 bg-[#e05638]"
+                      ? "w-5 sm:w-6 bg-[#e05638] shadow-[0_0_8px_rgba(224,86,56,0.8)]"
                       : idx < activeFrameIndex
-                      ? "w-3 bg-[#f0f2f5]/60"
-                      : "w-3 bg-[#2c3238]"
+                      ? "w-2 sm:w-2.5 bg-[#f0f2f5]/60"
+                      : "w-2 sm:w-2.5 bg-[#2c3238]"
                   }`}
                   title={`Frame ${idx + 1}`}
                 />

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
+import { Link } from "next-view-transitions";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { motion, AnimatePresence } from "framer-motion";
@@ -28,90 +28,90 @@ interface VesselDetail {
 const FLEET_DOSSIERS: VesselDetail[] = [
   {
     id: "01",
-    tag: "AEROSPACE • FIXED-WING",
-    category: "SURVEY & RECONNAISSANCE UAV",
-    title: "116cm Fixed-Wing Autonomous UAV",
-    codename: "AERO-116",
-    headline: "Long-Endurance Autonomous Perimeter Reconnaissance Fixed-Wing",
-    image: "/assets/aerospace_drone.jpg",
-    dimensions: "1160mm Wingspan • 840mm Fuselage",
-    powertrain: "A2212 1400KV Brushless • 30A SimonK ESC",
-    avionics: "ArduPilot / Matek F405-WTE • RTK GNSS",
-    weightClass: "1.45 kg AUW",
-    maxVelocity: "88 km/h Sprint • 36 km/h Cruise",
-    performanceClass: "TIER-1 AUTONOMOUS",
-    notes: "Fabricated in Hardware Foundry B-321 with balsa-carbon fiber composite architecture. The Aero-116 features high-efficiency airfoils engineered for stable automated loiter orbits, payload delivery, and long-range video telemetry.",
+    tag: "AICTE IDEA LAB • 3D PROTOTYPE",
+    category: "ROBOTIC ARM • COMPETITION PLATFORM",
+    title: "4-DOF Robotic Arm & Gripper Platform",
+    codename: "ARM-4DOF",
+    headline: "Custom 3D-Printed 4-DOF Robotic Arm Engineered for IIT Bombay Techfest Zonals",
+    image: "/assets/combat_robot.jpg",
+    dimensions: "450mm Reach • 4 Degrees of Freedom",
+    powertrain: "MG996R & MG90S High-Torque Servos • PWM Duty Control",
+    avionics: "Arduino Mega 2560 / Uno • Custom Sensor Shield",
+    weightClass: "1.85 kg Tare Weight",
+    maxVelocity: "60°/s Joint Velocity",
+    performanceClass: "ZONALS QUALIFIED",
+    notes: "Fabricated in the AICTE IDEA Lab facility under Project Proposal approved by Principal Dr. B. Chennakesavarao and HoD Dr. M. Harikrishna. Features custom 3D-printed link-and-gripper kinematics mounted on an omnidirectional mobile base, developed by Student Coordinator M. Aishwarya and team for IIT Bombay Techfest Zonals.",
     specs: [
-      { label: "ASPECT RATIO", value: "7.8 AR", detail: "Optimized for high-lift low Reynolds drag profiles" },
-      { label: "FLIGHT CEILING", value: "350 m AGL", detail: "Automated geofence telemetry with failsafe RTH" },
-      { label: "TELEMETRY LINK", value: "915 MHz ELRS", detail: "25km packet-synchronized RF control link" },
-      { label: "PAYLOAD GIMBAL", value: "4K 3-Axis", detail: "Stabilized optical surveillance with target lock" },
+      { label: "DEGREES OF FREEDOM", value: "4-DOF + Gripper", detail: "Base yaw, shoulder pitch, elbow pitch, wrist roll" },
+      { label: "FABRICATION", value: "AICTE IDEA Lab", detail: "PLA/PETG precision 3D printed mechanical linkages" },
+      { label: "PAYLOAD CAPACITY", value: "450 grams", detail: "High-torque metal gear servos with counter-balancing" },
+      { label: "TOURNAMENT", value: "IIT Bombay Zonals", detail: "Designed for competitive zonal pick-and-place trials" },
     ],
   },
   {
     id: "02",
-    tag: "KINETIC • COMBAT PLATFORM",
-    category: "HEAVYWEIGHT TOURNAMENT DIVISION",
-    title: "Hardox 500 Drum Spinner",
-    codename: "TITAN-60",
-    headline: "Heavy-Impact Drum Spinner Battlebot Engineered for Full Combat",
-    image: "/assets/combat_robot.jpg",
-    dimensions: "440mm × 380mm × 165mm Wedge",
-    powertrain: "Twin 5065 270KV Brushless + 6374 Weapon Motor",
-    avionics: "VESC 6.70 Dual Drive • 2.4GHz Spread Spectrum",
-    weightClass: "15.0 kg Heavyweight Class",
-    maxVelocity: "28 km/h Drift-Drive",
-    performanceClass: "COMBAT CERTIFIED",
-    notes: "Featuring monolithic laser-cut 4.0mm Hardox AR500 armor and a 6500 RPM counter-balanced tungsten drum spinner. Dissipates explosive impacts while delivering 3.2 kilojoules of kinetic energy per strike in national collegiate arenas.",
+    tag: "HIGH-SPEED OPTICAL TRACKING",
+    category: "PRECISION RACING DIVISION",
+    title: "Discrete 400Hz Optical Line Follower",
+    codename: "LFR-SPEC",
+    headline: "Championship-Winning Line Follower with Discrete PID and 8-Channel Reflectance Array",
+    image: "/assets/lfr_tracker.jpg",
+    dimensions: "185mm Length • 125mm Track Width",
+    powertrain: "Dual High-RPM Micro Metal Gear Motors (1000 RPM)",
+    avionics: "ATmega328P / Arduino Nano • QTR-8RC Optical Array",
+    weightClass: "195 grams Racing Tare",
+    maxVelocity: "3.4 m/s Track Speed",
+    performanceClass: "1ST PLACE CHAMPION",
+    notes: "Winner of 1st Place at Robotec 2025 (MLRIT) and 2nd Place at Infinitus 2026 (SRM AP). Powered by an 8-channel infrared reflectance array running a discrete proportional-integral-derivative (PID) control algorithm in C/C++ to eliminate track departure on complex turns and high-speed chicanes.",
     specs: [
-      { label: "WEAPON RPM", value: "6500 RPM", detail: "Single-tooth Hardox tungsten striking bar" },
-      { label: "ARMOR MATERIAL", value: "Hardox AR500", detail: "High yield strength anti-penetration alloy" },
-      { label: "POWER RESERVE", value: "6S 3300mAh 100C", detail: "Instantaneous 200A peak current discharge" },
-      { label: "DRIVE TORQUE", value: "18.4 Nm", detail: "Planetary gearboxes with billet knurled wheels" },
+      { label: "CHAMPIONSHIP RECORD", value: "1st Place MLRIT", detail: "Robotec 2025 fastest lap & podium champion" },
+      { label: "NATIONAL PODIUM", value: "2nd Place SRM AP", detail: "Infinitus 2026 National Runner-Up" },
+      { label: "SENSOR ARRAY", value: "8-Channel QTR-8RC", detail: "Sub-millisecond multiplexed ground reflectance sensing" },
+      { label: "CONTROL ALGORITHM", value: "Discrete PID", detail: "Optimized gain tuning for zero overshoot on sharp curves" },
     ],
   },
   {
     id: "03",
-    tag: "AUTONOMOUS • HIGH-SPEED TRACKER",
-    category: "PRECISION RACING DIVISION",
-    title: "Discrete 400Hz Optical Line Solver",
-    codename: "APEX-3T",
-    headline: "Sub-Millisecond Discrete PID Line Solver with Active Downforce",
-    image: "/assets/lfr_tracker.jpg",
-    dimensions: "190mm Length • 120mm Track Width",
-    powertrain: "Dual Coreless Micro DC Motors • 20:1 High Speed",
-    avionics: "ATmega328P 16MHz • QTR-8RC Optical Array",
-    weightClass: "185 grams Racing Tare",
-    maxVelocity: "3.8 m/s Track Sprint",
-    performanceClass: "RECORD HOLDER",
-    notes: "Equipped with an 8-channel infrared reflectance array. The discrete PID solver operates on a bare-metal 400Hz Timer1 interrupt kernel to calculate track position and motor PWM with zero floating-point latency.",
+    tag: "OBSTACLE SPRINT & ALL-TERRAIN",
+    category: "ALL-TERRAIN RACING DIVISION",
+    title: "All-Terrain Obstacle Sprint Robo Racer",
+    codename: "RACE-01",
+    headline: "High-Torque Dual-Drive Sprint Chassis Engineered for Extreme Arena Obstacles",
+    image: "/assets/aerospace_drone.jpg",
+    dimensions: "320mm × 260mm × 140mm",
+    powertrain: "High-Torque Planetary Gear DC Motors • High-Grip Knobby Tires",
+    avionics: "TB6612FNG Dual H-Bridge ESC • 2.4GHz Spread Spectrum RF",
+    weightClass: "2.4 kg Sprint Tare",
+    maxVelocity: "24 km/h All-Terrain Sprint",
+    performanceClass: "2ND PLACE PODIUM",
+    notes: "Achieved 2nd Place at Infinitus 2026 (SRM AP) in the Robo Race Championship. Engineered to negotiate extreme collegiate obstacle courses including sand pits, ramps, speed breakers, and bridge hazards with maximum center-of-gravity stability.",
     specs: [
-      { label: "LOOP FREQUENCY", value: "400.0 Hz", detail: "Bare-metal AVR-GCC Timer1 CTC interrupt" },
-      { label: "SENSOR POLLING", value: "8 Channels", detail: "Sub-millisecond multiplexed ADC reflection readings" },
-      { label: "DOWNFORCE", value: "Neodymium N52", detail: "Active magnetic suction against galvanized tracks" },
-      { label: "PID GAINS", value: "Kp 0.95 • Kd 0.71", detail: "Q8.8 fixed-point arithmetic, zero float latency" },
+      { label: "TOURNAMENT ACCLAIM", value: "2nd Place SRM AP", detail: "Infinitus 2026 National Robo Race Runner-Up" },
+      { label: "CHASSIS ALLOY", value: "Aircraft Aluminum", detail: "Reinforced underbody plate with shock absorbing hubs" },
+      { label: "POWER RESERVE", value: "3S 2200mAh 45C", detail: "High-discharge LiPo battery for instantaneous stall torque" },
+      { label: "TURNING RADIUS", value: "Zero-Turn (Skid)", detail: "Independent dual-side differential drive steering" },
     ],
   },
   {
     id: "04",
-    tag: "RESEARCH • 3D SLAM TESTBED",
+    tag: "LABYRINTH PATHFINDING & SLAM",
     category: "AUTONOMOUS GROUND EXPLORER",
-    title: "6-Wheel Rocker-Bogie SLAM Rover",
-    codename: "VANGUARD-6",
-    headline: "Autonomous 6-Wheel Rocker-Bogie Explorer with 360° LiDAR Dome",
+    title: "Autonomous Maze Solver Robot",
+    codename: "MAZE-01",
+    headline: "Autonomous Labyrinth Grid Explorer with Dead-Reckoning & Dynamic Wall Following",
     image: "/assets/research_chassis.jpg",
-    dimensions: "580mm × 440mm × 390mm",
-    powertrain: "6x Brushless High-Torque Hub Motors with Encoders",
-    avionics: "NVIDIA Jetson Orin Nano • ROS2 Humble • RPLiDAR",
-    weightClass: "9.2 kg Autonomous Tare",
-    maxVelocity: "14 km/h All-Terrain Traverse",
-    performanceClass: "RESEARCH GRADE",
-    notes: "Flagship autonomous robotics testbed of Room B-321. Utilizing a rocker-bogie passive suspension and a top-mounted 360-degree LiDAR optical dome, Vanguard-6 executes real-time 3D SLAM, obstacle avoidance, and autonomous navigation.",
+    dimensions: "210mm × 190mm × 110mm",
+    powertrain: "Dual Micro Gearmotors with Optical Quadrature Encoders",
+    avionics: "Arduino Mega / Nano • Tri-Axis Ultrasonic + Sharp IR Array",
+    weightClass: "320 grams Compact Tare",
+    maxVelocity: "1.8 m/s Labyrinth Traverse",
+    performanceClass: "NATIONAL FINALIST",
+    notes: "4th Place at Elan & nVision (IIT Hyderabad) and 5th Place at Connaissance 2025 (JNTUH). Utilizes a tri-directional ultrasonic distance array and infrared proximity sensors with flood-fill maze mapping and left/right wall-following heuristics to resolve uncharted labyrinths.",
     specs: [
-      { label: "COMPUTE PLATFORM", value: "Jetson Orin Nano", detail: "40 TOPS AI acceleration for real-time neural SLAM" },
-      { label: "LIDAR SCANNING", value: "12m Range / 10Hz", detail: "360-degree laser rangefinder with obstacle costmaps" },
-      { label: "SUSPENSION", value: "Rocker-Bogie", detail: "Overcomes obstacles 2x diameter of driving wheels" },
-      { label: "AUTONOMOUS STACK", value: "Nav2 / ROS2", detail: "Full trajectory generation with dynamic avoidance" },
+      { label: "IIT HYDERABAD", value: "4th Place Finalist", detail: "Elan & nVision 2025 Autonomous Maze Solver" },
+      { label: "JNTUH CONNAISSANCE", value: "5th Place Podium", detail: "Connaissance 2025 Maze Solving Robot Challenge" },
+      { label: "DISTANCE SENSORS", value: "3x HC-SR04 + IR", detail: "Front, left, and right real-time wall clearance mapping" },
+      { label: "ALGORITHM", value: "Flood-Fill & Wall-Follow", detail: "Optimized path memory with dead-end elimination" },
     ],
   },
 ];
@@ -175,12 +175,13 @@ export default function ArsenalPage() {
           {FLEET_DOSSIERS.map((vessel) => {
             const isSelected = selectedId === vessel.id;
             return (
-              <button
+              <motion.button
                 key={vessel.id}
+                layoutId={`vessel-card-${vessel.id}`}
                 onClick={() => setSelectedId(vessel.id)}
-                className={`p-4 sm:p-5 flex flex-col justify-between text-left transition-all border rounded-xl relative ${
+                className={`p-4 sm:p-5 flex flex-col justify-between text-left transition-all border rounded-xl relative cursor-pointer ${
                   isSelected
-                    ? "bg-[#181c20] border-[#e05638] shadow-[0_4px_20px_rgba(224,86,56,0.15)]"
+                    ? "bg-[#181c20] border-[#e05638] shadow-[0_4px_20px_rgba(224,86,56,0.15)] ring-1 ring-[#e05638]"
                     : "bg-[#131619] border-[#22262a] hover:border-[#3b424a]"
                 }`}
               >
@@ -192,13 +193,16 @@ export default function ArsenalPage() {
                     {vessel.performanceClass}
                   </span>
                 </div>
-                <h3 className="font-heading font-bold text-base sm:text-lg text-[#f0f2f5] tracking-tight leading-snug">
+                <motion.h3
+                  layoutId={`vessel-title-${vessel.id}`}
+                  className="font-heading font-bold text-base sm:text-lg text-[#f0f2f5] tracking-tight leading-snug"
+                >
                   {vessel.title}
-                </h3>
+                </motion.h3>
                 <span className="text-xs text-[#9ca3af] tracking-wide mt-2">
                   {vessel.category}
                 </span>
-              </button>
+              </motion.button>
             );
           })}
         </div>

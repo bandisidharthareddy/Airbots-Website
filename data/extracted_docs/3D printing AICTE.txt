@@ -1,0 +1,137 @@
+Date: 08 October 2026
+
+To The Principal VNRVJIET Hyderabad
+
+Subject: Request for Permission and Financial Support for using 3D Printing service at AICTE Idea lab for IIT Bombay Techfest Zonals
+
+Respected Sir,
+
+We are writing to request permission and financial support for 3D printing a 4-DOF robotic arm required for our participation in the IIT Bombay Techfest Zonals.
+
+As part of the competition, our team will be operating a manually controlled robotic vehicle with a robotic arm attached to it. To meet the competition requirements, we have designed a 4-DOF robotic arm that will be mounted on our competition robot.
+
+The robotic arm needs to be 3D printed so that we can assemble it, test its movements, and integrate it with the competition robot.
+
+As per the laboratory norms the applicable 3D-printing rates are ₹150 per hour for printing and ₹4 per gram for filament, with 18% GST applicable.
+
+The estimated printing requirements for the required robotic arm components are as follows:
+
+Component
+
+Printing Time
+
+Filament Used
+
+Top Base
+
+33 min 16 sec
+
+19.30 g
+
+Bottom Base
+
+38 min 51 sec
+
+24.10 g
+
+Link 1
+
+1 hr 15 min
+
+58.96 g
+
+Ball Bearings
+
+12 min 46 sec
+
+0.96 g
+
+Link 2 + Rotation Base
+
+3 hr 25 min
+
+133.27 g
+
+Gripper
+
+1.34 hr
+
+51.45 g
+
+Total
+
+7.4214 hr (≈ 7 hr 25 min)
+
+288.04 g
+
+Estimated Cost Calculation
+
+Description
+
+Requirement
+
+Rate
+
+Estimated Cost
+
+Filament
+
+288.04 g
+
+₹4/g
+
+₹1,152.16
+
+3D Printing
+
+7.4214 hr
+
+₹150/hour
+
+₹1,113.21
+
+Subtotal
+
+₹2,265.37
+
+GST @ 18%
+
+₹407.77
+
+Calculated Total
+
+₹2,673.14
+
+Provision for additional time, filament & reprints
+
+₹426.86
+
+Total Estimated Amount
+
+₹3,100.00
+
+Therefore, we request financial assistance of ₹3,100 (Rupees Three Thousand One Hundred Only) towards the 3D printing of the robotic arm.
+
+The calculated printing and filament cost, including 18% GST, is ₹2,673.14. The additional provision of ₹426.86 is requested to accommodate possible additional printing time, minor print failures, reprints, dimensional adjustments, and extra filament usage that may arise during the fabrication and testing of the robotic arm.
+
+The materials, funds, and facilities provided will be used exclusively for preparing our AIRBOTS team for the IIT Bombay Techfest Zonals. The completed robotic arm will be assembled and tested on our competition robot to ensure reliable operation during the event.
+
+We would be grateful for your support and approval, as it will help us complete the robotic arm fabrication and carry out the necessary testing and practice before the competition.
+
+Please transfer the funds to faculty coordinator (Dr. Senthil Kumar Selvaraj).
+
+Thank you for your consideration.
+
+Yours sincerely,
+
+M Aishwarya Student Coordinator- AIRBOTS
+
+Dr. Senthil Kumar Selvaraj Faculty coordinator -AIRBOTS
+
+Dr. M Harikrishna
+
+HoD-EIE
+
+Dr. S Rajendra Prasad Dean Admin.-VNRVJIET
+
+Dr. B Chennakesavarao Principal- VNRVJIET

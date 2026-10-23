@@ -1,0 +1,165 @@
+[
+  {
+    "id": "TASK-01-DESIGN",
+    "domain_id": "design",
+    "domain_name": "Design & UI/UX",
+    "title": "Workshop Poster & Official UI/UX Prototyping",
+    "description": "Design a promotional poster for a robotics workshop or create a UI concept for the AIRBOTS website preserving the official charcoal & orange palette.",
+    "instructions": "1. Poster Design: Design a promotional poster for an autonomous robotics workshop or competition showcase.\n2. Website Design: Create a responsive UI/UX screen in Figma for AIRBOTS preserving the official industrial brand tokens.\n3. Logo Design: Propose vector iconography variations for technical sub-divisions.",
+    "deliverables": [
+      "Figma link or high-resolution PNG/PDF export",
+      "Vector source (.fig or .svg)",
+      "Brief design rationale (100-200 words)"
+    ],
+    "resources": [
+      {
+        "title": "AIRBOTS Brand Guidelines",
+        "url": "/legal"
+      }
+    ],
+    "status": "active",
+    "created_at": "2026-09-01T00:00:00.000Z"
+  },
+  {
+    "id": "TASK-02-MGMT",
+    "domain_id": "management",
+    "domain_name": "Operations & Management",
+    "title": "Collegiate Workshop Proposal & 2-Week Robot Build Sprint Timeline",
+    "description": "Formulate a comprehensive plan for hosting an inter-college robotics symposium and an actionable 2-week engineering itinerary for tournament readiness.",
+    "instructions": "1. Event Proposal: Outline a comprehensive proposal for hosting a robotics workshop (venue, budget, target audience, schedule).\n2. Project Timeline: Create a detailed day-by-day 2-week sprint schedule to build, wire, test, and tune a competition robot.",
+    "deliverables": [
+      "Structured PDF or Markdown proposal document",
+      "Gantt chart or tabular 14-day milestone timeline"
+    ],
+    "resources": [
+      {
+        "title": "VNRVJIET Lab Scheduling Policy",
+        "url": "/legal"
+      }
+    ],
+    "status": "active",
+    "created_at": "2026-09-01T00:00:00.000Z"
+  },
+  {
+    "id": "TASK-03-PROG",
+    "domain_id": "programming",
+    "domain_name": "Embedded Programming",
+    "title": "Firmware Development: 2-IR Line Follower Loop & 3-Sensor Obstacle Avoidance",
+    "description": "Write and simulate bare-metal / Arduino C++ code for line tracking and non-blocking sensor polling algorithms.",
+    "instructions": "1. Microcontroller Program: Write an Arduino/C++ routine for LED pulse modulation and DC/servo motor positioning.\n2. Line Follower Robot (LFR): Implement a discrete control loop using 2 IR sensors with error state handling.\n3. Obstacle Avoidance: Architect the decision-tree / state-machine logic for a differential-drive robot using 3 sensors (Left, Center, Right).",
+    "deliverables": [
+      "GitHub repository or .ino / .cpp code files",
+      "Wokwi or Tinkercad simulation link or video demonstration"
+    ],
+    "resources": [
+      {
+        "title": "Codes.docx Reference",
+        "url": "/assets/docs/originals/Codes.docx"
+      }
+    ],
+    "status": "active",
+    "created_at": "2026-09-01T00:00:00.000Z"
+  },
+  {
+    "id": "TASK-04-MECH",
+    "domain_id": "mechanical",
+    "domain_name": "Mechanical & CAD",
+    "title": "3D CAD Chassis Base Modeling & Planetary Gearbox Assembly",
+    "description": "Model a competition-grade Line Follower chassis and an operational planetary gear reduction mechanism in SolidWorks / Fusion 360.",
+    "instructions": "1. LFR Chassis: Design a lightweight 3D CAD chassis featuring motor mounts, caster slot, sensor bracket, and battery strap retention.\n2. Planetary Gearbox: Model sun, planet, carrier, and ring gear assembly with verified tooth mesh tolerances.\n3. Custom Component: Model any innovative robotic actuator, gripper, or linkage mechanism.",
+    "deliverables": [
+      "STEP / STL export files",
+      "Orthographic CAD drawing with dimension callouts",
+      "Rendered 3D preview screenshots"
+    ],
+    "resources": [
+      {
+        "title": "AICTE 3D Printing Guidelines",
+        "url": "/assets/docs/originals/3D printing AICTE.docx"
+      }
+    ],
+    "status": "active",
+    "created_at": "2026-09-01T00:00:00.000Z"
+  },
+  {
+    "id": "TASK-05-ELEC",
+    "domain_id": "electronics",
+    "domain_name": "Electronics & Hardware",
+    "title": "Circuit Schematic & Tinkercad Simulation: Ultrasonic Ranging & Safety Alert",
+    "description": "Design breadboard schematics and simulate distance-measurement and audio-visual alerting circuits in Tinkercad.",
+    "instructions": "1. Obstacle Avoidance Circuit: Draw the wiring schematic for an obstacle-avoiding vehicle linking 3 ultrasonic/IR sensors to an L298N/TB6612 driver.\n2. Tinkercad Simulation 1: Model an HC-SR04 ultrasonic distance measurement circuit with serial range output.\n3. Tinkercad Simulation 2: Build a safety threshold alarm triggering an active buzzer and LED based on proximity readings.",
+    "deliverables": [
+      "Public Tinkercad circuit links",
+      "Schematic diagram (PDF/PNG)",
+      "Component bill of materials (BOM)"
+    ],
+    "resources": [
+      {
+        "title": "Tinkercad Circuits Portal",
+        "url": "https://www.tinkercad.com"
+      }
+    ],
+    "status": "active",
+    "created_at": "2026-09-01T00:00:00.000Z"
+  },
+  {
+    "id": "TASK-06-RES",
+    "domain_id": "research",
+    "domain_name": "Robotics Research",
+    "title": "Technical Literature Review on Advanced Robotic Innovations",
+    "description": "Author a concise 2-page IEEE-format technical paper analyzing recent breakthroughs in robotics, artificial skin, or soft actuators.",
+    "instructions": "1. Mini Research Paper: Select a recent breakthrough (e.g., multimodal tactile e-skin, neuromorphic vision, biomimetic locomotion) and author a technical survey.\n2. Include Introduction, Technology Overview, Working Principles, Comparative Analysis, and Real-World Applications.\n3. Cite at least 3 verified academic papers.",
+    "deliverables": [
+      "PDF document formatted in two-column IEEE style",
+      "References list with valid DOIs"
+    ],
+    "resources": [
+      {
+        "title": "SuperTac Research Paper Reference",
+        "url": "/assets/docs/originals/RESEARCH PAPER.docx"
+      }
+    ],
+    "status": "active",
+    "created_at": "2026-09-01T00:00:00.000Z"
+  },
+  {
+    "id": "TASK-07-PROC",
+    "domain_id": "procurement",
+    "domain_name": "Finance & Procurement",
+    "title": "Local Hardware Vendor Sourcing & Procurement Matrix",
+    "description": "Identify and tabulate verified local electronics and robotics suppliers in Hyderabad, evaluating pricing, catalog depth, and transit time to Bachupally.",
+    "instructions": "1. Vendor Identification: Research at least 4 local suppliers supplying parts for LFRs, Maze Solvers, or Drones.\n2. Tabulate name, physical address, verified contact number, product focus, and proximity to Bachupally campus.\n3. Detail emergency procurement protocols for last-minute competition repairs.",
+    "deliverables": [
+      "Tabular vendor comparison spreadsheet / PDF",
+      "Executive summary of recommended sourcing workflow"
+    ],
+    "resources": [
+      {
+        "title": "Finance & Procurement Reference",
+        "url": "/assets/docs/originals/Finance & Procurement.docx"
+      }
+    ],
+    "status": "active",
+    "created_at": "2026-09-01T00:00:00.000Z"
+  },
+  {
+    "id": "TASK-08-QA",
+    "domain_id": "troubleshooting",
+    "domain_name": "Troubleshooting & QA",
+    "title": "Root Cause Analysis: Non-Functional Drive Motor Diagnostics & Hardware Audit",
+    "description": "Perform systematic fault-tree isolation on a failure scenario where a robot's left drive motor ceases rotation during proving ground trials.",
+    "instructions": "1. Debugging Challenge: Create a step-by-step diagnostic tree for a dead left motor across 4 layers: Physical Wiring, Power Distribution / Battery Voltage, H-Bridge Driver Logic (PWM/Direction), and Microcontroller Firmware/Timer registers.\n2. Component Analysis: Audit the working principles of essential components across an LFR, Maze Solver, or Drone.",
+    "deliverables": [
+      "Diagnostic flowchart / fault tree (PDF or image)",
+      "Structured root cause report with multimeter testing steps"
+    ],
+    "resources": [
+      {
+        "title": "AIRBOTS Lab Safety Standards",
+        "url": "/legal"
+      }
+    ],
+    "status": "active",
+    "created_at": "2026-09-01T00:00:00.000Z"
+  }
+]

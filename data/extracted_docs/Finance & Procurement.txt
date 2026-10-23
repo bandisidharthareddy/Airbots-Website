@@ -1,0 +1,101 @@
+1. Local Suppliers
+
+Supplier
+
+Location
+
+Contact
+
+Useful For
+
+Hiraa Robotics Pvt. Ltd.
+
+Bowrampet
+
++91 93908 73540
+
+Robotics/project requirements
+
+RoboKreeda
+
+Kondapur
+
++91 73963 72530
+
+Arduino, sensors, motors, robot kits
+
+Potential Labs
+
+Kondapur
+
++91 90300 33049
+
+Electronic/project components
+
+MIKROBOTIX
+
+Kondapur
+
++91 85550 21685
+
+Robotics and electronics
+
+Leap Robots
+
+Kukatpally / JNTU area
+
++91 80741 43384
+
+Robotics/project requirements
+
+Balaji Electronics
+
+Bachupally
+
++91 94942 98415
+
+General electronic requirements
+
+2. Suppliers I Would Contact First
+
+1. Hiraa Robotics – Bowrampet
+
+Why: It is relatively close to Bachupally and is specifically related to robotics.
+
+Useful for: Robotics project requirements and components.
+
+Contact: +91 93908 73540
+
+2. RoboKreeda – Kondapur
+
+Why: It focuses on robotics and has products such as Arduino boards, sensors, motors and robot kits.
+
+Useful for: Line followers, maze solvers and beginner robotics projects.
+
+Contact: +91 73963 72530
+
+3. Potential Labs – Kondapur
+
+Why: Useful for electronic components and project requirements.
+
+Contact: +91 90300 33049
+
+4. Leap Robots – Kukatpally
+
+Why: It is another nearby robotics-related option, so we can check prices and availability from them as well.
+
+Contact: +91 80741 43384
+
+3. Final Plan
+
+For our robotics club, I would first contact Hiraa Robotics, RoboKreeda and Potential Labs because they are reasonably accessible from Bachupally and are relevant to our requirements.
+
+For small and urgent requirements, we can also check nearby electronic shops in Bachupally and Kukatpally rather than travelling to central Hyderabad.
+
+For larger purchases, we can collect quotations from multiple suppliers and choose based on price, quality, availability and distance.
+
+4. Conclusion
+
+The main aim is not just to find the cheapest supplier. We need suppliers who can provide reliable components when the club needs them, especially before competitions when replacement parts may be required quickly.
+
+Since our college is in Bachupally, having a few nearby suppliers would make it easier to get components quickly instead of waiting for online delivery.
