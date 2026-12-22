@@ -31,6 +31,7 @@ const UPCOMING_COMPETITIONS: UpcomingCompetition[] = [
     name: "Shaastra 2027",
     organizer: "IIT Madras, Chennai",
     date: "Jan 2–6, 2027",
+    deadline: "RoboRun Closed Dec 1, 2026 (Video: Dec 15)",
     tracks: [
       "RoboRun (LFR / Maze Solver)",
       "Caterpillar Autonomy",
@@ -66,7 +67,7 @@ const UPCOMING_COMPETITIONS: UpcomingCompetition[] = [
     name: "Kshitij 2027",
     organizer: "IIT Kharagpur",
     date: "Jan 15–17, 2027",
-    deadline: "~Dec 31 / Jan 5",
+    deadline: "Dec 31, 2026 (Sand Rover: Jan 5, 2027)",
     tracks: ["Laws of Motion (RC Plane)", "Sand Rover", "Robowars"],
     url: "https://ktj.in/",
     platform: "ktj.in",
@@ -105,10 +106,12 @@ const UPCOMING_COMPETITIONS: UpcomingCompetition[] = [
     name: "Techkriti 2027",
     organizer: "IIT Kanpur",
     date: "Jan 28–31, 2027",
+    deadline: "Jan 3, 2027 (23:59 IST)",
     tracks: ["Robo Race", "IARC", "Drone Soccer", "Robowars"],
     url: "https://techkriti.org/",
     platform: "techkriti.org",
     highlight: true,
+    urgent: true,
   },
   {
     id: "jan-07",
@@ -146,10 +149,12 @@ const UPCOMING_COMPETITIONS: UpcomingCompetition[] = [
     name: "Robotica 2027",
     organizer: "VIT Chennai",
     date: "Feb 12–13, 2027",
+    deadline: "Jan 10, 2027 (Reg & Abstract)",
     tracks: ["Robo Race", "Line Following Robot (LFR)", "Robot Sumo", "Drone Race"],
     url: "https://robotica.org.in/",
     platform: "robotica.org.in",
     highlight: true,
+    urgent: true,
   },
   {
     id: "feb-02",
@@ -263,7 +268,7 @@ export default function RegisterPage() {
         comp.organizer.toLowerCase().includes(q) ||
         comp.tracks.some((t) => t.toLowerCase().includes(q));
       return matchesMonth && matchesSearch;
-    });
+    }).sort((a, b) => Number(Boolean(b.urgent)) - Number(Boolean(a.urgent)));
   }, [activeMonth, searchQuery]);
 
   const counts = {
