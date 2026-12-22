@@ -18,6 +18,7 @@ interface UpcomingCompetition {
   url: string;
   platform: string;
   highlight?: boolean;
+  urgent?: boolean;
 }
 
 const UPCOMING_COMPETITIONS: UpcomingCompetition[] = [
@@ -42,6 +43,7 @@ const UPCOMING_COMPETITIONS: UpcomingCompetition[] = [
     url: "https://unstop.com/",
     platform: "Unstop",
     highlight: true,
+    urgent: true,
   },
   {
     id: "jan-02",
@@ -54,6 +56,7 @@ const UPCOMING_COMPETITIONS: UpcomingCompetition[] = [
     tracks: ["Wireless Robo Race", "RC Car Obstacle Track"],
     url: "https://unstop.com/",
     platform: "Unstop",
+    urgent: true,
   },
   {
     id: "jan-03",
@@ -68,6 +71,7 @@ const UPCOMING_COMPETITIONS: UpcomingCompetition[] = [
     url: "https://ktj.in/",
     platform: "ktj.in",
     highlight: true,
+    urgent: true,
   },
   {
     id: "jan-04",
@@ -343,18 +347,30 @@ export default function RegisterPage() {
             {filtered.map((comp) => (
               <div
                 key={comp.id}
-                className="clean-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between gap-5 hover:-translate-y-0.5 transition-all border border-[#8bd7d2]/20"
+                className={`clean-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between gap-5 hover:-translate-y-0.5 transition-all border ${
+                  comp.urgent
+                    ? "border-red-500/70 bg-red-950/20 shadow-[0_0_24px_rgba(239,68,68,0.12)]"
+                    : "border-[#8bd7d2]/20"
+                }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-3">
+                  <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
                     <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-[#8bd7d2] font-bold">
                       [{comp.code}] // {comp.monthLabel}
                     </span>
-                    {comp.highlight && (
-                      <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#ff8d51]/15 text-[#ff8d51] border border-[#ff8d51]/30 font-bold">
-                        FLAGSHIP
-                      </span>
-                    )}
+                    <div className="flex items-center gap-2">
+                      {comp.urgent && (
+                        <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded bg-red-500/20 text-red-400 border border-red-500/40 font-bold">
+                          <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                          DEADLINE SOON
+                        </span>
+                      )}
+                      {comp.highlight && !comp.urgent && (
+                        <span className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#ff8d51]/15 text-[#ff8d51] border border-[#ff8d51]/30 font-bold">
+                          FLAGSHIP
+                        </span>
+                      )}
+                    </div>
                   </div>
 
                   <h2 className="font-heading font-bold text-xl sm:text-2xl text-white tracking-tight mb-2">
@@ -371,7 +387,11 @@ export default function RegisterPage() {
                       {comp.date}
                     </span>
                     {comp.deadline && (
-                      <span className="inline-flex items-center gap-2 text-[#ff8d51]">
+                      <span
+                        className={`inline-flex items-center gap-2 font-bold ${
+                          comp.urgent ? "text-red-400" : "text-[#ff8d51]"
+                        }`}
+                      >
                         <Clock className="w-3.5 h-3.5" />
                         Deadline: {comp.deadline}
                       </span>
