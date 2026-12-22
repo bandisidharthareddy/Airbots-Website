@@ -18,7 +18,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "ROBOTS", href: "/arsenal" },
   { label: "TELEMETRY", href: "/telemetry" },
   { label: "TOURNAMENTS", href: "/arena" },
-  { label: "REGISTER FOR THESE", href: "/register" },
+  { label: "REGISTER", href: "/register" },
   { label: "CADRE", href: "/#cadre", sectionId: "cadre" },
   { label: "INTAKE", href: "/cadre-intake" },
 ];
@@ -47,6 +47,18 @@ export default function Header() {
       document.body.style.overflow = "";
     };
   }, [mobileMenuOpen]);
+
+  // Reserve left gutter for desktop vertical rail so it never overlaps page content
+  useEffect(() => {
+    if (isDesktop && isRail) {
+      document.body.classList.add("airbots-rail-active");
+    } else {
+      document.body.classList.remove("airbots-rail-active");
+    }
+    return () => {
+      document.body.classList.remove("airbots-rail-active");
+    };
+  }, [isDesktop, isRail]);
 
   // Viewport resize and hero boundary scroll tracking
   useEffect(() => {
@@ -164,8 +176,8 @@ export default function Header() {
               left: isRail ? "24px" : "50vw",
               x: isRail ? 0 : "-50%",
               y: isRail ? "-50%" : 0,
-              width: isRail ? 136 : 810,
-              height: isRail ? 356 : 46,
+              width: isRail ? 136 : 900,
+              height: isRail ? 388 : 46,
               borderRadius: isRail ? 16 : 9999,
             }}
             transition={{
