@@ -18,6 +18,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "ROBOTS", href: "/arsenal" },
   { label: "TELEMETRY", href: "/telemetry" },
   { label: "TOURNAMENTS", href: "/arena" },
+  { label: "REGISTER FOR THESE", href: "/register" },
   { label: "CADRE", href: "/#cadre", sectionId: "cadre" },
   { label: "INTAKE", href: "/cadre-intake" },
 ];

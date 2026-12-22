@@ -84,9 +84,17 @@ export default function ArenaPage() {
             </h1>
           </div>
 
-          <div className="flex items-center gap-3 bg-[#132225] border border-[#8bd7d2]/30 rounded-xl px-4 sm:px-6 py-2.5 sm:py-3 font-mono text-xs w-fit">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ff8d51] animate-pulse" />
-            <span className="text-[#fff0c6] font-bold text-xs">ROBO ARENA 2.0 HOSTING ACTIVE</span>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="/register"
+              className="inline-flex items-center gap-2 bg-[#ff8d51] hover:bg-[#ffa06d] text-[#0c1618] font-mono text-xs font-bold uppercase tracking-wider rounded-xl px-4 sm:px-6 py-2.5 sm:py-3 transition-colors"
+            >
+              REGISTER FOR THESE →
+            </a>
+            <div className="flex items-center gap-3 bg-[#132225] border border-[#8bd7d2]/30 rounded-xl px-4 sm:px-6 py-2.5 sm:py-3 font-mono text-xs w-fit">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#ff8d51] animate-pulse" />
+              <span className="text-[#fff0c6] font-bold text-xs">ROBO ARENA 2.0 HOSTING ACTIVE</span>
+            </div>
           </div>
         </div>
       </section>
