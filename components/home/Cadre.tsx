@@ -486,15 +486,18 @@ export default function Cadre() {
                       transformPerspective: 900,
                       transformStyle: "preserve-3d",
                     }}
-                    className={`relative ${sizeClass} overflow-hidden rounded-lg bg-[#16191d] mb-5 ring-1 ring-white/10 group-hover:ring-[#e05638]/60 shadow-[0_20px_50px_rgba(0,0,0,0.55)] transition-shadow duration-300 will-change-transform`}
+                    className={`relative ${sizeClass} overflow-hidden rounded-lg bg-[#141619] mb-5 ring-1 ring-white/15 group-hover:ring-[#e05638]/70 shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-shadow duration-300 will-change-transform`}
                   >
                     <img
                       src={member.photo}
                       alt={member.title}
-                      className="w-full h-full object-cover object-top saturate-[0.82] contrast-[1.03] group-hover:saturate-110 transition-all duration-500"
+                      className="w-full h-full object-cover object-top grayscale contrast-[1.18] brightness-[0.92] group-hover:grayscale-[0.2] group-hover:contrast-[1.06] group-hover:brightness-100 transition-all duration-500"
                     />
-                    {/* Soft bottom vignette */}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity duration-500" />
+                    {/* Unified dark-studio color wash so mismatched backgrounds blend as one set */}
+                    <div className="pointer-events-none absolute inset-0 bg-[#141619]/35 mix-blend-multiply group-hover:opacity-40 transition-opacity duration-500" />
+                    <div className="pointer-events-none absolute inset-0 bg-[#e05638]/[0.08] mix-blend-color" />
+                    {/* Matching bottom & edge vignette */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d0e]/80 via-transparent to-[#0b0d0e]/25" />
                     {/* Dynamic cursor sheen */}
                     <motion.div
                       aria-hidden="true"
