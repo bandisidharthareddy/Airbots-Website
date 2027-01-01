@@ -132,7 +132,7 @@ export default function ArsenalPage() {
           <div>
             <div className="flex items-center gap-2.5 mb-2">
               <span className="w-2 h-2 rounded-full bg-[#e05638]" />
-              <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#8bd7d2] uppercase font-semibold">
+              <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#9ca3af] uppercase font-semibold">
                 FOUNDRY B-321 • FLEET DIRECTORY
               </span>
             </div>
@@ -152,7 +152,7 @@ export default function ArsenalPage() {
                   : "text-[#9ca3af] hover:text-[#f0f2f5]"
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${viewMode === "render" ? "bg-[#8bd7d2]" : "bg-[#3b424a]"}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${viewMode === "render" ? "bg-[#9ca3af]" : "bg-[#3b424a]"}`} />
               <span>PHOTOGRAPH</span>
             </button>
             <button
@@ -160,8 +160,8 @@ export default function ArsenalPage() {
               onClick={() => setViewMode("schematic")}
               className={`px-3.5 py-2 text-xs font-mono tracking-wider uppercase transition-colors rounded-md flex items-center gap-2 ${
                 viewMode === "schematic"
-                  ? "bg-[#181c20] text-[#8bd7d2] font-semibold border border-[#22262a]"
-                  : "text-[#9ca3af] hover:text-[#8bd7d2]"
+                  ? "bg-[#181c20] text-[#9ca3af] font-semibold border border-[#22262a]"
+                  : "text-[#9ca3af] hover:text-[#9ca3af]"
               }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${viewMode === "schematic" ? "bg-[#e05638]" : "bg-[#3b424a]"}`} />
@@ -181,7 +181,7 @@ export default function ArsenalPage() {
                 onClick={() => setSelectedId(vessel.id)}
                 className={`p-4 sm:p-5 flex flex-col justify-between text-left transition-all border rounded-xl relative cursor-pointer ${
                   isSelected
-                    ? "bg-[#181c20] border-[#e05638] shadow-[0_4px_20px_rgba(224,86,56,0.15)] ring-1 ring-[#e05638]"
+                    ? "bg-[#181c20] border-[#e05638]  ring-1 ring-[#e05638]"
                     : "bg-[#131619] border-[#22262a] hover:border-[#3b424a]"
                 }`}
               >
@@ -189,7 +189,7 @@ export default function ArsenalPage() {
                   <span className={`font-mono text-xs font-bold ${isSelected ? "text-[#e05638]" : "text-[#9ca3af]"}`}>
                     {vessel.id} • {vessel.codename}
                   </span>
-                  <span className="font-mono text-[10px] text-[#8bd7d2] tracking-wider uppercase">
+                  <span className="font-mono text-[10px] text-[#9ca3af] tracking-wider uppercase">
                     {vessel.performanceClass}
                   </span>
                 </div>
@@ -242,7 +242,7 @@ export default function ArsenalPage() {
                 {/* Bottom Spec Strip (Photo Mode) */}
                 {viewMode === "render" && (
                   <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center bg-[#0d1114]/90 backdrop-blur-md rounded-lg px-4 py-2 font-mono text-[11px] border border-[#22262a]">
-                    <span className="text-[#8bd7d2]">{currentVessel.dimensions}</span>
+                    <span className="text-[#9ca3af]">{currentVessel.dimensions}</span>
                     <span className="text-[#e05638] font-bold">{currentVessel.weightClass}</span>
                   </div>
                 )}
@@ -264,7 +264,7 @@ export default function ArsenalPage() {
               {/* Header Box */}
               <div className="clean-panel p-6 sm:p-7 rounded-2xl border border-[#22262a] bg-[#131619]">
                 <div className="flex justify-between items-center mb-3">
-                  <span className="font-mono text-[11px] tracking-[0.2em] text-[#8bd7d2] uppercase font-semibold">
+                  <span className="font-mono text-[11px] tracking-[0.2em] text-[#9ca3af] uppercase font-semibold">
                     {currentVessel.tag}
                   </span>
                   <span className="font-mono text-[10px] px-2.5 py-1 bg-[#181c20] border border-[#22262a] text-[#e05638] font-semibold rounded">
@@ -316,7 +316,7 @@ export default function ArsenalPage() {
               {/* CTA Button */}
               <Link
                 href="/cadre-intake"
-                className="clean-btn-primary w-full py-4 font-mono text-xs font-bold tracking-[0.2em] uppercase text-center rounded-xl flex items-center justify-center gap-2 shadow-[0_4px_24px_rgba(224,86,56,0.25)]"
+                className="clean-btn-primary w-full py-4 font-mono text-xs font-bold tracking-[0.2em] uppercase text-center rounded-xl flex items-center justify-center gap-2 "
               >
                 <span>JOIN THE ENGINEERING SQUAD FOR THIS ROBOT</span>
                 <span>→</span>

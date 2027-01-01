@@ -121,10 +121,10 @@ export default function TelemetryPage() {
       ctx.stroke();
       ctx.shadowBlur = 0;
 
-      // Secondary setpoint response line in Aqua (#8bd7d2)
-      ctx.strokeStyle = "#8bd7d2";
+      // Secondary setpoint response line in Aqua (#9ca3af)
+      ctx.strokeStyle = "#9ca3af";
       ctx.lineWidth = 1.8;
-      ctx.shadowColor = "#8bd7d2";
+      ctx.shadowBlur = 0;
       ctx.shadowBlur = 8;
       ctx.beginPath();
       for (let x = 0; x < canvas.width; x++) {
@@ -151,16 +151,16 @@ export default function TelemetryPage() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-transparent text-[#fff0c6] font-mono relative overflow-x-hidden select-none">
+    <main className="w-full min-h-screen bg-transparent text-[#f0f2f5] font-mono relative overflow-x-hidden select-none">
       <Header />
 
       {/* Hero Header */}
       <section className="pt-28 sm:pt-32 pb-8 sm:pb-10 px-4 sm:px-8 md:px-16 max-w-[1440px] mx-auto relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 sm:pb-8 border-b border-[#8bd7d2]/20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 sm:pb-8 border-b border-[#9ca3af]/20">
           <div>
             <div className="flex items-center gap-2.5 sm:gap-3 mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#ff8d51] animate-pulse" />
-              <span className="font-mono text-[10px] sm:text-xs tracking-[0.25em] text-[#8bd7d2] uppercase font-semibold">
+              <span className="w-2 h-2 rounded-full bg-[#e05638]" />
+              <span className="font-mono text-[10px] sm:text-xs tracking-[0.25em] text-[#9ca3af] uppercase font-semibold">
                 ROOM B-321 // LIVE KERNEL COMMAND CENTER
               </span>
             </div>
@@ -168,11 +168,11 @@ export default function TelemetryPage() {
               Live Telemetry
             </h1>
           </div>
-          <div className="flex items-center gap-3 sm:gap-4 bg-[#132225] border border-[#8bd7d2]/30 rounded-xl px-4 sm:px-5 py-2.5 sm:py-3 w-fit">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#8bd7d2] animate-ping" />
+          <div className="flex items-center gap-3 sm:gap-4 bg-[#131619] border border-[#9ca3af]/30 rounded-xl px-4 sm:px-5 py-2.5 sm:py-3 w-fit">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#9ca3af]" />
             <div className="flex flex-col">
-              <span className="text-[10px] text-[#8bd7d2]/70 uppercase">SAMPLING CLOCK</span>
-              <span className="text-xs text-[#fff0c6] font-bold">400.00 Hz CTC ISR</span>
+              <span className="text-[10px] text-[#9ca3af]/70 uppercase">SAMPLING CLOCK</span>
+              <span className="text-xs text-[#f0f2f5] font-bold">400.00 Hz CTC ISR</span>
             </div>
           </div>
         </div>
@@ -182,15 +182,15 @@ export default function TelemetryPage() {
       <section className="px-4 sm:px-8 md:px-16 pb-8 sm:pb-12 max-w-[1440px] mx-auto relative z-10">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
           {[
-            { label: "BUS VOLTAGE", value: "22.20 V", sub: "6S LiPo 100C Peak", color: "text-[#8bd7d2]" },
-            { label: "DRUM VELOCITY", value: "6,520 RPM", sub: "Tungsten Kinetic Rotor", color: "text-[#ff8d51]" },
-            { label: "SENSOR LATENCY", value: "1.42 ms", sub: "Closed-Loop ADC Roundtrip", color: "text-[#32a0a1]" },
-            { label: "CAMPUS GNSS", value: "17.5385° N", sub: "78.3860° E // VNR Lab", color: "text-[#fff0c6]" },
+            { label: "BUS VOLTAGE", value: "22.20 V", sub: "6S LiPo 100C Peak", color: "text-[#9ca3af]" },
+            { label: "DRUM VELOCITY", value: "6,520 RPM", sub: "Tungsten Kinetic Rotor", color: "text-[#e05638]" },
+            { label: "SENSOR LATENCY", value: "1.42 ms", sub: "Closed-Loop ADC Roundtrip", color: "text-[#9ca3af]" },
+            { label: "CAMPUS GNSS", value: "17.5385° N", sub: "78.3860° E // VNR Lab", color: "text-[#f0f2f5]" },
           ].map((m, i) => (
             <div key={i} className="clean-card p-4 sm:p-5 rounded-xl">
-              <span className="text-[10px] text-[#8bd7d2]/70 uppercase tracking-wider block mb-1">{m.label}</span>
+              <span className="text-[10px] text-[#9ca3af]/70 uppercase tracking-wider block mb-1">{m.label}</span>
               <span className={`text-xl sm:text-2xl font-bold font-mono ${m.color} block mb-1`}>{m.value}</span>
-              <span className="text-[10px] text-[#fff0c6]/60 font-mono">{m.sub}</span>
+              <span className="text-[10px] text-[#f0f2f5]/60 font-mono">{m.sub}</span>
             </div>
           ))}
         </div>
@@ -201,14 +201,14 @@ export default function TelemetryPage() {
         <div className="clean-card p-5 sm:p-7 md:p-8 rounded-2xl">
           
           {/* Top Switcher Tabs */}
-          <div className="flex justify-between items-center pb-6 mb-6 border-b border-[#8bd7d2]/15">
+          <div className="flex justify-between items-center pb-6 mb-6 border-b border-[#9ca3af]/15">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setActiveTab("oscilloscope")}
                 className={`px-5 py-2.5 rounded-lg font-mono text-xs tracking-wider uppercase transition-all font-semibold ${
                   activeTab === "oscilloscope"
-                    ? "bg-[#ff8d51] text-[#0c1618] shadow-[0_2px_16px_rgba(255,141,81,0.35)]"
-                    : "bg-[#0c1618] text-[#8bd7d2] hover:text-white border border-[#8bd7d2]/20"
+                    ? "bg-[#e05638] text-[#0b0d0e] "
+                    : "bg-[#0b0d0e] text-[#9ca3af] hover:text-white border border-[#9ca3af]/20"
                 }`}
               >
                 LIVE OSCILLOSCOPE [PID]
@@ -217,16 +217,16 @@ export default function TelemetryPage() {
                 onClick={() => setActiveTab("firmware")}
                 className={`px-5 py-2.5 rounded-lg font-mono text-xs tracking-wider uppercase transition-all font-semibold ${
                   activeTab === "firmware"
-                    ? "bg-[#ff8d51] text-[#0c1618] shadow-[0_2px_16px_rgba(255,141,81,0.35)]"
-                    : "bg-[#0c1618] text-[#8bd7d2] hover:text-white border border-[#8bd7d2]/20"
+                    ? "bg-[#e05638] text-[#0b0d0e] "
+                    : "bg-[#0b0d0e] text-[#9ca3af] hover:text-white border border-[#9ca3af]/20"
                 }`}
               >
                 BARE-METAL C KERNEL
               </button>
             </div>
 
-            <div className="hidden sm:flex items-center gap-2 text-[10px] text-[#8bd7d2]/70 font-mono">
-              <span className="w-2 h-2 rounded-full bg-[#8bd7d2] animate-pulse" />
+            <div className="hidden sm:flex items-center gap-2 text-[10px] text-[#9ca3af]/70 font-mono">
+              <span className="w-2 h-2 rounded-full bg-[#9ca3af]" />
               <span>INTERRUPT VECTOR: TIMER1_COMPA</span>
             </div>
           </div>
@@ -235,30 +235,30 @@ export default function TelemetryPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left 8 Cols: Canvas Oscilloscope */}
               <div className="lg:col-span-8 flex flex-col gap-4">
-                <div className="relative w-full aspect-[16/9] bg-[#0c1618] rounded-xl border border-[#8bd7d2]/20 overflow-hidden">
+                <div className="relative w-full aspect-[16/9] bg-[#0b0d0e] rounded-xl border border-[#9ca3af]/20 overflow-hidden">
                   <canvas ref={canvasRef} width={800} height={450} className="w-full h-full block" />
                   
                   {/* Legend Overlay */}
-                  <div className="absolute top-4 left-4 flex items-center gap-4 bg-[#132225]/90 rounded-lg px-3.5 py-1.5 text-[10px] border border-[#8bd7d2]/20">
-                    <span className="flex items-center gap-1.5 text-[#ff8d51] font-semibold">
-                      <span className="w-2.5 h-1 bg-[#ff8d51] rounded-full" />
+                  <div className="absolute top-4 left-4 flex items-center gap-4 bg-[#131619]/90 rounded-lg px-3.5 py-1.5 text-[10px] border border-[#9ca3af]/20">
+                    <span className="flex items-center gap-1.5 text-[#e05638] font-semibold">
+                      <span className="w-2.5 h-1 bg-[#e05638] rounded-full" />
                       ERROR DERIVATIVE
                     </span>
-                    <span className="flex items-center gap-1.5 text-[#8bd7d2] font-semibold">
-                      <span className="w-2.5 h-1 bg-[#8bd7d2] rounded-full" />
+                    <span className="flex items-center gap-1.5 text-[#9ca3af] font-semibold">
+                      <span className="w-2.5 h-1 bg-[#9ca3af] rounded-full" />
                       SETPOINT TARGET
                     </span>
                   </div>
                 </div>
-                <p className="font-mono text-xs text-[#fff0c6]/70 leading-relaxed">
+                <p className="font-mono text-xs text-[#f0f2f5]/70 leading-relaxed">
                   Real-time step-response at 400Hz closed-loop frequency. Adjust the discrete gains on the right to observe dynamic overshoot damping and settling convergence.
                 </p>
               </div>
 
               {/* Right 4 Cols: Interactive PID Gain Sliders */}
-              <div className="lg:col-span-4 p-6 rounded-xl bg-[#0c1618] border border-[#8bd7d2]/20 flex flex-col gap-6">
+              <div className="lg:col-span-4 p-6 rounded-xl bg-[#0b0d0e] border border-[#9ca3af]/20 flex flex-col gap-6">
                 <div>
-                  <span className="text-[10px] text-[#ff8d51] tracking-wider uppercase block mb-1 font-bold">
+                  <span className="text-[10px] text-[#e05638] tracking-wider uppercase block mb-1 font-bold">
                     TUNING CONTROLS
                   </span>
                   <h3 className="font-sans font-bold text-xl text-white tracking-tight">
@@ -269,8 +269,8 @@ export default function TelemetryPage() {
                 {/* Slider Kp */}
                 <div className="flex flex-col gap-2">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-[#8bd7d2] font-semibold">PROPORTIONAL (Kp)</span>
-                    <span className="text-[#fff0c6] font-bold">{kp.toFixed(2)}</span>
+                    <span className="text-[#9ca3af] font-semibold">PROPORTIONAL (Kp)</span>
+                    <span className="text-[#f0f2f5] font-bold">{kp.toFixed(2)}</span>
                   </div>
                   <input
                     type="range"
@@ -279,16 +279,16 @@ export default function TelemetryPage() {
                     step="0.05"
                     value={kp}
                     onChange={(e) => setKp(parseFloat(e.target.value))}
-                    className="w-full accent-[#8bd7d2] cursor-pointer"
+                    className="w-full accent-[#9ca3af] cursor-pointer"
                   />
-                  <span className="text-[10px] text-[#fff0c6]/50">Immediate error response sensitivity</span>
+                  <span className="text-[10px] text-[#f0f2f5]/50">Immediate error response sensitivity</span>
                 </div>
 
                 {/* Slider Ki */}
                 <div className="flex flex-col gap-2">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-[#32a0a1] font-semibold">INTEGRAL (Ki)</span>
-                    <span className="text-[#fff0c6] font-bold">{ki.toFixed(2)}</span>
+                    <span className="text-[#9ca3af] font-semibold">INTEGRAL (Ki)</span>
+                    <span className="text-[#f0f2f5] font-bold">{ki.toFixed(2)}</span>
                   </div>
                   <input
                     type="range"
@@ -297,16 +297,16 @@ export default function TelemetryPage() {
                     step="0.02"
                     value={ki}
                     onChange={(e) => setKi(parseFloat(e.target.value))}
-                    className="w-full accent-[#32a0a1] cursor-pointer"
+                    className="w-full accent-[#9ca3af] cursor-pointer"
                   />
-                  <span className="text-[10px] text-[#fff0c6]/50">Eliminates steady-state tracking error</span>
+                  <span className="text-[10px] text-[#f0f2f5]/50">Eliminates steady-state tracking error</span>
                 </div>
 
                 {/* Slider Kd */}
                 <div className="flex flex-col gap-2">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-[#ff8d51] font-semibold">DERIVATIVE (Kd)</span>
-                    <span className="text-[#fff0c6] font-bold">{kd.toFixed(2)}</span>
+                    <span className="text-[#e05638] font-semibold">DERIVATIVE (Kd)</span>
+                    <span className="text-[#f0f2f5] font-bold">{kd.toFixed(2)}</span>
                   </div>
                   <input
                     type="range"
@@ -315,14 +315,14 @@ export default function TelemetryPage() {
                     step="0.05"
                     value={kd}
                     onChange={(e) => setKd(parseFloat(e.target.value))}
-                    className="w-full accent-[#ff8d51] cursor-pointer"
+                    className="w-full accent-[#e05638] cursor-pointer"
                   />
-                  <span className="text-[10px] text-[#fff0c6]/50">Damps high-velocity oscillation</span>
+                  <span className="text-[10px] text-[#f0f2f5]/50">Damps high-velocity oscillation</span>
                 </div>
 
                 <button
                   onClick={() => { setKp(0.95); setKi(0.14); setKd(0.71); }}
-                  className="w-full py-2.5 bg-[#132225] border border-[#8bd7d2]/30 text-[#8bd7d2] hover:text-[#fff0c6] text-xs uppercase tracking-wider font-semibold rounded-lg transition-colors mt-2"
+                  className="w-full py-2.5 bg-[#131619] border border-[#9ca3af]/30 text-[#9ca3af] hover:text-[#f0f2f5] text-xs uppercase tracking-wider font-semibold rounded-lg transition-colors mt-2"
                 >
                   RESET TO BENCH DEFAULTS
                 </button>
@@ -331,7 +331,7 @@ export default function TelemetryPage() {
           ) : (
             <div className="relative">
               <div className="flex justify-between items-center mb-3">
-                <span className="text-[10px] text-[#8bd7d2] uppercase tracking-wider font-semibold">
+                <span className="text-[10px] text-[#9ca3af] uppercase tracking-wider font-semibold">
                   TARGET: ATMEGA328P // FLASH: 32KB // SRAM: 2KB
                 </span>
                 <button
@@ -341,7 +341,7 @@ export default function TelemetryPage() {
                   {copied ? "COPIED TO CLIPBOARD!" : "COPY C SOURCE"}
                 </button>
               </div>
-              <pre className="p-6 bg-[#0c1618] border border-[#8bd7d2]/20 rounded-xl overflow-x-auto text-xs text-[#fff0c6]/85 leading-relaxed max-h-[500px]">
+              <pre className="p-6 bg-[#0b0d0e] border border-[#9ca3af]/20 rounded-xl overflow-x-auto text-xs text-[#f0f2f5]/85 leading-relaxed max-h-[500px]">
                 <code>{ATMEGA_SOURCE}</code>
               </pre>
             </div>
@@ -354,29 +354,29 @@ export default function TelemetryPage() {
       <section className="px-4 sm:px-8 md:px-16 pb-20 sm:pb-32 max-w-[1440px] mx-auto relative z-10">
         <div className="clean-card p-6 sm:p-8 md:p-10 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl text-center md:text-left">
-            <span className="font-mono text-[10px] tracking-[0.25em] text-[#ff8d51] uppercase block mb-2 font-bold">
+            <span className="font-mono text-[10px] tracking-[0.25em] text-[#e05638] uppercase block mb-2 font-bold">
               QUALIFICATION BENCHMARK // ROOM B-321
             </span>
             <h2 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight mb-4">
               5-Axis Robotic Capability
             </h2>
-            <p className="font-mono text-xs text-[#fff0c6]/75 leading-relaxed mb-6">
+            <p className="font-mono text-xs text-[#f0f2f5]/75 leading-relaxed mb-6">
               Qualification metrics across 5 critical engineering disciplines: Kinetic inertia, Closed-loop ISR responsiveness, High-C discharge thermals, Armor deflection, and Autonomous SLAM accuracy.
             </p>
             <div className="grid grid-cols-2 gap-4 font-mono text-xs">
-              <div className="border-l-2 border-[#ff8d51] pl-3">
+              <div className="border-l-2 border-[#e05638] pl-3">
                 <span className="text-white font-bold block text-sm">60 KG CLASS</span>
-                <span className="text-[#8bd7d2]/70 text-[11px]">Kinetic Energy Standard</span>
+                <span className="text-[#9ca3af]/70 text-[11px]">Kinetic Energy Standard</span>
               </div>
-              <div className="border-l-2 border-[#8bd7d2] pl-3">
+              <div className="border-l-2 border-[#9ca3af] pl-3">
                 <span className="text-white font-bold block text-sm">&lt; 1.5 ms</span>
-                <span className="text-[#8bd7d2]/70 text-[11px]">Closed-Loop Latency</span>
+                <span className="text-[#9ca3af]/70 text-[11px]">Closed-Loop Latency</span>
               </div>
             </div>
           </div>
 
           {/* Clean Geometric Radar Infographic */}
-          <div className="w-64 h-64 sm:w-72 sm:h-72 relative flex items-center justify-center p-4 bg-[#0c1618] rounded-2xl border border-[#8bd7d2]/20">
+          <div className="w-64 h-64 sm:w-72 sm:h-72 relative flex items-center justify-center p-4 bg-[#0b0d0e] rounded-2xl border border-[#9ca3af]/20">
             <svg viewBox="0 0 200 200" className="w-full h-full">
               {/* Radar Grid Polygons */}
               <polygon points="100,20 176,75 147,165 53,165 24,75" fill="none" stroke="rgba(139,215,210,0.15)" strokeWidth="1" />
@@ -394,22 +394,22 @@ export default function TelemetryPage() {
               <polygon
                 points="100,28 165,80 138,155 60,150 35,85"
                 fill="rgba(255,141,81,0.2)"
-                stroke="#ff8d51"
+                stroke="#e05638"
                 strokeWidth="2"
               />
               {/* Vertices */}
-              <circle cx="100" cy="28" r="3" fill="#8bd7d2" />
-              <circle cx="165" cy="80" r="3" fill="#8bd7d2" />
-              <circle cx="138" cy="155" r="3" fill="#8bd7d2" />
-              <circle cx="60" cy="150" r="3" fill="#8bd7d2" />
-              <circle cx="35" cy="85" r="3" fill="#8bd7d2" />
+              <circle cx="100" cy="28" r="3" fill="#9ca3af" />
+              <circle cx="165" cy="80" r="3" fill="#9ca3af" />
+              <circle cx="138" cy="155" r="3" fill="#9ca3af" />
+              <circle cx="60" cy="150" r="3" fill="#9ca3af" />
+              <circle cx="35" cy="85" r="3" fill="#9ca3af" />
 
               {/* Labels */}
-              <text x="100" y="14" textAnchor="middle" fill="#fff0c6" fontSize="7" fontFamily="monospace">POWER</text>
-              <text x="180" y="78" textAnchor="start" fill="#fff0c6" fontSize="7" fontFamily="monospace">SPEED</text>
-              <text x="150" y="176" textAnchor="middle" fill="#fff0c6" fontSize="7" fontFamily="monospace">TORQUE</text>
-              <text x="50" y="176" textAnchor="middle" fill="#fff0c6" fontSize="7" fontFamily="monospace">SLAM</text>
-              <text x="18" y="78" textAnchor="end" fill="#fff0c6" fontSize="7" fontFamily="monospace">PID</text>
+              <text x="100" y="14" textAnchor="middle" fill="#f0f2f5" fontSize="7" fontFamily="monospace">POWER</text>
+              <text x="180" y="78" textAnchor="start" fill="#f0f2f5" fontSize="7" fontFamily="monospace">SPEED</text>
+              <text x="150" y="176" textAnchor="middle" fill="#f0f2f5" fontSize="7" fontFamily="monospace">TORQUE</text>
+              <text x="50" y="176" textAnchor="middle" fill="#f0f2f5" fontSize="7" fontFamily="monospace">SLAM</text>
+              <text x="18" y="78" textAnchor="end" fill="#f0f2f5" fontSize="7" fontFamily="monospace">PID</text>
             </svg>
           </div>
         </div>
