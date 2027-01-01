@@ -214,29 +214,25 @@ export default function HeroSlideshow() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
           {QUICK_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`group clean-card p-6 rounded-2xl flex flex-col justify-between gap-4 border transition-all hover:-translate-y-1 ${
-                item.accent
-                  ? "border-[#ff8d51]/40 hover:border-[#ff8d51]"
-                  : "border-[#8bd7d2]/20 hover:border-[#8bd7d2]/60"
-              }`}
+              className="group border-t border-white/15 hover:border-[#e05638] pt-5 flex flex-col justify-between gap-5 transition-colors"
             >
               <div>
-                <span className="font-mono text-[10px] tracking-[0.2em] text-[#8bd7d2] uppercase font-bold block mb-2">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase block mb-2.5">
                   {item.code}
                 </span>
-                <h3 className="font-heading font-bold text-lg text-white mb-2 group-hover:text-[#ff8d51] transition-colors">
+                <h3 className="font-heading font-bold text-xl text-white mb-2 group-hover:text-[#e05638] transition-colors tracking-tight">
                   {item.title}
                 </h3>
-                <p className="font-mono text-xs text-[#fff0c6]/70 leading-relaxed">
+                <p className="font-sans text-sm text-white/55 leading-relaxed">
                   {item.desc}
                 </p>
               </div>
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#ff8d51]">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-white/60 group-hover:text-[#e05638] transition-colors">
                 Open <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </span>
             </Link>

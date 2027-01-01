@@ -644,207 +644,90 @@ export default function Cadre() {
       </div>
 
       {/* =====================================================================
-          PART 2: RECRUITMENT INTAKE (TRANSLUCENT CONTINUOUS BACKGROUND)
-          Left gutter lg:pl-48 xl:pl-56 guarantees ZERO text behind left rail
+          PART 2: RECRUITMENT INTAKE — OPEN-CANVAS EDITORIAL (ZERO BOXES)
           ===================================================================== */}
-      <div id="intake-section" className="w-full airbots-glass-panel text-[#f0f2f5] py-20 px-4 sm:px-8 md:px-12 lg:px-12 xl:px-16 border-t border-[#22262a]">
-        <div className="max-w-[1440px] mx-auto flex flex-col gap-10">
-          
-          {/* Constructivist Poster Banner on Dark Translucent Surface */}
-          <div className="bg-[#121518]/92 border border-[#2c3238] p-8 sm:p-12 md:p-14 shadow-2xl flex flex-col justify-between gap-10 rounded-xl">
-            
-            {/* Poster Header */}
-            <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-8 border-b border-[#22262a]">
-              <div>
-                <div className="flex items-center gap-2 mb-3">
-                  <span className="w-2.5 h-2.5 bg-[#e05638]" />
-                  <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-[0.2em] font-bold">
-                    VNRVJIET HARDWARE FOUNDRY // CANDIDACY DOSSIER
-                  </span>
-                </div>
-                <h3 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-[#f0f2f5] tracking-tight leading-tight">
-                  JOIN THE FOUNDRY · ROOM B-321 INTAKE ACTIVE
-                </h3>
-              </div>
-              <div className="flex flex-col items-start md:items-end font-mono text-xs text-[#9ca3af]">
-                <span className="px-3 py-1 bg-[#181c20] border border-[#2c3238] font-bold text-[#f0f2f5] uppercase tracking-wider rounded">
-                  COHORT &apos;26 ROLLING INTAKE
-                </span>
-                <span className="mt-1">LAB BADGE CLEARANCE REQUIRED</span>
-              </div>
-            </div>
+      <div id="intake-section" className="w-full airbots-glass-panel text-[#f0f2f5] py-20 px-4 sm:px-8 md:px-12 lg:px-12 xl:px-16 border-t border-white/10">
+        <div className="max-w-[1440px] mx-auto flex flex-col gap-12">
 
-            {/* 8 Official Specialized Recruitment Disciplines */}
-            <div className="cv-auto-section">
-              <span className="font-mono text-xs text-[#9ca3af] uppercase tracking-[0.16em] block mb-4 font-bold">
-                8 AUTHORIZED RECRUITMENT DOMAINS &amp; WORKSTREAMS:
+          {/* Open Header */}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
+            <div>
+              <span className="font-mono text-[10px] text-white/45 uppercase tracking-[0.25em] block mb-2">
+                VNRVJIET Hardware Foundry · Cohort &apos;26
               </span>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                
-                {/* Track 1: Design */}
-                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
-                  <div>
-                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      DOMAIN 01
-                    </span>
-                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Design &amp; UI/UX
-                    </h4>
-                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      Figma UI/UX prototyping, event posters, club logos, presentation decks, and visual communication assets for national expositions.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    VISUAL ASSETS
-                  </div>
-                </div>
-
-                {/* Track 2: Management */}
-                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
-                  <div>
-                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      DOMAIN 02
-                    </span>
-                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Operations &amp; Management
-                    </h4>
-                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      Event timelines, campus logistics, workshop operations, student coordination, and administrative alignment across departments.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    OPERATIONS
-                  </div>
-                </div>
-
-                {/* Track 3: Programming */}
-                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
-                  <div>
-                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      DOMAIN 03
-                    </span>
-                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Embedded Programming
-                    </h4>
-                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      Arduino, ESP32 &amp; STM32 firmware in C/C++, high-speed discrete PID line follower loops, obstacle avoidance, and sensor polling.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    FIRMWARE &amp; ALGORITHMS
-                  </div>
-                </div>
-
-                {/* Track 4: Mechanical & CAD */}
-                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
-                  <div>
-                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      DOMAIN 04
-                    </span>
-                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Mechanical &amp; CAD
-                    </h4>
-                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      SolidWorks / Fusion 360 modeling, custom LFR chassis development, planetary gearboxes, and AICTE IDEA Lab 3D printing fabrication.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    CAD &amp; 3D PROTOTYPING
-                  </div>
-                </div>
-
-                {/* Track 5: Electronics */}
-                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
-                  <div>
-                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      DOMAIN 05
-                    </span>
-                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Electronics &amp; Hardware
-                    </h4>
-                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      Schematic capture, breadboard prototyping, sensor interfacing (IR arrays, ultrasonic), power rails, and Tinkercad/Proteus simulation.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    CIRCUITS &amp; SENSORS
-                  </div>
-                </div>
-
-                {/* Track 6: Research */}
-                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
-                  <div>
-                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      DOMAIN 06
-                    </span>
-                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Robotics Research
-                    </h4>
-                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      Technical paper authorship, literature review, and advanced tactile perception research including the SuperTac multimodal artificial skin.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    R&amp;D PUBLICATIONS
-                  </div>
-                </div>
-
-                {/* Track 7: Finance & Procurement */}
-                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
-                  <div>
-                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      DOMAIN 07
-                    </span>
-                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Finance &amp; Procurement
-                    </h4>
-                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      Component budgeting, BOM tracking, and active sourcing with verified vendors: Hiraa Robotics, RoboKreeda, Potential Labs, and Leap Robots.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    VENDOR LOGISTICS
-                  </div>
-                </div>
-
-                {/* Track 8: Troubleshooting */}
-                <div className="bg-[#181c20]/90 border border-[#2c3238] p-5 flex flex-col justify-between rounded-lg">
-                  <div>
-                    <span className="font-mono text-xs font-bold text-[#e05638] block mb-1">
-                      DOMAIN 08
-                    </span>
-                    <h4 className="font-heading font-bold text-lg text-[#f0f2f5] mb-2">
-                      Troubleshooting &amp; QA
-                    </h4>
-                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed">
-                      Motor driver diagnostics (L298N/TB6612FNG), hardware isolation, soldering inspection, and pre-tournament bench testing.
-                    </p>
-                  </div>
-                  <div className="mt-4 pt-3 border-t border-[#22262a] font-mono text-[10px] text-[#9ca3af] uppercase">
-                    HARDWARE DEBUGGING
-                  </div>
-                </div>
-
-              </div>
+              <h3 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-[#f5f5f3] tracking-tight leading-tight">
+                Join Room B-321
+              </h3>
             </div>
+            <Link
+              href="/cadre-intake"
+              className="font-mono text-xs uppercase tracking-[0.18em] text-[#e05638] hover:text-white transition-colors font-semibold w-fit"
+            >
+              Submit Candidacy Dossier →
+            </Link>
+          </div>
 
-            {/* Poster Footer CTA */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-6 border-t border-[#22262a]">
-              <div className="font-sans text-sm text-[#9ca3af] max-w-xl leading-relaxed text-center sm:text-left">
-                Open to all dedicated engineering undergraduates at VNRVJIET. Candidates are evaluated on technical curiosity, hands-on commitment, and collaborative problem-solving.
+          {/* 8 Unboxed Editorial Columns (Hairline Top Rule Only) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
+            {[
+              {
+                num: "01",
+                title: "Design & UI/UX",
+                desc: "Figma UI/UX prototyping, event posters, club logos, presentation decks, and visual communication assets.",
+              },
+              {
+                num: "02",
+                title: "Operations & Management",
+                desc: "Event timelines, campus logistics, workshop operations, student coordination, and cross-department alignment.",
+              },
+              {
+                num: "03",
+                title: "Embedded Programming",
+                desc: "Arduino, ESP32 & STM32 firmware in C/C++, discrete PID line follower loops, and real-time sensor polling.",
+              },
+              {
+                num: "04",
+                title: "Mechanical & CAD",
+                desc: "SolidWorks / Fusion 360 modeling, custom LFR chassis, planetary gearboxes, and 3D printing fabrication.",
+              },
+              {
+                num: "05",
+                title: "Electronics & Hardware",
+                desc: "Schematic capture, breadboard prototyping, IR/ultrasonic sensor arrays, power rails, and circuit simulation.",
+              },
+              {
+                num: "06",
+                title: "Robotics Research",
+                desc: "Technical paper authorship, literature review, and multimodal tactile perception research.",
+              },
+              {
+                num: "07",
+                title: "Finance & Procurement",
+                desc: "Component budgeting, BOM tracking, and sourcing from Hiraa Robotics, RoboKreeda, Potential Labs, and Leap Robots.",
+              },
+              {
+                num: "08",
+                title: "Troubleshooting & QA",
+                desc: "Motor driver diagnostics (L298N/TB6612FNG), hardware isolation, soldering inspection, and bench testing.",
+              },
+            ].map((d) => (
+              <div key={d.num} className="border-t border-white/15 pt-4 flex flex-col gap-2">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-[#e05638]">
+                  {d.num}
+                </span>
+                <h4 className="font-heading font-bold text-lg text-[#f5f5f3] tracking-tight">
+                  {d.title}
+                </h4>
+                <p className="font-sans text-xs sm:text-sm text-white/55 leading-relaxed">
+                  {d.desc}
+                </p>
               </div>
+            ))}
+          </div>
 
-              {/* High-Contrast Actuator Button */}
-              <Link
-                href="/cadre-intake"
-                className="btn-actuator w-full sm:w-auto text-center font-mono text-xs tracking-wider"
-              >
-                <span>SUBMIT CANDIDACY DOSSIER</span>
-                <span className="text-[#e05638]">→</span>
-              </Link>
-            </div>
-
+          {/* Open Footer Note */}
+          <div className="pt-8 border-t border-white/10 font-sans text-sm text-white/50 max-w-2xl leading-relaxed">
+            Open to all engineering undergraduates at VNRVJIET. Candidates are evaluated on technical curiosity, hands-on commitment, and collaborative problem-solving.
           </div>
 
         </div>
