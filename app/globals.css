@@ -4,11 +4,14 @@
 
 /* Reserve horizontal gutter on desktop when the floating nav morphs into the left vertical rail */
 @media (min-width: 1024px) {
-  body.airbots-rail-active main > section {
-    padding-left: 196px;
+  body.airbots-rail-active main section {
+    padding-left: 176px;
     transition: padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  body:not(.airbots-rail-active) main > section {
+  body.airbots-rail-active main #hero-scene > section:first-of-type {
+    padding-left: 0;
+  }
+  body:not(.airbots-rail-active) main section {
     transition: padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
