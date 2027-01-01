@@ -145,8 +145,8 @@
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #F5F0E6;
-  color: #1A1816;
+  background-color: #14110F;
+  color: #F2EAE0;
   font-family: var(--font-dm-sans), var(--font-inter), system-ui, sans-serif;
   overflow-x: clip;
   -webkit-overflow-scrolling: touch;
@@ -176,12 +176,12 @@ p {
 }
 
 ::selection {
-  background: #C84B24;
-  color: #FAF7F2;
+  background: #C85A32;
+  color: #F2EAE0;
 }
 
 :focus-visible {
-  outline: 2px solid #C84B24;
+  outline: 2px solid #C85A32;
   outline-offset: 3px;
 }
 
@@ -198,14 +198,14 @@ p {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F0E6;
+  background: #14110F;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C9BFB0;
+  background: #3A322B;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C84B24;
+  background: #C85A32;
 }
 
 /* Infinite Ticker Marquee */
