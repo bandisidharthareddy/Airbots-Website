@@ -267,8 +267,8 @@ export default function Cadre() {
           PART 1: THE DIRECTORATE (TRANSLUCENT CONTINUOUS BACKGROUND)
           Left gutter lg:pl-48 xl:pl-56 guarantees ZERO text behind left rail
           ===================================================================== */}
-      <div className="w-full airbots-glass-panel py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:px-12 xl:px-16 border-t border-b border-[#050401]/20">
-        <div className="max-w-[1440px] mx-auto flex flex-col gap-16 sm:gap-24">
+      <div className="w-full bg-[#EAE8E1] py-20 sm:py-28 px-5 sm:px-8 md:px-12 lg:px-16 border-t-2 border-[#050401]">
+        <div className="max-w-[1440px] mx-auto flex flex-col gap-20 sm:gap-28">
           
           {/* Section Eyebrow & Headline */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#050401]/20">
@@ -646,7 +646,7 @@ export default function Cadre() {
       {/* =====================================================================
           PART 2: RECRUITMENT INTAKE — OPEN-CANVAS EDITORIAL (ZERO BOXES)
           ===================================================================== */}
-      <div id="intake-section" className="w-full airbots-glass-panel text-[#050401] py-20 px-4 sm:px-8 md:px-12 lg:px-12 xl:px-16 border-t border-[#050401]/15">
+      <div id="intake-section" className="w-full bg-[#E0DDD4] text-[#050401] py-20 sm:py-28 px-5 sm:px-8 md:px-12 lg:px-16 border-t-2 border-[#050401]">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-12">
 
           {/* Open Header */}

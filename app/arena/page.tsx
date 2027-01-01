@@ -127,8 +127,9 @@ export default function ArenaPage() {
         </div>
       </section>
 
-      {/* Tracks (Unboxed hairline columns) */}
-      <section className="px-5 sm:px-8 md:px-12 lg:px-16 pb-16 max-w-[1440px] mx-auto">
+      {/* Tracks (Distinct stone band) */}
+      <section className="w-full bg-[#E0DDD4] border-t-2 border-b-2 border-[#050401] py-16 sm:py-20">
+        <div className="px-5 sm:px-8 md:px-12 lg:px-16 max-w-[1440px] mx-auto">
         <div className="mb-8">
           <span className="font-mono text-xs text-[#303036] block mb-1">
             VNRVJIET Campus
@@ -153,10 +154,11 @@ export default function ArenaPage() {
             </div>
           ))}
         </div>
+        </div>
       </section>
 
       {/* Ledger */}
-      <section className="px-5 sm:px-8 md:px-12 lg:px-16 pb-24 max-w-[1440px] mx-auto">
+      <section className="px-5 sm:px-8 md:px-12 lg:px-16 py-20 sm:py-24 max-w-[1440px] mx-auto">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 pb-6 border-b border-[#050401]/15">
           <div>
             <span className="font-mono text-xs text-[#303036] block mb-1 tabular-nums">

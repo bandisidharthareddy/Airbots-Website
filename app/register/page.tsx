@@ -318,8 +318,9 @@ export default function RegisterPage() {
         </div>
       </section>
 
-      {/* Filters & Search */}
-      <section className="px-5 sm:px-8 md:px-12 lg:px-16 pb-8 max-w-[1440px] mx-auto">
+      {/* Filters & Search (distinct band) */}
+      <section className="w-full bg-[#E0DDD4] border-b-2 border-[#050401] py-6">
+        <div className="px-5 sm:px-8 md:px-12 lg:px-16 max-w-[1440px] mx-auto">
         <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
           <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto gap-2 pb-1 -mx-5 px-5 sm:mx-0 sm:px-0">
             {(
@@ -362,10 +363,11 @@ export default function RegisterPage() {
             />
           </div>
         </div>
+        </div>
       </section>
 
       {/* Competition List */}
-      <section className="px-5 sm:px-8 md:px-12 lg:px-16 pb-24 max-w-[1440px] mx-auto">
+      <section className="px-5 sm:px-8 md:px-12 lg:px-16 py-12 sm:py-16 max-w-[1440px] mx-auto">
         {filtered.length === 0 ? (
           <div className="py-12 border-t border-[#050401]/20 text-center font-sans text-sm text-[#303036]">
             No competitions match your search.
