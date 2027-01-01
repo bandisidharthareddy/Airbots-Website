@@ -86,8 +86,8 @@ const CARD_ITEM = {
 };
 
 const URGENT_EVENTS = [
-  { name: "Kshitij 2027 (IIT Kharagpur)", deadline: "DEC 31, 2026" },
   { name: "Techkriti 2027 (IIT Kanpur)", deadline: "JAN 03, 2027" },
+  { name: "Kshitij 2027 — Sand Rover (IIT KGP)", deadline: "JAN 05, 2027" },
   { name: "Robotica 2027 (VIT Chennai)", deadline: "JAN 10, 2027" },
 ];
 
