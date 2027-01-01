@@ -491,13 +491,10 @@ export default function Cadre() {
                     <img
                       src={member.photo}
                       alt={member.title}
-                      className="w-full h-full object-cover object-top grayscale contrast-[1.18] brightness-[0.92] group-hover:grayscale-[0.2] group-hover:contrast-[1.06] group-hover:brightness-100 transition-all duration-500"
+                      className="w-full h-full object-cover object-top brightness-[0.98] contrast-[1.04] saturate-[1.04] group-hover:scale-[1.03] transition-all duration-500"
                     />
-                    {/* Unified dark-studio color wash so mismatched backgrounds blend as one set */}
-                    <div className="pointer-events-none absolute inset-0 bg-[#141619]/35 mix-blend-multiply group-hover:opacity-40 transition-opacity duration-500" />
-                    <div className="pointer-events-none absolute inset-0 bg-[#e05638]/[0.08] mix-blend-color" />
-                    {/* Matching bottom & edge vignette */}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d0e]/80 via-transparent to-[#0b0d0e]/25" />
+                    {/* Subtle uniform bottom vignette so every portrait blends cleanly into the dark canvas */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d0e]/55 via-transparent to-transparent" />
                     {/* Dynamic cursor sheen */}
                     <motion.div
                       aria-hidden="true"
