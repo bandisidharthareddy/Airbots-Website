@@ -204,7 +204,7 @@ const TIER_CONFIG: Record<
   admin: {
     tierName: "INSTITUTIONAL LEADERSHIP · PRINCIPAL & DEANS",
     tierBadge: "VNRVJIET GOVERNANCE",
-    rowBg: "bg-[#121622]/70",
+    rowBg: "bg-[#E0DDD4]",
     rowHover: "hover:bg-[#192030]/85",
     borderAccent: "border-l-4 border-l-[#a78bfa]",
     dotColor: "bg-[#a78bfa]",
@@ -218,7 +218,7 @@ const TIER_CONFIG: Record<
   faculty: {
     tierName: "DIVISION 01 · FACULTY ADVISORY & DEPT. OF EIE",
     tierBadge: "ACADEMIC LEADERSHIP",
-    rowBg: "bg-[#0a1828]/60",
+    rowBg: "bg-[#E0DDD4]",
     rowHover: "hover:bg-[#0f243a]/80",
     borderAccent: "border-l-4 border-l-[#38bdf8]",
     dotColor: "bg-[#38bdf8]",
@@ -232,21 +232,21 @@ const TIER_CONFIG: Record<
   core: {
     tierName: "DIVISION 02 · CORE STUDENT COMMITTEE & OPERATIONS",
     tierBadge: "STUDENT GOVERNANCE",
-    rowBg: "bg-[#241309]/60",
+    rowBg: "bg-[#E0DDD4]",
     rowHover: "hover:bg-[#341b0d]/80",
-    borderAccent: "border-l-4 border-l-[#ff6432]",
-    dotColor: "bg-[#ff6432]",
+    borderAccent: "border-l-4 border-l-[#FC5130]",
+    dotColor: "bg-[#FC5130]",
     roleColor: "text-[#ffaa75]",
-    divisionColor: "text-[#ff8d51]",
-    badgeStyle: "border-[#ff6432]/40 bg-[#ff6432]/15 text-[#ffaa75]",
+    divisionColor: "text-[#FC5130]",
+    badgeStyle: "border-[#FC5130]/40 bg-[#FC5130]/15 text-[#ffaa75]",
     headerBannerBg: "bg-[#1c0d05]",
-    headerBannerBorder: "border-[#ff6432]/30",
-    headerBannerText: "text-[#ff8d51]",
+    headerBannerBorder: "border-[#FC5130]/30",
+    headerBannerText: "text-[#FC5130]",
   },
   founders: {
     tierName: "DIVISION 03 · STUDENT FOUNDERS",
     tierBadge: "FOUNDING COHORT · EST. 2025",
-    rowBg: "bg-[#201906]/60",
+    rowBg: "bg-[#E0DDD4]",
     rowHover: "hover:bg-[#2e2409]/80",
     borderAccent: "border-l-4 border-l-[#eab308]",
     dotColor: "bg-[#eab308]",
@@ -267,68 +267,68 @@ export default function Cadre() {
           PART 1: THE DIRECTORATE (TRANSLUCENT CONTINUOUS BACKGROUND)
           Left gutter lg:pl-48 xl:pl-56 guarantees ZERO text behind left rail
           ===================================================================== */}
-      <div className="w-full airbots-glass-panel py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:px-12 xl:px-16 border-t border-b border-[#22262a]">
+      <div className="w-full airbots-glass-panel py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:px-12 xl:px-16 border-t border-b border-[#050401]/20">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-16 sm:gap-24">
           
           {/* Section Eyebrow & Headline */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#22262a]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#050401]/20">
             <div>
               <div className="flex items-center gap-2.5 mb-3">
-                <span className="w-2 h-2 rounded-full bg-[#e05638]" />
-                <span className="font-mono text-xs tracking-[0.2em] text-[#9ca3af] uppercase font-semibold">
+                <span className="w-2 h-2 rounded-full bg-[#FC5130]" />
+                <span className="font-mono text-xs tracking-[0.2em] text-[#303036] uppercase font-semibold">
                   02 · LABORATORY ARCHITECTURE &amp; PERSONNEL
                 </span>
               </div>
-              <h2 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl text-[#f0f2f5] tracking-tight">
+              <h2 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl text-[#050401] tracking-tight">
                 The Cadre
               </h2>
             </div>
-            <p className="font-sans text-sm text-[#9ca3af] max-w-md leading-relaxed">
+            <p className="font-sans text-sm text-[#303036] max-w-md leading-relaxed">
               Operational directory, research infrastructure, and engineering leads presiding over Room B-321 at VNRVJIET Hyderabad.
             </p>
           </div>
 
           {/* Institutional Charter & Quick Stats Panel */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pb-16 sm:pb-20 border-b border-[#22262a]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pb-16 sm:pb-20 border-b border-[#050401]/20">
             <div className="lg:col-span-8 flex flex-col justify-center">
-              <div className="font-mono text-xs text-[#9ca3af] uppercase tracking-wider mb-3">
+              <div className="font-mono text-xs text-[#303036] uppercase tracking-wider mb-3">
                 INSTITUTIONAL CHARTER // EST. 2025
               </div>
-              <h3 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-[#f0f2f5] mb-5 leading-snug tracking-tight">
+              <h3 className="font-heading font-bold text-2xl sm:text-3xl md:text-4xl text-[#050401] mb-5 leading-snug tracking-tight">
                 The Official Competitive Robotics Club of VNRVJIET.
               </h3>
-              <p className="font-sans text-base text-[#9ca3af] leading-relaxed mb-4">
-                Founded in <span className="text-[#f0f2f5] font-semibold">2025</span> by student engineers <span className="text-[#f0f2f5] font-semibold">Sharath &amp; Karthikeya</span> and formally designated as the university&apos;s premier technical robotics laboratory, AIRBOTS operates out of <span className="text-[#f0f2f5] font-semibold">Room B-321</span> as an active hardware and prototyping facility.
+              <p className="font-sans text-base text-[#303036] leading-relaxed mb-4">
+                Founded in <span className="text-[#050401] font-semibold">2025</span> by student engineers <span className="text-[#050401] font-semibold">Sharath &amp; Karthikeya</span> and formally designated as the university&apos;s premier technical robotics laboratory, AIRBOTS operates out of <span className="text-[#050401] font-semibold">Room B-321</span> as an active hardware and prototyping facility.
               </p>
-              <p className="font-sans text-base text-[#9ca3af] leading-relaxed">
+              <p className="font-sans text-base text-[#303036] leading-relaxed">
                 Our multidisciplinary cohort collaborates across structural dynamics, embedded firmware, high-speed motor control loops, autonomous telemetry links, and aerial robotics to engineer tournament-grade platforms for national collegiate championships across India.
               </p>
             </div>
 
             {/* Unboxed Quick Stats Panel */}
-            <div className="lg:col-span-4 border-l border-[#22262a] pl-6 sm:pl-8 flex flex-col divide-y divide-[#22262a]">
+            <div className="lg:col-span-4 border-l border-[#050401]/20 pl-6 sm:pl-8 flex flex-col divide-y divide-[#22262a]">
               <div className="pb-5">
-                <span className="font-mono text-[11px] text-[#9ca3af] tracking-[0.2em] uppercase block mb-1">
+                <span className="font-mono text-[11px] text-[#303036] tracking-[0.2em] uppercase block mb-1">
                   PHYSICAL LABORATORY
                 </span>
-                <span className="font-mono font-bold text-2xl sm:text-3xl text-[#f0f2f5]">Room B-321</span>
-                <p className="font-sans text-xs text-[#9ca3af] mt-1">Dept. of Electronics &amp; Instrumentation Eng, VNRVJIET</p>
+                <span className="font-mono font-bold text-2xl sm:text-3xl text-[#050401]">Room B-321</span>
+                <p className="font-sans text-xs text-[#303036] mt-1">Dept. of Electronics &amp; Instrumentation Eng, VNRVJIET</p>
               </div>
 
               <div className="py-5">
-                <span className="font-mono text-[11px] text-[#9ca3af] tracking-[0.2em] uppercase block mb-1">
+                <span className="font-mono text-[11px] text-[#303036] tracking-[0.2em] uppercase block mb-1">
                   DIVISION TIMELINE
                 </span>
-                <span className="font-mono font-bold text-2xl sm:text-3xl text-[#f0f2f5]">2025 → 2026</span>
-                <p className="font-sans text-xs text-[#9ca3af] mt-1">From Student Initiative to Official University Lab</p>
+                <span className="font-mono font-bold text-2xl sm:text-3xl text-[#050401]">2025 → 2026</span>
+                <p className="font-sans text-xs text-[#303036] mt-1">From Student Initiative to Official University Lab</p>
               </div>
 
               <div className="pt-5">
-                <span className="font-mono text-[11px] text-[#9ca3af] tracking-[0.2em] uppercase block mb-1">
+                <span className="font-mono text-[11px] text-[#303036] tracking-[0.2em] uppercase block mb-1">
                   TOURNAMENT PODIUMS
                 </span>
-                <span className="font-mono font-bold text-2xl sm:text-3xl text-[#f0f2f5]">27 Records</span>
-                <p className="font-sans text-xs text-[#9ca3af] mt-1">National Wins, Podiums &amp; Autonomous Accolades</p>
+                <span className="font-mono font-bold text-2xl sm:text-3xl text-[#050401]">27 Records</span>
+                <p className="font-sans text-xs text-[#303036] mt-1">National Wins, Podiums &amp; Autonomous Accolades</p>
               </div>
             </div>
           </div>
@@ -337,16 +337,16 @@ export default function Cadre() {
               CORE OBJECTIVES: 4 UNBOXED HORIZONTAL TYPOGRAPHIC COLUMNS
               ================================================================= */}
           <div className="flex flex-col gap-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#22262a]">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#050401]/20">
               <div>
-                <span className="font-mono text-xs tracking-[0.2em] text-[#9ca3af] uppercase block mb-2 font-semibold">
+                <span className="font-mono text-xs tracking-[0.2em] text-[#303036] uppercase block mb-2 font-semibold">
                   CORE OBJECTIVES // STRATEGIC PILLARS
                 </span>
-                <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#f0f2f5] tracking-tight">
+                <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#050401] tracking-tight">
                   Operational Focus Areas
                 </h3>
               </div>
-              <span className="font-mono text-xs text-[#9ca3af]">
+              <span className="font-mono text-xs text-[#303036]">
                 4 ACTIVE ENGINEERING WORKSTREAMS
               </span>
             </div>
@@ -355,34 +355,34 @@ export default function Cadre() {
               {STRATEGIC_PILLARS.map((pillar) => (
                 <div
                   key={pillar.num}
-                  className="flex flex-col justify-between border-t border-[#22262a] pt-5"
+                  className="flex flex-col justify-between border-t border-[#050401]/20 pt-5"
                 >
                   <div>
-                    <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#22262a]">
-                      <span className="font-mono text-xs font-semibold text-[#f0f2f5]">
+                    <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#050401]/20">
+                      <span className="font-mono text-xs font-semibold text-[#050401]">
                         PILLAR {pillar.num}
                       </span>
-                      <span className="font-mono text-xs text-[#e05638] tracking-wider font-semibold">
+                      <span className="font-mono text-xs text-[#FC5130] tracking-wider font-semibold">
                         {pillar.code}
                       </span>
                     </div>
 
-                    <span className="font-mono text-[11px] text-[#9ca3af] tracking-wider uppercase block mb-2">
+                    <span className="font-mono text-[11px] text-[#303036] tracking-wider uppercase block mb-2">
                       {pillar.tag}
                     </span>
 
-                    <h4 className="font-heading font-semibold text-lg sm:text-xl text-[#f0f2f5] mb-3 tracking-tight">
+                    <h4 className="font-heading font-semibold text-lg sm:text-xl text-[#050401] mb-3 tracking-tight">
                       {pillar.title}
                     </h4>
 
-                    <p className="font-sans text-sm text-[#9ca3af] leading-relaxed">
+                    <p className="font-sans text-sm text-[#303036] leading-relaxed">
                       {pillar.desc}
                     </p>
                   </div>
 
-                  <div className="pt-4 mt-6 border-t border-[#22262a] font-mono text-[11px] text-[#9ca3af] flex items-center justify-between">
+                  <div className="pt-4 mt-6 border-t border-[#050401]/20 font-mono text-[11px] text-[#303036] flex items-center justify-between">
                     <span>STATUS</span>
-                    <span className="text-[#f0f2f5] font-semibold">ACTIVE PROGRAM</span>
+                    <span className="text-[#050401] font-semibold">ACTIVE PROGRAM</span>
                   </div>
                 </div>
               ))}
@@ -395,16 +395,16 @@ export default function Cadre() {
               Every portrait & name sits cleanly on the open canvas with generous space.
               ================================================================= */}
           <div className="flex flex-col gap-16">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#050401]/15">
               <div>
-                <span className="font-mono text-[10px] tracking-[0.25em] text-white/45 uppercase block mb-2">
+                <span className="font-mono text-[10px] tracking-[0.25em] text-[#303036]/70 uppercase block mb-2">
                   Leadership &amp; Governance
                 </span>
-                <h3 className="font-heading font-bold text-3xl sm:text-5xl text-[#f5f5f3] tracking-tight">
+                <h3 className="font-heading font-bold text-3xl sm:text-5xl text-[#050401] tracking-tight">
                   Team Leads &amp; Mentors
                 </h3>
               </div>
-              <span className="font-mono text-[10px] tracking-[0.2em] text-white/40 uppercase">
+              <span className="font-mono text-[10px] tracking-[0.2em] text-[#303036]/65 uppercase">
                 VNRVJIET · 2025–2026
               </span>
             </div>
@@ -461,9 +461,9 @@ export default function Cadre() {
                       transition={{ type: "spring", stiffness: 300, damping: 22 }}
                       className={`${
                         large ? "w-44 h-44" : "w-28 h-28"
-                      } rounded-full bg-white/[0.04] ring-1 ring-white/10 group-hover:ring-[#e05638]/50 mb-5 flex items-center justify-center transition-shadow duration-300`}
+                      } rounded-full bg-white/[0.04] ring-1 ring-white/10 group-hover:ring-[#FC5130]/50 mb-5 flex items-center justify-center transition-shadow duration-300`}
                     >
-                      <span className="font-heading font-black text-2xl text-white/40 group-hover:text-white/80 tracking-tight transition-colors">
+                      <span className="font-heading font-black text-2xl text-[#303036]/65 group-hover:text-[#050401] tracking-tight transition-colors">
                         {member.title
                           .split(" ")
                           .filter((w) => w !== "&")
@@ -486,7 +486,7 @@ export default function Cadre() {
                       transformPerspective: 900,
                       transformStyle: "preserve-3d",
                     }}
-                    className={`relative ${sizeClass} overflow-hidden rounded-lg bg-[#141619] mb-5 ring-1 ring-white/15 group-hover:ring-[#e05638]/70 shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-shadow duration-300 will-change-transform`}
+                    className={`relative ${sizeClass} overflow-hidden rounded-lg bg-[#E0DDD4] mb-5 ring-1 ring-white/15 group-hover:ring-[#FC5130]/70 shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-shadow duration-300 will-change-transform`}
                   >
                     <img
                       src={member.photo}
@@ -527,15 +527,15 @@ export default function Cadre() {
 
                   {/* Clean independent typography — zero wrapping box */}
                   <h4
-                    className={`font-heading font-bold text-[#f5f5f3] tracking-tight leading-snug relative ${
+                    className={`font-heading font-bold text-[#050401] tracking-tight leading-snug relative ${
                       large ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl"
                     }`}
                   >
                     {member.title}
-                    <span className="block mx-auto mt-1 h-[1.5px] w-0 group-hover:w-10 bg-[#e05638] transition-all duration-300" />
+                    <span className="block mx-auto mt-1 h-[1.5px] w-0 group-hover:w-10 bg-[#FC5130] transition-all duration-300" />
                   </h4>
 
-                  <p className="font-sans text-xs sm:text-sm text-white/60 group-hover:text-white/85 mt-1 transition-colors">
+                  <p className="font-sans text-xs sm:text-sm text-[#303036]/85 group-hover:text-[#050401] mt-1 transition-colors">
                     {member.role
                       .replace("—", "·")
                       .toLowerCase()
@@ -543,7 +543,7 @@ export default function Cadre() {
                   </p>
 
                   {showCreds && member.credentials && (
-                    <p className="font-sans text-xs text-white/40 leading-relaxed max-w-xs mt-2">
+                    <p className="font-sans text-xs text-[#303036]/65 leading-relaxed max-w-xs mt-2">
                       {member.credentials.split("·")[0].trim()}
                     </p>
                   )}
@@ -553,7 +553,7 @@ export default function Cadre() {
                       {member.email && (
                         <a
                           href={`mailto:${member.email}`}
-                          className="text-white/35 hover:text-white/85 transition-colors"
+                          className="text-[#303036]/60 hover:text-[#050401] transition-colors"
                         >
                           {member.email}
                         </a>
@@ -563,7 +563,7 @@ export default function Cadre() {
                           href={member.profileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-block text-[#e05638] hover:text-white hover:translate-x-0.5 hover:-translate-y-0.5 transition-all"
+                          className="inline-block text-[#FC5130] hover:text-[#050401] hover:translate-x-0.5 hover:-translate-y-0.5 transition-all"
                         >
                           ↗
                         </a>
@@ -582,7 +582,7 @@ export default function Cadre() {
                   className="flex items-center justify-center gap-4 mb-10"
                 >
                   <span className="h-px w-10 bg-gradient-to-r from-transparent to-white/20" />
-                  <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-white/40">
+                  <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#303036]/65">
                     {text}
                   </span>
                   <span className="h-px w-10 bg-gradient-to-l from-transparent to-white/20" />
@@ -646,22 +646,22 @@ export default function Cadre() {
       {/* =====================================================================
           PART 2: RECRUITMENT INTAKE — OPEN-CANVAS EDITORIAL (ZERO BOXES)
           ===================================================================== */}
-      <div id="intake-section" className="w-full airbots-glass-panel text-[#f0f2f5] py-20 px-4 sm:px-8 md:px-12 lg:px-12 xl:px-16 border-t border-white/10">
+      <div id="intake-section" className="w-full airbots-glass-panel text-[#050401] py-20 px-4 sm:px-8 md:px-12 lg:px-12 xl:px-16 border-t border-[#050401]/15">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-12">
 
           {/* Open Header */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#050401]/15">
             <div>
-              <span className="font-mono text-[10px] text-white/45 uppercase tracking-[0.25em] block mb-2">
+              <span className="font-mono text-[10px] text-[#303036]/70 uppercase tracking-[0.25em] block mb-2">
                 VNRVJIET Hardware Foundry · Cohort &apos;26
               </span>
-              <h3 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-[#f5f5f3] tracking-tight leading-tight">
+              <h3 className="font-heading font-black text-3xl sm:text-4xl md:text-5xl text-[#050401] tracking-tight leading-tight">
                 Join Room B-321
               </h3>
             </div>
             <Link
               href="/cadre-intake"
-              className="font-mono text-xs uppercase tracking-[0.18em] text-[#e05638] hover:text-white transition-colors font-semibold w-fit"
+              className="font-mono text-xs uppercase tracking-[0.18em] text-[#FC5130] hover:text-[#050401] transition-colors font-semibold w-fit"
             >
               Submit Candidacy Dossier →
             </Link>
@@ -711,14 +711,14 @@ export default function Cadre() {
                 desc: "Motor driver diagnostics (L298N/TB6612FNG), hardware isolation, soldering inspection, and bench testing.",
               },
             ].map((d) => (
-              <div key={d.num} className="border-t border-white/15 pt-4 flex flex-col gap-2">
-                <span className="font-mono text-[10px] tracking-[0.2em] text-[#e05638]">
+              <div key={d.num} className="border-t border-[#050401]/20 pt-4 flex flex-col gap-2">
+                <span className="font-mono text-[10px] tracking-[0.2em] text-[#FC5130]">
                   {d.num}
                 </span>
-                <h4 className="font-heading font-bold text-lg text-[#f5f5f3] tracking-tight">
+                <h4 className="font-heading font-bold text-lg text-[#050401] tracking-tight">
                   {d.title}
                 </h4>
-                <p className="font-sans text-xs sm:text-sm text-white/55 leading-relaxed">
+                <p className="font-sans text-xs sm:text-sm text-[#303036]/80 leading-relaxed">
                   {d.desc}
                 </p>
               </div>
@@ -726,7 +726,7 @@ export default function Cadre() {
           </div>
 
           {/* Open Footer Note */}
-          <div className="pt-8 border-t border-white/10 font-sans text-sm text-white/50 max-w-2xl leading-relaxed">
+          <div className="pt-8 border-t border-[#050401]/15 font-sans text-sm text-[#303036]/75 max-w-2xl leading-relaxed">
             Open to all engineering undergraduates at VNRVJIET. Candidates are evaluated on technical curiosity, hands-on commitment, and collaborative problem-solving.
           </div>
 

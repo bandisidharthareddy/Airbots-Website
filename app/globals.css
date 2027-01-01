@@ -124,8 +124,8 @@
   --ink-slate: #5a5852;
 
   /* Precision Accents */
-  --accent-safety: #e05638;
-  --accent-kinetic-orange: #ff6432;
+  --accent-safety: #FC5130;
+  --accent-kinetic-orange: #FC5130;
   --accent-signal-green: #10b981;
   --accent-avionics-blue: #2563eb;
   --accent-podium-gold: #f59e0b;
@@ -139,13 +139,13 @@
   --color-aqua: #8bd7d2;
   --color-teal: #32a0a1;
   --color-cream: #fff0c6;
-  --color-coral: #e05638;
+  --color-coral: #FC5130;
 }
 
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #FFFAFF;
+  background-color: #EAE8E1;
   color: #050401;
   font-family: var(--font-dm-sans), var(--font-inter), system-ui, sans-serif;
   overflow-x: clip;
@@ -154,7 +154,7 @@ html, body {
 
 /* Raw Architectural Grid Concrete on Ghost White */
 .concrete-surface {
-  background-color: #FFFAFF;
+  background-color: #EAE8E1;
   background-image:
     linear-gradient(to right, rgba(48, 48, 54, 0.06) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(48, 48, 54, 0.06) 1px, transparent 1px);
@@ -186,7 +186,7 @@ p {
 
 ::selection {
   background: #FC5130;
-  color: #FFFAFF;
+  color: #EAE8E1;
 }
 
 :focus-visible {
@@ -207,7 +207,7 @@ p {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FFFAFF;
+  background: #EAE8E1;
 }
 ::-webkit-scrollbar-thumb {
   background: #303036;
@@ -264,8 +264,8 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #e05638;
-  border: 1px solid #e05638;
+  background-color: #FC5130;
+  border: 1px solid #FC5130;
   color: #f0f2f5;
   font-family: var(--font-inter), system-ui, sans-serif;
   font-size: 12px;
@@ -277,8 +277,8 @@ p {
 }
 
 .clean-btn-primary:hover {
-  background-color: #c9482c;
-  border-color: #c9482c;
+  background-color: #e04224;
+  border-color: #e04224;
 }
 
 .clean-btn-primary:active {
@@ -346,7 +346,7 @@ p {
 }
 
 .clean-input:focus {
-  border-color: #e05638;
+  border-color: #FC5130;
   box-shadow: 0 0 0 2px rgba(224, 86, 56, 0.2);
   outline: none;
 }
@@ -422,7 +422,7 @@ p {
 }
 
 .btn-actuator:focus-visible {
-  outline: 2px solid #e05638;
+  outline: 2px solid #FC5130;
   outline-offset: 2px;
 }
 
@@ -450,8 +450,8 @@ p {
 }
 
 .btn-stamp:hover {
-  background-color: #e05638;
-  border-color: #e05638;
+  background-color: #FC5130;
+  border-color: #FC5130;
   color: #ffffff;
   box-shadow: 0 4px 14px rgba(224, 86, 56, 0.35);
 }
@@ -461,7 +461,7 @@ p {
 }
 
 .btn-stamp:focus-visible {
-  outline: 2px solid #e05638;
+  outline: 2px solid #FC5130;
   outline-offset: 2px;
 }
 
@@ -508,14 +508,14 @@ p {
 }
 
 .btn-toggle:focus-visible {
-  outline: 2px solid #e05638;
+  outline: 2px solid #FC5130;
   outline-offset: 2px;
 }
 
 .btn-toggle.state-safety::before,
 .btn-toggle[data-variant="safety"]::before {
-  background-color: #e05638;
-  box-shadow: 0 0 8px #e05638, 0 0 2px #e05638;
+  background-color: #FC5130;
+  box-shadow: 0 0 8px #FC5130, 0 0 2px #FC5130;
 }
 
 .btn-toggle.state-off::before,
@@ -547,7 +547,7 @@ p {
 .btn-folio:hover {
   color: #f0f2f5;
   transform: translateX(4px);
-  border-bottom-color: #e05638;
+  border-bottom-color: #FC5130;
 }
 
 .btn-folio:active {
@@ -555,7 +555,7 @@ p {
 }
 
 .btn-folio:focus-visible {
-  outline: 2px solid #e05638;
+  outline: 2px solid #FC5130;
   outline-offset: 2px;
 }
 
@@ -664,7 +664,8 @@ p {
    ============================================================================= */
 
 .airbots-glass-panel {
-  background-color: rgba(12, 15, 18, 0.88);
+  background-color: rgba(234, 232, 225, 0.96);
+  color: #050401;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transform: translateZ(0);
@@ -673,7 +674,8 @@ p {
 }
 
 .airbots-glass-dock {
-  background-color: rgba(12, 15, 18, 0.92);
+  background-color: rgba(234, 232, 225, 0.95);
+  color: #050401;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   transform: translateZ(0);
@@ -683,7 +685,8 @@ p {
 }
 
 .airbots-glass-subtle {
-  background-color: rgba(18, 21, 24, 0.85);
+  background-color: rgba(224, 221, 212, 0.92);
+  color: #050401;
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   transform: translateZ(0);
@@ -695,7 +698,7 @@ p {
   .airbots-glass-subtle {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background-color: #0c0f12 !important;
+    background-color: #EAE8E1 !important;
     will-change: auto !important;
   }
 }

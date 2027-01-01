@@ -100,23 +100,23 @@ export default function ArenaPage() {
   }, [activeCategory, searchQuery]);
 
   return (
-    <main className="w-full min-h-screen bg-[#0b0d0e] text-[#f0f2f5] relative overflow-x-hidden">
+    <main className="w-full min-h-screen bg-[#EAE8E1] text-[#050401] relative overflow-x-hidden">
       <Header />
 
       {/* Header */}
       <section className="pt-28 sm:pt-32 pb-10 px-5 sm:px-8 md:px-12 lg:px-16 max-w-[1440px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#050401]/15">
           <div>
             <div className="flex items-center gap-2 mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" aria-hidden="true" />
-              <span className="font-mono text-xs text-[#9ca3af] tabular-nums">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FC5130]" aria-hidden="true" />
+              <span className="font-mono text-xs text-[#303036] tabular-nums">
                 {LEDGER_DATA.length} verified campaigns
               </span>
             </div>
-            <h1 className="font-heading font-semibold text-4xl sm:text-6xl text-[#f0f2f5] tracking-tight">
+            <h1 className="font-heading font-semibold text-4xl sm:text-6xl text-[#050401] tracking-tight">
               Tournaments &amp; Arenas
             </h1>
-            <p className="font-sans text-sm sm:text-base text-[#9ca3af] mt-3 max-w-2xl leading-relaxed">
+            <p className="font-sans text-sm sm:text-base text-[#303036] mt-3 max-w-2xl leading-relaxed">
               Competition ledger and host track specifications for Robo Arena 2.0 at VNRVJIET.
             </p>
           </div>
@@ -130,26 +130,26 @@ export default function ArenaPage() {
       {/* Tracks (Unboxed hairline columns) */}
       <section className="px-5 sm:px-8 md:px-12 lg:px-16 pb-16 max-w-[1440px] mx-auto">
         <div className="mb-8">
-          <span className="font-mono text-xs text-[#9ca3af] block mb-1">
+          <span className="font-mono text-xs text-[#303036] block mb-1">
             VNRVJIET Campus
           </span>
-          <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#f0f2f5] tracking-tight">
+          <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#050401] tracking-tight">
             Robo Arena 2.0 tracks
           </h2>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
           {TRACKS.map(({ code, title, desc, spec, Icon }) => (
-            <div key={code} className="border-t border-white/12 pt-5 flex flex-col justify-between gap-4">
+            <div key={code} className="border-t border-[#050401]/20 pt-5 flex flex-col justify-between gap-4">
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-mono text-xs text-[#9ca3af]">{code}</span>
-                  <Icon className="w-4 h-4 text-[#9ca3af]" strokeWidth={1.5} aria-hidden="true" />
+                  <span className="font-mono text-xs text-[#303036]">{code}</span>
+                  <Icon className="w-4 h-4 text-[#303036]" strokeWidth={1.5} aria-hidden="true" />
                 </div>
-                <h3 className="font-heading font-semibold text-lg text-[#f0f2f5] mb-2">{title}</h3>
-                <p className="font-sans text-sm text-[#9ca3af] leading-relaxed">{desc}</p>
+                <h3 className="font-heading font-semibold text-lg text-[#050401] mb-2">{title}</h3>
+                <p className="font-sans text-sm text-[#303036] leading-relaxed">{desc}</p>
               </div>
-              <span className="font-mono text-xs text-[#e05638]">{spec}</span>
+              <span className="font-mono text-xs text-[#FC5130]">{spec}</span>
             </div>
           ))}
         </div>
@@ -157,12 +157,12 @@ export default function ArenaPage() {
 
       {/* Ledger */}
       <section className="px-5 sm:px-8 md:px-12 lg:px-16 pb-24 max-w-[1440px] mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 pb-6 border-b border-white/10">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 pb-6 border-b border-[#050401]/15">
           <div>
-            <span className="font-mono text-xs text-[#9ca3af] block mb-1 tabular-nums">
+            <span className="font-mono text-xs text-[#303036] block mb-1 tabular-nums">
               {filteredRecords.length} of {LEDGER_DATA.length} shown
             </span>
-            <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#f0f2f5] tracking-tight">
+            <h2 className="font-heading font-semibold text-2xl sm:text-3xl text-[#050401] tracking-tight">
               Competitive records ledger
             </h2>
           </div>
@@ -171,27 +171,27 @@ export default function ArenaPage() {
             <label htmlFor="arena-search" className="sr-only">
               Search tournaments
             </label>
-            <Search className="w-4 h-4 text-[#6b7280] absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} aria-hidden="true" />
+            <Search className="w-4 h-4 text-[#303036] absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} aria-hidden="true" />
             <input
               id="arena-search"
               type="text"
               placeholder="Search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#131619] border border-white/12 focus:border-[#e05638] rounded-lg pl-9 pr-3 py-2 text-sm text-[#f0f2f5] placeholder-[#6b7280] outline-none transition-colors"
+              className="w-full bg-[#E0DDD4] border border-[#050401]/20 focus:border-[#FC5130] rounded-lg pl-9 pr-3 py-2 text-sm text-[#050401] placeholder-[#6b7280] outline-none transition-colors"
             />
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 py-5 border-b border-white/10">
+        <div className="flex flex-wrap gap-2 py-5 border-b border-[#050401]/15">
           {(["all", "hackathon", "robotics", "project"] as const).map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
               className={`px-3.5 py-1.5 font-sans text-xs font-medium rounded-lg transition-colors capitalize ${
                 activeCategory === cat
-                  ? "bg-[#e05638] text-[#f0f2f5]"
-                  : "bg-transparent text-[#9ca3af] hover:text-[#f0f2f5] border border-white/12"
+                  ? "bg-[#FC5130] text-[#EAE8E1]"
+                  : "bg-[#EAE8E1] text-[#303036] hover:text-[#050401] border border-[#050401]/20"
               }`}
             >
               {cat === "all" ? `All (${LEDGER_DATA.length})` : cat}
@@ -199,8 +199,8 @@ export default function ArenaPage() {
           ))}
         </div>
 
-        <div className="divide-y divide-white/8">
-          <div className="hidden md:grid grid-cols-12 py-3 font-sans text-xs text-[#6b7280]">
+        <div className="divide-y divide-[#050401]/15">
+          <div className="hidden md:grid grid-cols-12 py-3 font-sans text-xs text-[#303036]">
             <div className="col-span-2">Code</div>
             <div className="col-span-5">Tournament and venue</div>
             <div className="col-span-3">Category</div>
@@ -208,7 +208,7 @@ export default function ArenaPage() {
           </div>
 
           {filteredRecords.length === 0 ? (
-            <div className="py-12 text-center font-sans text-sm text-[#9ca3af]">
+            <div className="py-12 text-center font-sans text-sm text-[#303036]">
               No campaigns match your search.
             </div>
           ) : (
@@ -217,30 +217,30 @@ export default function ArenaPage() {
                 key={row.id}
                 className="grid grid-cols-1 md:grid-cols-12 py-4 items-baseline gap-1.5 md:gap-0 hover:bg-white/[0.02] transition-colors"
               >
-                <div className="col-span-2 font-mono text-xs text-[#6b7280] tabular-nums">
+                <div className="col-span-2 font-mono text-xs text-[#303036] tabular-nums">
                   {row.code}
                 </div>
                 <div className="col-span-5 pr-4">
-                  <span className="font-sans font-medium text-sm sm:text-base text-[#f0f2f5] block">
+                  <span className="font-sans font-medium text-sm sm:text-base text-[#050401] block">
                     {row.name}
                   </span>
-                  <span className="font-sans text-xs text-[#9ca3af]">
+                  <span className="font-sans text-xs text-[#303036]">
                     {row.venue} · {row.date}
                   </span>
                 </div>
-                <div className="col-span-3 font-sans text-xs text-[#9ca3af] pr-4">
+                <div className="col-span-3 font-sans text-xs text-[#303036] pr-4">
                   {row.categoryLabel}
                 </div>
                 <div className="col-span-2 md:text-right font-sans text-xs">
                   <span
                     className={`inline-flex items-center gap-1.5 ${
                       row.placementType === "first"
-                        ? "text-[#e05638] font-medium"
-                        : "text-[#f0f2f5]"
+                        ? "text-[#FC5130] font-medium"
+                        : "text-[#050401]"
                     }`}
                   >
                     {row.placementType === "first" && (
-                      <Trophy className="w-3.5 h-3.5 text-[#e05638]" strokeWidth={1.5} aria-hidden="true" />
+                      <Trophy className="w-3.5 h-3.5 text-[#FC5130]" strokeWidth={1.5} aria-hidden="true" />
                     )}
                     <span>{row.result}</span>
                   </span>

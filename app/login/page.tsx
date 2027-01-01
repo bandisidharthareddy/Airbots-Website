@@ -51,24 +51,24 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0d0e] text-[#f0f2f5] flex flex-col justify-between selection:bg-[#e05638] selection:text-white">
+    <div className="min-h-screen bg-[#EAE8E1] text-[#050401] flex flex-col justify-between selection:bg-[#FC5130] selection:text-white">
       <header className="w-full max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-[#9ca3af] hover:text-[#f0f2f5] text-sm font-sans transition-colors"
+          className="inline-flex items-center gap-2 text-[#303036] hover:text-[#050401] text-sm font-sans transition-colors"
         >
           <ArrowLeft className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
           <span>Back to AIRBOTS</span>
         </Link>
-        <div className="flex items-center gap-2 text-xs font-mono text-[#9ca3af]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" aria-hidden="true" />
+        <div className="flex items-center gap-2 text-xs font-mono text-[#303036]">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#FC5130]" aria-hidden="true" />
           <span>Room B-321 Portal</span>
         </div>
       </header>
 
       <main className="w-full max-w-sm mx-auto px-6 py-12 my-auto">
         <div className="mb-8">
-          <div className="w-12 h-12 rounded-full overflow-hidden mb-5 bg-[#131619] border border-white/10">
+          <div className="w-12 h-12 rounded-full overflow-hidden mb-5 bg-[#E0DDD4] border border-[#050401]/15">
             <Image
               src="/images/airbots-logo-circle.png"
               alt="AIRBOTS logo"
@@ -78,10 +78,10 @@ export default function LoginPage() {
               priority
             />
           </div>
-          <h1 className="font-heading font-semibold text-2xl sm:text-3xl text-[#f0f2f5] tracking-tight">
+          <h1 className="font-heading font-semibold text-2xl sm:text-3xl text-[#050401] tracking-tight">
             Members portal sign in
           </h1>
-          <p className="font-sans text-sm text-[#9ca3af] mt-2">
+          <p className="font-sans text-sm text-[#303036] mt-2">
             Use your assigned AIRBOTS operative ID and password
           </p>
         </div>
@@ -98,7 +98,7 @@ export default function LoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label htmlFor="login-username" className="font-sans text-xs font-medium text-[#f0f2f5] block mb-1.5">
+            <label htmlFor="login-username" className="font-sans text-xs font-medium text-[#050401] block mb-1.5">
               Username
             </label>
             <input
@@ -109,12 +109,12 @@ export default function LoginPage() {
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Operative ID"
-              className="w-full bg-[#131619] border border-white/12 focus:border-[#e05638] rounded-lg py-2.5 px-3.5 text-sm text-[#f0f2f5] placeholder-[#6b7280] outline-none transition-colors"
+              className="w-full bg-[#E0DDD4] border border-[#050401]/20 focus:border-[#FC5130] rounded-lg py-2.5 px-3.5 text-sm text-[#050401] placeholder-[#6b7280] outline-none transition-colors"
             />
           </div>
 
           <div>
-            <label htmlFor="login-password" className="font-sans text-xs font-medium text-[#f0f2f5] block mb-1.5">
+            <label htmlFor="login-password" className="font-sans text-xs font-medium text-[#050401] block mb-1.5">
               Password
             </label>
             <div className="relative">
@@ -126,13 +126,13 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full bg-[#131619] border border-white/12 focus:border-[#e05638] rounded-lg py-2.5 pl-3.5 pr-11 text-sm text-[#f0f2f5] placeholder-[#6b7280] outline-none transition-colors"
+                className="w-full bg-[#E0DDD4] border border-[#050401]/20 focus:border-[#FC5130] rounded-lg py-2.5 pl-3.5 pr-11 text-sm text-[#050401] placeholder-[#6b7280] outline-none transition-colors"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 aria-label={showPassword ? "Hide password" : "Show password"}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#9ca3af] hover:text-[#f0f2f5] transition-colors"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-[#303036] hover:text-[#050401] transition-colors"
               >
                 {showPassword ? (
                   <EyeOff className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
@@ -146,14 +146,14 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-lg bg-[#e05638] hover:bg-[#c9482c] disabled:opacity-60 disabled:cursor-not-allowed text-[#f0f2f5] font-sans text-sm font-medium transition-colors"
+            className="w-full py-2.5 px-4 rounded-lg bg-[#FC5130] hover:bg-[#e04224] disabled:opacity-60 disabled:cursor-not-allowed text-[#050401] font-sans text-sm font-medium transition-colors"
           >
             {loading ? "Signing in..." : "Sign in"}
           </button>
         </form>
       </main>
 
-      <footer className="w-full max-w-5xl mx-auto px-6 py-6 text-xs font-sans text-[#6b7280]">
+      <footer className="w-full max-w-5xl mx-auto px-6 py-6 text-xs font-sans text-[#303036]">
         AIRBOTS, Dept. of EIE, VNRVJIET
       </footer>
     </div>

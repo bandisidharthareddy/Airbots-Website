@@ -260,22 +260,22 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#0b0d0e] text-[#f0f2f5] relative overflow-x-hidden">
+    <main className="w-full min-h-screen bg-[#EAE8E1] text-[#050401] relative overflow-x-hidden">
       <Header />
 
       {/* Header */}
       <section className="pt-28 sm:pt-32 pb-10 px-5 sm:px-8 md:px-12 lg:px-16 max-w-[1440px] mx-auto">
-        <div className="pb-8 border-b border-white/10">
+        <div className="pb-8 border-b border-[#050401]/15">
           <div className="flex items-center gap-2 mb-3">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" aria-hidden="true" />
-            <span className="font-mono text-xs text-[#9ca3af] tabular-nums">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FC5130]" aria-hidden="true" />
+            <span className="font-mono text-xs text-[#303036] tabular-nums">
               Jan to Mar 2027 · {UPCOMING_COMPETITIONS.length} events
             </span>
           </div>
-          <h1 className="font-heading font-semibold text-4xl sm:text-6xl text-[#f0f2f5] tracking-tight">
+          <h1 className="font-heading font-semibold text-4xl sm:text-6xl text-[#050401] tracking-tight">
             Register for these
           </h1>
-          <p className="font-sans text-sm sm:text-base text-[#9ca3af] mt-3 max-w-2xl leading-relaxed">
+          <p className="font-sans text-sm sm:text-base text-[#303036] mt-3 max-w-2xl leading-relaxed">
             Scheduled national robotics competitions across India for January, February 8 to 28, and March 1 to 14, 2027. Events nearing deadline are pinned first in red.
           </p>
         </div>
@@ -298,8 +298,8 @@ export default function RegisterPage() {
                 onClick={() => setActiveMonth(tab.key)}
                 className={`px-3.5 py-1.5 font-sans text-xs font-medium rounded-lg transition-colors tabular-nums ${
                   activeMonth === tab.key
-                    ? "bg-[#e05638] text-[#f0f2f5]"
-                    : "bg-transparent text-[#9ca3af] hover:text-[#f0f2f5] border border-white/12"
+                    ? "bg-[#FC5130] text-[#EAE8E1]"
+                    : "bg-[#EAE8E1] text-[#303036] hover:text-[#050401] border border-[#050401]/20"
                 }`}
               >
                 {tab.label}
@@ -311,14 +311,14 @@ export default function RegisterPage() {
             <label htmlFor="register-search" className="sr-only">
               Search competitions
             </label>
-            <Search className="w-4 h-4 text-[#6b7280] absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} aria-hidden="true" />
+            <Search className="w-4 h-4 text-[#303036] absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={1.5} aria-hidden="true" />
             <input
               id="register-search"
               type="text"
               placeholder="Search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#131619] border border-white/12 focus:border-[#e05638] rounded-lg pl-9 pr-3 py-2 text-sm text-[#f0f2f5] placeholder-[#6b7280] outline-none transition-colors"
+              className="w-full bg-[#E0DDD4] border border-[#050401]/20 focus:border-[#FC5130] rounded-lg pl-9 pr-3 py-2 text-sm text-[#050401] placeholder-[#6b7280] outline-none transition-colors"
             />
           </div>
         </div>
@@ -327,11 +327,11 @@ export default function RegisterPage() {
       {/* Open-canvas hairline rows (red top accent for urgent deadlines) */}
       <section className="px-5 sm:px-8 md:px-12 lg:px-16 pb-24 max-w-[1440px] mx-auto">
         {filtered.length === 0 ? (
-          <div className="py-12 border-t border-white/10 text-center font-sans text-sm text-[#9ca3af]">
+          <div className="py-12 border-t border-[#050401]/15 text-center font-sans text-sm text-[#303036]">
             No competitions match your search.
           </div>
         ) : (
-          <div className="divide-y divide-white/10 border-t border-b border-white/10">
+          <div className="divide-y divide-[#050401]/15 border-t border-b border-[#050401]/15">
             {filtered.map((comp) => (
               <div
                 key={comp.id}
@@ -341,7 +341,7 @@ export default function RegisterPage() {
               >
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-3 mb-2 flex-wrap">
-                    <span className="font-mono text-xs text-[#6b7280] tabular-nums">
+                    <span className="font-mono text-xs text-[#303036] tabular-nums">
                       {comp.code} · {comp.monthLabel}
                     </span>
                     {comp.urgent && (
@@ -351,23 +351,23 @@ export default function RegisterPage() {
                     )}
                   </div>
 
-                  <h2 className="font-heading font-semibold text-xl sm:text-2xl text-[#f0f2f5] tracking-tight mb-2">
+                  <h2 className="font-heading font-semibold text-xl sm:text-2xl text-[#050401] tracking-tight mb-2">
                     {comp.name}
                   </h2>
 
-                  <div className="flex flex-wrap gap-x-6 gap-y-1.5 font-sans text-xs sm:text-sm text-[#9ca3af] mb-3">
+                  <div className="flex flex-wrap gap-x-6 gap-y-1.5 font-sans text-xs sm:text-sm text-[#303036] mb-3">
                     <span className="inline-flex items-center gap-1.5">
-                      <MapPin className="w-3.5 h-3.5 text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />
+                      <MapPin className="w-3.5 h-3.5 text-[#303036]" strokeWidth={1.5} aria-hidden="true" />
                       {comp.organizer}
                     </span>
                     <span className="inline-flex items-center gap-1.5 tabular-nums">
-                      <Calendar className="w-3.5 h-3.5 text-[#6b7280]" strokeWidth={1.5} aria-hidden="true" />
+                      <Calendar className="w-3.5 h-3.5 text-[#303036]" strokeWidth={1.5} aria-hidden="true" />
                       {comp.date}
                     </span>
                     {comp.deadline && (
                       <span
                         className={`inline-flex items-center gap-1.5 tabular-nums ${
-                          comp.urgent ? "text-[#ef4444] font-medium" : "text-[#e05638]"
+                          comp.urgent ? "text-[#ef4444] font-medium" : "text-[#FC5130]"
                         }`}
                       >
                         <Clock className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
@@ -376,7 +376,7 @@ export default function RegisterPage() {
                     )}
                   </div>
 
-                  <p className="font-sans text-xs text-[#6b7280] leading-relaxed">
+                  <p className="font-sans text-xs text-[#303036] leading-relaxed">
                     {comp.tracks.join(" · ")}
                   </p>
                 </div>
@@ -388,8 +388,8 @@ export default function RegisterPage() {
                     rel="noopener noreferrer"
                     className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-sans text-xs font-medium transition-colors ${
                       comp.urgent
-                        ? "bg-[#ef4444] hover:bg-[#dc2626] text-white"
-                        : "bg-[#e05638] hover:bg-[#c9482c] text-[#f0f2f5]"
+                        ? "bg-[#ef4444] hover:bg-[#dc2626] text-[#050401]"
+                        : "bg-[#FC5130] hover:bg-[#e04224] text-[#EAE8E1]"
                     }`}
                   >
                     Register on {comp.platform}

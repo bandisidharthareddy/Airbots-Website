@@ -17,7 +17,7 @@ import { ChevronLeft, ChevronRight, ArrowUpRight, Pause, Play } from "lucide-rea
 /* Exact 5-color palette:
  * Bright Sky:  #30BCED
  * Graphite:    #303036
- * Ghost White: #FFFAFF
+ * Ghost White: #EAE8E1
  * Tomato:      #FC5130
  * Black:       #050401
  */
@@ -317,11 +317,11 @@ export default function HeroSlideshow() {
                   <span className="tabular-nums">{current.spec}</span>
                 </div>
 
-                <h1 className="font-heading font-bold text-4xl sm:text-6xl md:text-[80px] text-[#FFFAFF] tracking-[-0.04em] leading-[0.95] mb-5">
+                <h1 className="font-heading font-bold text-4xl sm:text-6xl md:text-[80px] text-[#EAE8E1] tracking-[-0.04em] leading-[0.95] mb-5">
                   {current.title}
                 </h1>
 
-                <p className="font-sans text-sm sm:text-base text-[#FFFAFF]/85 leading-relaxed max-w-xl mb-8">
+                <p className="font-sans text-sm sm:text-base text-[#EAE8E1]/85 leading-relaxed max-w-xl mb-8">
                   {current.subtitle}
                 </p>
               </motion.div>
@@ -332,7 +332,7 @@ export default function HeroSlideshow() {
               <MagneticButton>
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-none bg-[#FC5130] hover:bg-[#ff6648] text-[#FFFAFF] font-mono text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-none bg-[#FC5130] hover:bg-[#ff6648] text-[#EAE8E1] font-mono text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                 >
                   <span>2027 Competitions</span>
                   <motion.span
@@ -348,7 +348,7 @@ export default function HeroSlideshow() {
               <MagneticButton>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-[#FFFAFF] hover:bg-[#30BCED] text-[#050401] font-mono text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-[#EAE8E1] hover:bg-[#30BCED] text-[#050401] font-mono text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                 >
                   About the club
                 </Link>
@@ -357,7 +357,7 @@ export default function HeroSlideshow() {
           </div>
 
           {/* Effect 9: Gliding layoutId Slide Progress Datum Bar */}
-          <div className="mt-10 pt-5 border-t border-[#FFFAFF]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="mt-10 pt-5 border-t border-[#EAE8E1]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="flex items-center gap-1.5">
                 {SLIDES.map((slide, i) => (
@@ -367,7 +367,7 @@ export default function HeroSlideshow() {
                     aria-label={`Show slide ${i + 1}`}
                     className="relative h-5 w-12 flex items-center"
                   >
-                    <span className="w-full h-[3px] bg-[#FFFAFF]/25 block" />
+                    <span className="w-full h-[3px] bg-[#EAE8E1]/25 block" />
                     {i === index && (
                       <motion.span
                         layoutId="hero-slide-active"
@@ -378,23 +378,23 @@ export default function HeroSlideshow() {
                   </button>
                 ))}
               </div>
-              <span className="font-mono text-xs font-semibold text-[#FFFAFF] tabular-nums">
-                0{index + 1} <span className="text-[#FFFAFF]/45">/</span> 0{SLIDES.length}
+              <span className="font-mono text-xs font-semibold text-[#EAE8E1] tabular-nums">
+                0{index + 1} <span className="text-[#EAE8E1]/45">/</span> 0{SLIDES.length}
               </span>
             </div>
 
             <div className="flex items-center justify-between sm:justify-end gap-5">
-              <span className="hidden md:inline font-mono text-[11px] tracking-[0.1em] text-[#FFFAFF]/80 tabular-nums">
+              <span className="hidden md:inline font-mono text-[11px] tracking-[0.1em] text-[#EAE8E1]/80 tabular-nums">
                 17.5385° N, 78.3860° E · <CountUp to={400} suffix="HZ" /> PID
               </span>
 
-              <div className="flex items-center border-2 border-[#FFFAFF]/35 divide-x-2 divide-[#FFFAFF]/35">
+              <div className="flex items-center border-2 border-[#EAE8E1]/35 divide-x-2 divide-[#EAE8E1]/35">
                 <motion.button
                   whileTap={{ scale: 0.92 }}
                   transition={SWITCH_SPRING}
                   onClick={() => setPaused((p) => !p)}
                   aria-label={paused ? "Resume slideshow" : "Pause slideshow"}
-                  className="w-10 h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#FFFAFF] flex items-center justify-center transition-colors bg-[#050401]/80"
+                  className="w-10 h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#EAE8E1] flex items-center justify-center transition-colors bg-[#050401]/80"
                 >
                   {paused ? (
                     <Play className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
@@ -407,7 +407,7 @@ export default function HeroSlideshow() {
                   transition={SWITCH_SPRING}
                   onClick={prev}
                   aria-label="Previous slide"
-                  className="w-10 h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#FFFAFF] flex items-center justify-center transition-colors bg-[#050401]/80"
+                  className="w-10 h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#EAE8E1] flex items-center justify-center transition-colors bg-[#050401]/80"
                 >
                   <ChevronLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                 </motion.button>
@@ -416,7 +416,7 @@ export default function HeroSlideshow() {
                   transition={SWITCH_SPRING}
                   onClick={next}
                   aria-label="Next slide"
-                  className="w-10 h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#FFFAFF] flex items-center justify-center transition-colors bg-[#050401]/80"
+                  className="w-10 h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#EAE8E1] flex items-center justify-center transition-colors bg-[#050401]/80"
                 >
                   <ChevronRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                 </motion.button>
@@ -429,7 +429,7 @@ export default function HeroSlideshow() {
       {/* =====================================================================
           EFFECT 10: CONTINUOUS BRUTALIST TELEMETRY TICKER RIBBON
           ===================================================================== */}
-      <div className="w-full overflow-hidden bg-[#050401] text-[#FFFAFF] border-b-2 border-[#050401] py-3">
+      <div className="w-full overflow-hidden bg-[#050401] text-[#EAE8E1] border-b-2 border-[#050401] py-3">
         <div className="animate-marquee flex items-center gap-10 whitespace-nowrap font-mono text-[11px] font-semibold tracking-[0.2em] uppercase">
           {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
             <span key={i} className="inline-flex items-center gap-10">
@@ -493,11 +493,11 @@ export default function HeroSlideshow() {
               {hoveredCard === "register" && <SharedReticle />}
               <Link
                 href="/register"
-                className="group relative h-full flex flex-col justify-between p-7 sm:p-10 bg-[#FFFAFF] hover:bg-[#fff4f2] transition-colors"
+                className="group relative h-full flex flex-col justify-between p-7 sm:p-10 bg-[#EAE8E1] hover:bg-[#e4dcd8] transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
-                    <span className="font-mono text-xs font-bold text-[#FFFAFF] bg-[#FC5130] px-2.5 py-1 tracking-[0.12em] uppercase tabular-nums">
+                    <span className="font-mono text-xs font-bold text-[#EAE8E1] bg-[#FC5130] px-2.5 py-1 tracking-[0.12em] uppercase tabular-nums">
                       01 · JAN–MAR 2027 · <CountUp to={16} /> EVENTS
                     </span>
                     <ArrowUpRight
@@ -535,7 +535,7 @@ export default function HeroSlideshow() {
               {hoveredCard === "arsenal" && <SharedReticle />}
               <Link
                 href="/arsenal"
-                className="group relative h-full flex flex-col justify-between p-7 sm:p-10 bg-[#303036] hover:bg-[#050401] text-[#FFFAFF] transition-colors"
+                className="group relative h-full flex flex-col justify-between p-7 sm:p-10 bg-[#303036] hover:bg-[#050401] text-[#EAE8E1] transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
@@ -549,17 +549,17 @@ export default function HeroSlideshow() {
                     />
                   </div>
 
-                  <h3 className="font-heading font-bold text-3xl text-[#FFFAFF] tracking-[-0.03em] mb-3">
+                  <h3 className="font-heading font-bold text-3xl text-[#EAE8E1] tracking-[-0.03em] mb-3">
                     Robots &amp; Arsenal
                   </h3>
-                  <p className="font-sans text-sm text-[#FFFAFF]/75 leading-relaxed">
+                  <p className="font-sans text-sm text-[#EAE8E1]/75 leading-relaxed">
                     Blueprints, CAD schematics, and specifications for our active competition platforms.
                   </p>
                 </div>
 
-                <div className="pt-6 mt-8 border-t border-[#FFFAFF]/20 grid grid-cols-2 gap-4 font-mono text-xs tabular-nums">
+                <div className="pt-6 mt-8 border-t border-[#EAE8E1]/20 grid grid-cols-2 gap-4 font-mono text-xs tabular-nums">
                   <div>
-                    <span className="text-[#FFFAFF]/55 block text-[10px] uppercase tracking-wider mb-1">
+                    <span className="text-[#EAE8E1]/55 block text-[10px] uppercase tracking-wider mb-1">
                       Control loop
                     </span>
                     <span className="text-[#30BCED] font-bold">
@@ -567,10 +567,10 @@ export default function HeroSlideshow() {
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#FFFAFF]/55 block text-[10px] uppercase tracking-wider mb-1">
+                    <span className="text-[#EAE8E1]/55 block text-[10px] uppercase tracking-wider mb-1">
                       Platforms
                     </span>
-                    <span className="text-[#FFFAFF] font-bold">4 ACTIVE</span>
+                    <span className="text-[#EAE8E1] font-bold">4 ACTIVE</span>
                   </div>
                 </div>
               </Link>
@@ -611,7 +611,7 @@ export default function HeroSlideshow() {
               {hoveredCard === "arena" && <SharedReticle />}
               <Link
                 href="/arena"
-                className="group relative h-full flex flex-col justify-between p-7 sm:p-8 bg-[#FFFAFF] hover:bg-[#f2f2f4] text-[#050401] transition-colors"
+                className="group relative h-full flex flex-col justify-between p-7 sm:p-8 bg-[#EAE8E1] hover:bg-[#e0ded6] text-[#050401] transition-colors"
               >
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <span className="font-mono text-xs font-bold text-[#303036] tracking-[0.12em] uppercase tabular-nums">

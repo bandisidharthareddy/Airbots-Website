@@ -9,7 +9,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function AboutPage() {
   return (
-    <main className="w-full min-h-screen bg-transparent text-[#fff0c6] font-mono relative overflow-x-hidden">
+    <main className="w-full min-h-screen bg-[#EAE8E1] text-[#303036] font-mono relative overflow-x-hidden">
       <Header />
 
       {/* Dedicated About Header */}
@@ -17,22 +17,22 @@ export default function AboutPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#8bd7d2]/20">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#e05638]" />
+              <span className="w-2 h-2 rounded-full bg-[#FC5130]" />
               <span className="font-mono text-[10px] sm:text-xs tracking-[0.25em] text-[#8bd7d2] uppercase font-bold">
                 ABOUT THE CLUB // DEPT. OF EIE, VNRVJIET
               </span>
             </div>
-            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-7xl text-white tracking-tight">
+            <h1 className="font-heading font-black text-4xl sm:text-6xl md:text-7xl text-[#050401] tracking-tight">
               About AIRBOTS
             </h1>
-            <p className="font-mono text-xs sm:text-sm text-[#fff0c6]/75 mt-3 max-w-2xl leading-relaxed">
+            <p className="font-mono text-xs sm:text-sm text-[#303036]/75 mt-3 max-w-2xl leading-relaxed">
               The official competitive robotics division of the Department of Electronics &amp; Instrumentation Engineering at VNR Vignana Jyothi Institute of Engineering and Technology.
             </p>
           </div>
 
           <Link
             href="/cadre-intake"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#ff8d51] hover:bg-[#ffa06d] text-[#0c1618] font-mono text-xs font-bold uppercase tracking-wider transition-colors w-fit"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FC5130] hover:bg-[#ffa06d] text-[#0c1618] font-mono text-xs font-bold uppercase tracking-wider transition-colors w-fit"
           >
             Cadre Intake <ArrowRight className="w-4 h-4" />
           </Link>

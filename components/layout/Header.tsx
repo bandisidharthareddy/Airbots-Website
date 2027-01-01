@@ -222,7 +222,7 @@ export default function Header() {
               damping: 26,
               mass: 0.8,
             }}
-            className={`fixed z-50 select-none overflow-hidden airbots-glass-dock border border-[#2c3238] shadow-[0_16px_40px_rgba(0,0,0,0.65)] ${
+            className={`fixed z-50 select-none overflow-hidden airbots-glass-dock border border-[#050401]/25 shadow-[0_16px_40px_rgba(0,0,0,0.65)] ${
               isHudVisible ? "opacity-100" : "opacity-0 pointer-events-none"
             }`}
           >
@@ -233,7 +233,7 @@ export default function Header() {
               }`}
             >
               <Link href="/" className="group flex items-center gap-2 pr-1 flex-shrink-0" aria-label="AIRBOTS Home">
-                <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center bg-[#131619] border border-[#22262a] group-hover:border-[#e05638] transition-colors flex-shrink-0">
+                <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center bg-[#E0DDD4] border border-[#050401]/20 group-hover:border-[#FC5130] transition-colors flex-shrink-0">
                   <Image
                     src="/images/airbots-logo-circle.png"
                     alt="AIRBOTS Logo"
@@ -243,7 +243,7 @@ export default function Header() {
                     priority
                   />
                 </div>
-                <span className="font-heading font-black text-sm text-[#f0f2f5] tracking-tight leading-none">
+                <span className="font-heading font-black text-sm text-[#050401] tracking-tight leading-none">
                   AIRBOTS
                 </span>
               </Link>
@@ -259,11 +259,11 @@ export default function Header() {
                       href={item.href}
                       className={`font-mono text-[10px] tracking-[0.14em] uppercase transition-all rounded-full px-3 py-1.5 flex items-center gap-1.5 ${
                         active
-                          ? "text-[#f0f2f5] bg-white/[0.08] border border-[#3b424a] font-semibold"
-                          : "text-[#9ca3af] hover:text-[#f0f2f5] hover:bg-white/[0.04] border border-transparent"
+                          ? "text-[#050401] bg-[#050401]/10 border border-[#050401]/40 font-semibold"
+                          : "text-[#303036] hover:text-[#050401] hover:bg-[#050401]/5 border border-transparent"
                       }`}
                     >
-                      {active && <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" />}
+                      {active && <span className="w-1.5 h-1.5 rounded-full bg-[#FC5130]" />}
                       <span>{item.label}</span>
                     </Link>
                   );
@@ -273,8 +273,8 @@ export default function Header() {
                   onClick={() => setExploreOpen((prev) => !prev)}
                   className={`font-mono text-[10px] tracking-[0.14em] uppercase transition-all rounded-full px-3 py-1.5 flex items-center gap-1 ${
                     exploreOpen
-                      ? "text-white bg-[#e05638]/20 border border-[#e05638]/60 font-semibold"
-                      : "text-[#9ca3af] hover:text-[#f0f2f5] hover:bg-white/[0.04] border border-transparent"
+                      ? "text-[#050401] bg-[#FC5130]/20 border border-[#FC5130]/60 font-semibold"
+                      : "text-[#303036] hover:text-[#050401] hover:bg-[#050401]/5 border border-transparent"
                   }`}
                   aria-expanded={exploreOpen}
                   aria-label="Open descriptive navigation menu"
@@ -294,13 +294,13 @@ export default function Header() {
               >
                 <Link
                   href="/portal"
-                  className="font-mono text-[10px] font-semibold tracking-wider transition-colors rounded-full px-3.5 py-1.5 bg-[#131619] hover:bg-[#181c20] text-[#f0f2f5] border border-[#2c3238] hover:border-[#e05638] flex items-center"
+                  className="font-mono text-[10px] font-semibold tracking-wider transition-colors rounded-full px-3.5 py-1.5 bg-[#E0DDD4] hover:bg-[#D7D4CA] text-[#050401] border border-[#050401]/25 hover:border-[#FC5130] flex items-center"
                 >
                   <span>PORTAL</span>
                   <motion.span
                     variants={{ hover: { x: 4 } }}
                     transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                    className="ml-1 text-[#e05638] inline-block"
+                    className="ml-1 text-[#FC5130] inline-block"
                   >
                     →
                   </motion.span>
@@ -315,7 +315,7 @@ export default function Header() {
               }`}
             >
               <Link href="/" className="group flex flex-col items-center gap-1 py-1 w-full text-center">
-                <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center bg-[#131619] border border-[#22262a] group-hover:border-[#e05638] transition-colors">
+                <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center bg-[#E0DDD4] border border-[#050401]/20 group-hover:border-[#FC5130] transition-colors">
                   <Image
                     src="/images/airbots-logo-circle.png"
                     alt="AIRBOTS Logo"
@@ -324,7 +324,7 @@ export default function Header() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <span className="font-heading font-black text-[10px] text-[#f0f2f5] tracking-wider leading-none">
+                <span className="font-heading font-black text-[10px] text-[#050401] tracking-wider leading-none">
                   AIRBOTS
                 </span>
               </Link>
@@ -340,12 +340,12 @@ export default function Header() {
                       href={item.href}
                       className={`font-mono text-[9px] tracking-[0.12em] uppercase transition-all rounded-md px-2 py-1.5 w-full flex items-center justify-between ${
                         active
-                          ? "text-[#f0f2f5] bg-white/[0.08] border border-[#3b424a] font-semibold"
-                          : "text-[#9ca3af] hover:text-[#f0f2f5] hover:bg-white/[0.04] border border-transparent"
+                          ? "text-[#050401] bg-[#050401]/10 border border-[#050401]/40 font-semibold"
+                          : "text-[#303036] hover:text-[#050401] hover:bg-[#050401]/5 border border-transparent"
                       }`}
                     >
                       <span>{item.label}</span>
-                      {active && <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" />}
+                      {active && <span className="w-1.5 h-1.5 rounded-full bg-[#FC5130]" />}
                     </Link>
                   );
                 })}
@@ -354,8 +354,8 @@ export default function Header() {
                   onClick={() => setExploreOpen((prev) => !prev)}
                   className={`font-mono text-[9px] tracking-[0.12em] uppercase transition-all rounded-md px-2 py-1.5 w-full flex items-center justify-between ${
                     exploreOpen
-                      ? "text-white bg-[#e05638]/20 border border-[#e05638]/60 font-semibold"
-                      : "text-[#9ca3af] hover:text-[#f0f2f5] hover:bg-white/[0.04] border border-transparent"
+                      ? "text-[#050401] bg-[#FC5130]/20 border border-[#FC5130]/60 font-semibold"
+                      : "text-[#303036] hover:text-[#050401] hover:bg-[#050401]/5 border border-transparent"
                   }`}
                 >
                   <span>MENU</span>
@@ -367,10 +367,10 @@ export default function Header() {
 
               <Link
                 href="/portal"
-                className="w-full py-1.5 px-1.5 bg-[#131619] hover:bg-[#181c20] text-[#f0f2f5] border border-[#2c3238] hover:border-[#e05638] font-mono text-[9px] font-semibold tracking-wider rounded-md text-center flex items-center justify-center gap-1"
+                className="w-full py-1.5 px-1.5 bg-[#E0DDD4] hover:bg-[#D7D4CA] text-[#050401] border border-[#050401]/25 hover:border-[#FC5130] font-mono text-[9px] font-semibold tracking-wider rounded-md text-center flex items-center justify-center gap-1"
               >
                 <span>PORTAL</span>
-                <span className="text-[#e05638]">→</span>
+                <span className="text-[#FC5130]">→</span>
               </Link>
             </div>
           </motion.header>
@@ -396,24 +396,24 @@ export default function Header() {
               animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               exit={{ opacity: 0, y: isRail ? 0 : -12, x: isRail ? -16 : 0, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className={`fixed z-50 rounded-2xl airbots-glass-panel border border-[#2c3238] shadow-[0_24px_64px_rgba(0,0,0,0.85)] p-6 w-[760px] max-w-[calc(100vw-200px)] ${
+              className={`fixed z-50 rounded-2xl airbots-glass-panel border border-[#050401]/25 shadow-[0_24px_64px_rgba(0,0,0,0.85)] p-6 w-[760px] max-w-[calc(100vw-200px)] ${
                 isRail
                   ? "top-1/2 -translate-y-1/2 left-[176px]"
                   : "top-[84px] left-1/2 -translate-x-1/2"
               }`}
             >
-              <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+              <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#050401]/15">
                 <div>
                   <span className="font-mono text-[10px] tracking-[0.25em] text-[#8bd7d2] uppercase font-bold block">
                     NAVIGATION DIRECTORY
                   </span>
-                  <h3 className="font-heading font-bold text-lg text-white">
+                  <h3 className="font-heading font-bold text-lg text-[#050401]">
                     Explore AIRBOTS
                   </h3>
                 </div>
                 <button
                   onClick={() => setExploreOpen(false)}
-                  className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#050401]/5 hover:bg-white/10 border border-[#050401]/15 text-[#050401] flex items-center justify-center transition-colors"
                   aria-label="Close menu"
                 >
                   <X className="w-4 h-4" />
@@ -423,7 +423,7 @@ export default function Header() {
               <div className="grid grid-cols-3 gap-5">
                 {MENU_GROUPS.map((group) => (
                   <div key={group.title} className="flex flex-col gap-2.5">
-                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#e05638] font-bold">
+                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#FC5130] font-bold">
                       {group.title}
                     </span>
                     {group.items.map((item) => {
@@ -435,22 +435,22 @@ export default function Header() {
                           onClick={() => setExploreOpen(false)}
                           className={`group p-3 rounded-xl border transition-all ${
                             active
-                              ? "bg-white/[0.08] border-[#e05638]/50"
-                              : "bg-black/30 border-white/10 hover:border-[#8bd7d2]/50 hover:bg-white/[0.05]"
+                              ? "bg-[#050401]/10 border-[#FC5130]/50"
+                              : "bg-[#E0DDD4] border-[#050401]/15 hover:border-[#8bd7d2]/50 hover:bg-[#050401]/10"
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 mb-1">
-                            <span className="font-heading font-bold text-sm text-white group-hover:text-[#ff8d51] transition-colors flex items-center gap-1.5">
+                            <span className="font-heading font-bold text-sm text-[#050401] group-hover:text-[#FC5130] transition-colors flex items-center gap-1.5">
                               {item.label}
                               {item.badge && (
-                                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#e05638]/20 text-[#ff8d51] border border-[#e05638]/40">
+                                <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#FC5130]/20 text-[#FC5130] border border-[#FC5130]/40">
                                   {item.badge}
                                 </span>
                               )}
                             </span>
-                            <ArrowUpRight className="w-3.5 h-3.5 text-white/40 group-hover:text-[#ff8d51] transition-colors flex-shrink-0" />
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#303036]/65 group-hover:text-[#FC5130] transition-colors flex-shrink-0" />
                           </div>
-                          <p className="font-mono text-[10px] text-[#fff0c6]/65 leading-relaxed">
+                          <p className="font-mono text-[10px] text-[#303036]/65 leading-relaxed">
                             {item.description}
                           </p>
                         </Link>
@@ -476,9 +476,9 @@ export default function Header() {
             isHudVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
           }`}
         >
-          <div className="w-full max-w-md mx-auto flex items-center justify-between px-3.5 py-2 rounded-full airbots-glass-dock border border-[#22262a] shadow-[0_8px_32px_rgba(0,0,0,0.65)]">
+          <div className="w-full max-w-md mx-auto flex items-center justify-between px-3.5 py-2 rounded-full airbots-glass-dock border border-[#050401]/20 shadow-[0_8px_32px_rgba(0,0,0,0.65)]">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center bg-[#131619] border border-[#22262a]">
+              <div className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center bg-[#E0DDD4] border border-[#050401]/20">
                 <Image
                   src="/images/airbots-logo-circle.png"
                   alt="AIRBOTS Logo"
@@ -487,18 +487,18 @@ export default function Header() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <span className="font-heading font-black text-base text-[#f0f2f5] tracking-tight">
+              <span className="font-heading font-black text-base text-[#050401] tracking-tight">
                 AIRBOTS
               </span>
             </Link>
 
-            <span className="font-mono text-[10px] text-[#e05638] tracking-widest uppercase font-semibold">
+            <span className="font-mono text-[10px] text-[#FC5130] tracking-widest uppercase font-semibold">
               {activeLabel}
             </span>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex items-center justify-center w-8 h-8 rounded-full bg-[#131619] border border-[#22262a] text-[#f0f2f5] hover:border-[#e05638] transition-colors"
+              className="flex items-center justify-center w-8 h-8 rounded-full bg-[#E0DDD4] border border-[#050401]/20 text-[#050401] hover:border-[#FC5130] transition-colors"
               aria-label="Toggle navigation drawer"
             >
               <span className="text-sm font-mono">{mobileMenuOpen ? "✕" : "☰"}</span>
@@ -512,24 +512,24 @@ export default function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
-                className="mt-2 w-full max-w-md mx-auto max-h-[80vh] overflow-y-auto rounded-2xl airbots-glass-panel border border-[#2c3238] p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col gap-4"
+                className="mt-2 w-full max-w-md mx-auto max-h-[80vh] overflow-y-auto rounded-2xl airbots-glass-panel border border-[#050401]/25 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col gap-4"
               >
                 <Link
                   href="/"
                   onClick={() => setMobileMenuOpen(false)}
                   className={`font-mono text-xs tracking-wider uppercase py-2 px-3 rounded-lg flex items-center justify-between ${
                     isRouteActive("/")
-                      ? "bg-white/[0.08] text-white font-semibold border border-[#3b424a]"
-                      : "text-[#9ca3af] hover:text-white"
+                      ? "bg-[#050401]/10 text-[#050401] font-semibold border border-[#050401]/40"
+                      : "text-[#303036] hover:text-[#050401]"
                   }`}
                 >
                   <span>HOME</span>
-                  {isRouteActive("/") && <span className="w-2 h-2 rounded-full bg-[#e05638]" />}
+                  {isRouteActive("/") && <span className="w-2 h-2 rounded-full bg-[#FC5130]" />}
                 </Link>
 
                 {MENU_GROUPS.map((group) => (
                   <div key={group.title} className="flex flex-col gap-1.5">
-                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#e05638] font-bold px-2">
+                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#FC5130] font-bold px-2">
                       {group.title}
                     </span>
                     {group.items.map((item) => {
@@ -541,21 +541,21 @@ export default function Header() {
                           onClick={() => setMobileMenuOpen(false)}
                           className={`p-2.5 rounded-lg border transition-colors ${
                             active
-                              ? "bg-white/[0.08] border-[#e05638]/50"
-                              : "bg-black/25 border-white/10"
+                              ? "bg-[#050401]/10 border-[#FC5130]/50"
+                              : "bg-[#E0DDD4] border-[#050401]/15"
                           }`}
                         >
                           <div className="flex items-center justify-between">
-                            <span className="font-heading font-bold text-sm text-white">
+                            <span className="font-heading font-bold text-sm text-[#050401]">
                               {item.label}
                             </span>
                             {item.badge && (
-                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#e05638]/20 text-[#ff8d51]">
+                              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#FC5130]/20 text-[#FC5130]">
                                 {item.badge}
                               </span>
                             )}
                           </div>
-                          <p className="font-mono text-[10px] text-[#fff0c6]/60 mt-0.5">
+                          <p className="font-mono text-[10px] text-[#303036]/60 mt-0.5">
                             {item.description}
                           </p>
                         </Link>
@@ -564,11 +564,11 @@ export default function Header() {
                   </div>
                 ))}
 
-                <div className="border-t border-[#22262a] pt-2">
+                <div className="border-t border-[#050401]/20 pt-2">
                   <Link
                     href="/portal"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="font-mono text-xs font-semibold tracking-wider text-center py-2.5 bg-[#e05638] hover:bg-[#ff6432] text-white rounded-lg transition-colors flex items-center justify-center gap-1.5"
+                    className="font-mono text-xs font-semibold tracking-wider text-center py-2.5 bg-[#FC5130] hover:bg-[#e04224] text-[#EAE8E1] rounded-lg transition-colors flex items-center justify-center gap-1.5"
                   >
                     <span>MEMBER ACCESS PORTAL</span>
                     <span>→</span>
