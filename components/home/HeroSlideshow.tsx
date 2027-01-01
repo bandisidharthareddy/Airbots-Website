@@ -21,31 +21,31 @@ interface Slide {
 const SLIDES: Slide[] = [
   {
     src: "/assets/combat_robot.jpg",
-    tag: "Combat robotics · Heavyweight",
-    spec: "60 kg class · Hardox 500",
+    tag: "COMBAT ROBOTICS / HEAVYWEIGHT",
+    spec: "60 KG CLASS · HARDOX 500",
     title: "Built to dominate the arena",
-    subtitle: "High-impact combat chassis engineered in Room B-321 for national collegiate tournaments across India.",
+    subtitle: "High-impact combat chassis machined in Room B-321 for national collegiate tournaments across India.",
   },
   {
     src: "/assets/aerospace_drone.jpg",
-    tag: "Aero & UAV division",
-    spec: "Autonomous flight · Rescue payload",
+    tag: "AERO & UAV DIVISION",
+    spec: "AUTONOMOUS FLIGHT · PAYLOAD",
     title: "Autonomous flight and rescue",
     subtitle: "Fixed-wing trainers, multirotors, and custom flight controllers tested at VNRVJIET.",
   },
   {
     src: "/assets/lfr_tracker.jpg",
-    tag: "Autonomous systems · LFR",
-    spec: "400Hz PID · QTR-8RC array",
+    tag: "AUTONOMOUS SYSTEMS / LFR",
+    spec: "400HZ PID · QTR-8RC ARRAY",
     title: "Precision speed and control",
     subtitle: "High-frequency optical line followers and maze solvers running bare-metal PID loops.",
   },
   {
     src: "/assets/research_chassis.jpg",
-    tag: "Hardware R&D · Lab B-321",
-    spec: "CNC · 3D print · Custom PCB",
+    tag: "HARDWARE R&D / LAB B-321",
+    spec: "CNC · 3D PRINT · CUSTOM PCB",
     title: "From CAD to competition",
-    subtitle: "Custom PCBs, embedded firmware, and machined robotics chassis built in-house by students.",
+    subtitle: "Custom PCBs, embedded firmware, and machined robotics chassis fabricated in-house.",
   },
 ];
 
@@ -74,9 +74,9 @@ const CARD_ITEM = {
 };
 
 const URGENT_EVENTS = [
-  { name: "Kshitij 2027 (IIT Kharagpur)", deadline: "Dec 31, 2026" },
-  { name: "Techkriti 2027 (IIT Kanpur)", deadline: "Jan 3, 2027" },
-  { name: "Robotica 2027 (VIT Chennai)", deadline: "Jan 10, 2027" },
+  { name: "Kshitij 2027 (IIT Kharagpur)", deadline: "DEC 31, 2026" },
+  { name: "Techkriti 2027 (IIT Kanpur)", deadline: "JAN 03, 2027" },
+  { name: "Robotica 2027 (VIT Chennai)", deadline: "JAN 10, 2027" },
 ];
 
 function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
@@ -108,12 +108,12 @@ function SharedReticle() {
       layoutId="division-hover-reticle"
       transition={SWITCH_SPRING}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-20 border border-[#C85A32]"
+      className="pointer-events-none absolute inset-0 z-20 border-2 border-[#E84A1A]"
     >
-      <span className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-[#C85A32]" />
-      <span className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-[#C85A32]" />
-      <span className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-[#C85A32]" />
-      <span className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-[#C85A32]" />
+      <span className="absolute -top-0.5 -left-0.5 w-3.5 h-3.5 border-t-2 border-l-2 border-[#F0EEE9]" />
+      <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 border-t-2 border-r-2 border-[#F0EEE9]" />
+      <span className="absolute -bottom-0.5 -left-0.5 w-3.5 h-3.5 border-b-2 border-l-2 border-[#F0EEE9]" />
+      <span className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 border-b-2 border-r-2 border-[#F0EEE9]" />
     </motion.span>
   );
 }
@@ -140,11 +140,11 @@ export default function HeroSlideshow() {
   const current = SLIDES[index];
 
   return (
-    <div id="hero-scene" className="w-full relative z-10 bg-[#14110F] text-[#F2EAE0]">
+    <div id="hero-scene" className="w-full relative z-10 concrete-surface text-[#F0EEE9]">
       {/* =====================================================================
-          HERO CAROUSEL (01 / 04) — Warm espresso photo frame + clip-path wipe
+          BRUTALIST HERO SLAB (01 / 04) — Zero radius, exposed concrete seams
           ===================================================================== */}
-      <section className="relative w-full h-[88vh] min-h-[580px] max-h-[900px] overflow-hidden bg-[#14110F] border-b border-[#F2EAE0]/10">
+      <section className="relative w-full h-[88vh] min-h-[580px] max-h-[920px] overflow-hidden bg-[#1B1B19] border-b-2 border-[#F0EEE9]/15">
         <AnimatePresence mode="sync" initial={false}>
           <motion.div
             key={current.src}
@@ -157,17 +157,17 @@ export default function HeroSlideshow() {
             <img
               src={current.src}
               alt={current.title}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center contrast-[1.08] saturate-[0.88]"
               fetchPriority="high"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#1A1614] via-[#1A1614]/50 to-[#1A1614]/35" />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#1A1614]/85 via-[#1A1614]/30 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#232321] via-[#232321]/55 to-[#232321]/35" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#232321]/90 via-[#232321]/35 to-transparent" />
           </motion.div>
         </AnimatePresence>
 
-        {/* Hero Copy & Primary Hierarchy */}
+        {/* Monolithic Copy & Actions */}
         <div className="relative z-10 h-full max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16 flex flex-col justify-end pb-12 sm:pb-16">
-          <div className="max-w-2xl">
+          <div className="max-w-3xl">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={current.title}
@@ -177,26 +177,22 @@ export default function HeroSlideshow() {
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="will-change-[transform,opacity,clip-path]"
               >
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mb-4 font-mono text-xs text-[#9ca3af]">
-                  <span className="inline-flex items-center gap-2 text-[#f0f2f5]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5500]" aria-hidden="true" />
-                    {current.tag}
-                  </span>
-                  <span className="text-white/35">|</span>
+                <div className="inline-flex flex-wrap items-center gap-x-4 gap-y-1 mb-5 font-mono text-[11px] tracking-[0.14em] text-[#B5B2A8] border-l-2 border-[#E84A1A] pl-3">
+                  <span className="text-[#F0EEE9] font-medium">{current.tag}</span>
+                  <span className="text-white/30">|</span>
                   <span className="tabular-nums">{current.spec}</span>
                 </div>
 
-                <h1 className="font-heading text-5xl sm:text-7xl md:text-8xl text-[#FAF7F2] tracking-tight leading-[0.98] mb-4">
+                <h1 className="font-heading font-bold text-4xl sm:text-6xl md:text-[84px] text-[#F0EEE9] tracking-[-0.04em] leading-[0.95] mb-5">
                   {current.title}
                 </h1>
 
-                <p className="font-sans text-sm sm:text-base text-[#E6DDD0] leading-relaxed max-w-xl mb-8">
+                <p className="font-sans text-sm sm:text-base text-[#D4D1C8] leading-relaxed max-w-xl mb-8">
                   {current.subtitle}
                 </p>
               </motion.div>
             </AnimatePresence>
 
-            {/* Primary solid = 2027 Competitions | Secondary ghost = About the club */}
             <div className="flex flex-wrap items-center gap-3">
               <motion.div
                 whileTap={{ scale: 0.97 }}
@@ -205,7 +201,7 @@ export default function HeroSlideshow() {
               >
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#C84B24] hover:bg-[#b2401d] text-[#FAF7F2] font-sans text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-none bg-[#E84A1A] hover:bg-[#cf3f14] text-[#F0EEE9] font-mono text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                 >
                   <span>2027 Competitions</span>
                   <motion.span
@@ -213,7 +209,7 @@ export default function HeroSlideshow() {
                     transition={SWITCH_SPRING}
                     className="inline-flex"
                   >
-                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                   </motion.span>
                 </Link>
               </motion.div>
@@ -221,7 +217,7 @@ export default function HeroSlideshow() {
               <motion.div whileTap={{ scale: 0.97 }} transition={SWITCH_SPRING}>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-transparent hover:bg-[#FAF7F2]/10 border border-[#FAF7F2]/35 hover:border-[#FAF7F2]/60 text-[#FAF7F2] font-sans text-sm font-medium transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-[#232321]/70 hover:bg-[#383834] border border-[#F0EEE9]/35 hover:border-[#F0EEE9] text-[#F0EEE9] font-mono text-xs font-medium uppercase tracking-[0.12em] transition-colors"
                 >
                   About the club
                 </Link>
@@ -229,50 +225,50 @@ export default function HeroSlideshow() {
             </div>
           </div>
 
-          {/* Shared-layout progress bar & telemetry footer strip */}
-          <div className="mt-10 pt-5 border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          {/* Brutalist Datum Bar & Progress */}
+          <div className="mt-10 pt-5 border-t border-[#F0EEE9]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 {SLIDES.map((slide, i) => (
                   <button
                     key={slide.src}
                     onClick={() => setIndex(i)}
                     aria-label={`Show slide ${i + 1}`}
-                    className="relative h-5 w-10 flex items-center"
+                    className="relative h-5 w-11 flex items-center"
                   >
-                    <span className="w-full h-[2px] bg-white/20 rounded-full block" />
+                    <span className="w-full h-[3px] bg-[#F0EEE9]/20 block" />
                     {i === index && (
                       <motion.span
                         layoutId="hero-slide-active"
                         transition={SWITCH_SPRING}
-                        className="absolute inset-x-0 h-[2px] bg-[#FF5500] rounded-full"
+                        className="absolute inset-x-0 h-[3px] bg-[#E84A1A]"
                       />
                     )}
                   </button>
                 ))}
               </div>
-              <span className="font-mono text-xs text-[#f5f6f8] tabular-nums">
-                0{index + 1} <span className="text-white/35">/</span> 0{SLIDES.length}
+              <span className="font-mono text-xs font-semibold text-[#F0EEE9] tabular-nums">
+                0{index + 1} <span className="text-[#B5B2A8]/50">/</span> 0{SLIDES.length}
               </span>
             </div>
 
             <div className="flex items-center justify-between sm:justify-end gap-5">
-              <span className="hidden md:inline font-mono text-xs text-white/50 tabular-nums">
-                17.5385° N, 78.3860° E · <CountUp to={400} suffix="Hz" /> PID
+              <span className="hidden md:inline font-mono text-[11px] tracking-[0.1em] text-[#B5B2A8] tabular-nums">
+                17.5385° N, 78.3860° E · <CountUp to={400} suffix="HZ" /> PID
               </span>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center border border-[#F0EEE9]/25 divide-x divide-[#F0EEE9]/25">
                 <motion.button
                   whileTap={{ scale: 0.94 }}
                   transition={SWITCH_SPRING}
                   onClick={() => setPaused((p) => !p)}
                   aria-label={paused ? "Resume slideshow" : "Pause slideshow"}
-                  className="w-9 h-9 rounded-lg border border-white/15 hover:border-[#FF5500] text-[#f5f6f8] flex items-center justify-center transition-colors bg-[#0B0D10]/70"
+                  className="w-10 h-10 hover:bg-[#383834] text-[#F0EEE9] flex items-center justify-center transition-colors bg-[#232321]/85"
                 >
                   {paused ? (
-                    <Play className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    <Play className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                   ) : (
-                    <Pause className="w-3.5 h-3.5" strokeWidth={1.5} aria-hidden="true" />
+                    <Pause className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
                   )}
                 </motion.button>
                 <motion.button
@@ -280,18 +276,18 @@ export default function HeroSlideshow() {
                   transition={SWITCH_SPRING}
                   onClick={prev}
                   aria-label="Previous slide"
-                  className="w-9 h-9 rounded-lg border border-white/15 hover:border-[#FF5500] text-[#f5f6f8] flex items-center justify-center transition-colors bg-[#0B0D10]/70"
+                  className="w-10 h-10 hover:bg-[#383834] text-[#F0EEE9] flex items-center justify-center transition-colors bg-[#232321]/85"
                 >
-                  <ChevronLeft className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                  <ChevronLeft className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 </motion.button>
                 <motion.button
                   whileTap={{ scale: 0.94 }}
                   transition={SWITCH_SPRING}
                   onClick={next}
                   aria-label="Next slide"
-                  className="w-9 h-9 rounded-lg border border-white/15 hover:border-[#FF5500] text-[#f5f6f8] flex items-center justify-center transition-colors bg-[#0B0D10]/70"
+                  className="w-10 h-10 hover:bg-[#383834] text-[#F0EEE9] flex items-center justify-center transition-colors bg-[#232321]/85"
                 >
-                  <ChevronRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                  <ChevronRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                 </motion.button>
               </div>
             </div>
@@ -300,25 +296,25 @@ export default function HeroSlideshow() {
       </section>
 
       {/* =====================================================================
-          ASYMMETRIC SCHEMATIC BENTO — Shared layoutId corner reticle + CountUp
+          POURED-CONCRETE SCHEMATIC BENTO — Sharp 0px blocks, exposed seams
           ===================================================================== */}
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16 py-20 sm:py-28 bg-[#14110F]">
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16 py-20 sm:py-24">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 mb-10 border-b border-[#F2EAE0]/12"
+          className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 mb-8 border-b-2 border-[#F0EEE9]/15"
         >
           <div>
-            <span className="font-sans text-xs text-[#B8ACA0] block mb-1.5">
-              Room B-321 · Dept. of EIE, VNRVJIET
+            <span className="font-mono text-[11px] tracking-[0.16em] uppercase text-[#B5B2A8] block mb-2">
+              ROOM B-321 · DEPT. OF EIE · VNRVJIET
             </span>
-            <h2 className="font-heading text-4xl sm:text-5xl text-[#F2EAE0] tracking-tight">
+            <h2 className="font-heading font-bold text-3xl sm:text-5xl text-[#F0EEE9] tracking-[-0.03em]">
               Division index
             </h2>
           </div>
-          <span className="font-sans text-xs text-[#B8ACA0]/75 tabular-nums">
+          <span className="font-mono text-[11px] tracking-[0.1em] text-[#B5B2A8] tabular-nums">
             17.5385° N, 78.3860° E
           </span>
         </motion.div>
@@ -329,47 +325,47 @@ export default function HeroSlideshow() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
           onMouseLeave={() => setHoveredCard(null)}
-          className="flex flex-col gap-5"
+          className="flex flex-col gap-0 border border-[#F0EEE9]/15"
         >
           {/* Row 1: 2/3 Primary (Register 2027) + 1/3 Featured (Robots & Arsenal) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#F0EEE9]/15">
             <motion.div
               variants={CARD_ITEM}
               whileTap={{ scale: 0.99 }}
               transition={SWITCH_SPRING}
               onMouseEnter={() => setHoveredCard("register")}
-              className="lg:col-span-8 relative"
+              className="lg:col-span-8 relative lg:border-r border-b lg:border-b-0 border-[#F0EEE9]/15"
             >
               {hoveredCard === "register" && <SharedReticle />}
               <Link
                 href="/register"
-                className="group relative h-full flex flex-col justify-between p-7 sm:p-9 border border-[#C85A32]/40 bg-[#29231E] transition-colors"
+                className="group relative h-full flex flex-col justify-between p-7 sm:p-10 bg-[#383834] hover:bg-[#3F3F3A] transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
-                    <span className="font-sans text-xs font-medium text-[#C85A32] tabular-nums">
-                      01 · Jan to Mar 2027 · <CountUp to={16} /> events
+                    <span className="font-mono text-xs font-semibold text-[#E84A1A] tracking-[0.12em] uppercase tabular-nums">
+                      01 · JAN–MAR 2027 · <CountUp to={16} /> EVENTS
                     </span>
                     <ArrowUpRight
-                      className="w-4 h-4 text-[#C85A32] group-hover:translate-x-1 transition-transform"
-                      strokeWidth={1.5}
+                      className="w-5 h-5 text-[#E84A1A] group-hover:translate-x-1 transition-transform"
+                      strokeWidth={1.75}
                       aria-hidden="true"
                     />
                   </div>
 
-                  <h3 className="font-heading text-3xl sm:text-5xl text-[#F2EAE0] tracking-tight mb-3">
+                  <h3 className="font-heading font-bold text-3xl sm:text-5xl text-[#F0EEE9] tracking-[-0.03em] mb-3">
                     Register for competitions (2027)
                   </h3>
-                  <p className="font-sans text-sm text-[#B8ACA0] max-w-xl leading-relaxed mb-7">
-                    Direct links to official portals for national robotics events across India. Deadlines nearing close are pinned first.
+                  <p className="font-sans text-sm text-[#D4D1C8] max-w-xl leading-relaxed mb-8">
+                    Direct registration links for national robotics tournaments across India. Deadlines nearing close are pinned first in hazard orange.
                   </p>
                 </div>
 
-                <div className="divide-y divide-[#F2EAE0]/10 border-t border-[#F2EAE0]/10">
+                <div className="divide-y divide-[#F0EEE9]/15 border-t border-[#F0EEE9]/15">
                   {URGENT_EVENTS.map((ev) => (
-                    <div key={ev.name} className="py-3 flex items-center justify-between gap-4 text-sm">
-                      <span className="font-sans text-[#F2EAE0]">{ev.name}</span>
-                      <span className="font-sans font-medium text-[#E06D4A] tabular-nums flex-shrink-0 text-xs">
+                    <div key={ev.name} className="py-3 flex items-center justify-between gap-4 text-xs sm:text-sm">
+                      <span className="font-sans font-medium text-[#F0EEE9]">{ev.name}</span>
+                      <span className="font-mono font-semibold text-[#E84A1A] tabular-nums flex-shrink-0 text-[11px]">
                         {ev.deadline}
                       </span>
                     </div>
@@ -388,38 +384,42 @@ export default function HeroSlideshow() {
               {hoveredCard === "arsenal" && <SharedReticle />}
               <Link
                 href="/arsenal"
-                className="group relative h-full flex flex-col justify-between p-7 sm:p-9 border border-[#F2EAE0]/12 bg-[#1E1A16] transition-colors"
+                className="group relative h-full flex flex-col justify-between p-7 sm:p-10 bg-[#2D2D2A] hover:bg-[#343430] transition-colors"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
-                    <span className="font-sans text-xs text-[#B8ACA0] tabular-nums">
-                      02 · Hardware fleet
+                    <span className="font-mono text-xs text-[#B5B2A8] tracking-[0.12em] uppercase">
+                      02 · HARDWARE FLEET
                     </span>
                     <ArrowUpRight
-                      className="w-4 h-4 text-[#B8ACA0] group-hover:text-[#C85A32] group-hover:translate-x-1 transition-[color,transform]"
-                      strokeWidth={1.5}
+                      className="w-5 h-5 text-[#B5B2A8] group-hover:text-[#E84A1A] group-hover:translate-x-1 transition-[color,transform]"
+                      strokeWidth={1.75}
                       aria-hidden="true"
                     />
                   </div>
 
-                  <h3 className="font-heading text-3xl text-[#F2EAE0] tracking-tight mb-3">
+                  <h3 className="font-heading font-bold text-3xl text-[#F0EEE9] tracking-[-0.03em] mb-3">
                     Robots &amp; Arsenal
                   </h3>
-                  <p className="font-sans text-sm text-[#B8ACA0] leading-relaxed">
+                  <p className="font-sans text-sm text-[#B5B2A8] leading-relaxed">
                     Blueprints, CAD schematics, and specifications for our active competition platforms.
                   </p>
                 </div>
 
-                <div className="pt-6 mt-8 border-t border-[#F2EAE0]/12 grid grid-cols-2 gap-4 text-xs tabular-nums">
+                <div className="pt-6 mt-8 border-t border-[#F0EEE9]/15 grid grid-cols-2 gap-4 font-mono text-xs tabular-nums">
                   <div>
-                    <span className="text-[#B8ACA0]/70 block mb-0.5">Control loop</span>
-                    <span className="text-[#F2EAE0] font-medium">
-                      <CountUp to={400} suffix="Hz" /> PID
+                    <span className="text-[#B5B2A8]/70 block text-[10px] uppercase tracking-wider mb-1">
+                      Control loop
+                    </span>
+                    <span className="text-[#F0EEE9] font-semibold">
+                      <CountUp to={400} suffix="HZ" /> PID
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#B8ACA0]/70 block mb-0.5">Platforms</span>
-                    <span className="text-[#F2EAE0] font-medium">4 active</span>
+                    <span className="text-[#B5B2A8]/70 block text-[10px] uppercase tracking-wider mb-1">
+                      Platforms
+                    </span>
+                    <span className="text-[#F0EEE9] font-semibold">4 ACTIVE</span>
                   </div>
                 </div>
               </Link>
@@ -427,31 +427,33 @@ export default function HeroSlideshow() {
           </div>
 
           {/* Row 2: Secondary 1/2 + 1/2 (About & Cadre | Tournaments & Arenas) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2">
             <motion.div
               variants={CARD_ITEM}
               whileTap={{ scale: 0.99 }}
               transition={SWITCH_SPRING}
               onMouseEnter={() => setHoveredCard("about")}
-              className="relative"
+              className="relative md:border-r border-b md:border-b-0 border-[#F0EEE9]/15"
             >
               {hoveredCard === "about" && <SharedReticle />}
               <Link
                 href="/about"
-                className="group relative h-full flex flex-col justify-between p-7 border border-[#F2EAE0]/10 bg-[#1E1A16] transition-colors"
+                className="group relative h-full flex flex-col justify-between p-7 sm:p-8 bg-[#2D2D2A] hover:bg-[#343430] transition-colors"
               >
-                <div className="flex items-center justify-between gap-4 mb-3">
-                  <span className="font-sans text-xs text-[#B8ACA0]">03 · Governance &amp; roster</span>
+                <div className="flex items-center justify-between gap-4 mb-4">
+                  <span className="font-mono text-xs text-[#B5B2A8] tracking-[0.12em] uppercase">
+                    03 · GOVERNANCE &amp; ROSTER
+                  </span>
                   <ArrowUpRight
-                    className="w-4 h-4 text-[#B8ACA0] group-hover:text-[#F2EAE0] group-hover:translate-x-1 transition-[color,transform]"
-                    strokeWidth={1.5}
+                    className="w-4 h-4 text-[#B5B2A8] group-hover:text-[#F0EEE9] group-hover:translate-x-1 transition-[color,transform]"
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="font-heading text-2xl sm:text-3xl text-[#F2EAE0] tracking-tight mb-1.5">
+                <h3 className="font-heading font-bold text-2xl text-[#F0EEE9] tracking-[-0.03em] mb-2">
                   About &amp; Cadre
                 </h3>
-                <p className="font-sans text-sm text-[#B8ACA0] leading-relaxed">
+                <p className="font-sans text-sm text-[#B5B2A8] leading-relaxed">
                   Institutional leadership, EIE faculty advisors, core student committee, and founding cohort.
                 </p>
               </Link>
@@ -467,22 +469,22 @@ export default function HeroSlideshow() {
               {hoveredCard === "arena" && <SharedReticle />}
               <Link
                 href="/arena"
-                className="group relative h-full flex flex-col justify-between p-7 border border-[#F2EAE0]/10 bg-[#1E1A16] transition-colors"
+                className="group relative h-full flex flex-col justify-between p-7 sm:p-8 bg-[#2D2D2A] hover:bg-[#343430] transition-colors"
               >
-                <div className="flex items-center justify-between gap-4 mb-3">
-                  <span className="font-sans text-xs text-[#B8ACA0] tabular-nums">
-                    04 · <CountUp to={27} /> verified records
+                <div className="flex items-center justify-between gap-4 mb-4">
+                  <span className="font-mono text-xs text-[#B5B2A8] tracking-[0.12em] uppercase tabular-nums">
+                    04 · <CountUp to={27} /> VERIFIED RECORDS
                   </span>
                   <ArrowUpRight
-                    className="w-4 h-4 text-[#B8ACA0] group-hover:text-[#F2EAE0] group-hover:translate-x-1 transition-[color,transform]"
-                    strokeWidth={1.5}
+                    className="w-4 h-4 text-[#B5B2A8] group-hover:text-[#F0EEE9] group-hover:translate-x-1 transition-[color,transform]"
+                    strokeWidth={1.75}
                     aria-hidden="true"
                   />
                 </div>
-                <h3 className="font-heading text-2xl sm:text-3xl text-[#F2EAE0] tracking-tight mb-1.5">
+                <h3 className="font-heading font-bold text-2xl text-[#F0EEE9] tracking-[-0.03em] mb-2">
                   Tournaments &amp; Arenas
                 </h3>
-                <p className="font-sans text-sm text-[#B8ACA0] leading-relaxed">
+                <p className="font-sans text-sm text-[#B5B2A8] leading-relaxed">
                   Complete competition ledger and host track specifications for Robo Arena 2.0.
                 </p>
               </Link>

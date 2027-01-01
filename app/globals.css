@@ -145,29 +145,36 @@
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #14110F;
-  color: #F2EAE0;
+  background-color: #232321;
+  color: #F0EEE9;
   font-family: var(--font-dm-sans), var(--font-inter), system-ui, sans-serif;
   overflow-x: clip;
   -webkit-overflow-scrolling: touch;
 }
 
-/* Warm Editorial Serif Headlines */
+/* Raw Cast Concrete Texture — subtle matte architectural surface */
+.concrete-surface {
+  background-color: #232321;
+  background-image: radial-gradient(rgba(240, 238, 233, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Brutalist Monolithic Headlines (IITH Concrete Style) */
 h1, h2, h3, h4, .font-heading {
-  font-family: var(--font-instrument-serif), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: -0.015em;
+  font-family: var(--font-space-grotesk), var(--font-ronzino), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-/* Clean Humanist Body Typography */
+/* Clean Engineering Body Typography */
 body, p, .font-body, .font-sans {
   font-family: var(--font-dm-sans), var(--font-inter), system-ui, sans-serif;
   font-weight: 400;
 }
 
 .font-mono, .font-technical {
-  font-family: var(--font-dm-sans), var(--font-ibm-plex), system-ui, sans-serif;
+  font-family: var(--font-ibm-plex), var(--font-space-mono), monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -176,12 +183,12 @@ p {
 }
 
 ::selection {
-  background: #C85A32;
-  color: #F2EAE0;
+  background: #E84A1A;
+  color: #F0EEE9;
 }
 
 :focus-visible {
-  outline: 2px solid #C85A32;
+  outline: 2px solid #E84A1A;
   outline-offset: 3px;
 }
 
@@ -198,14 +205,14 @@ p {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #14110F;
+  background: #232321;
 }
 ::-webkit-scrollbar-thumb {
-  background: #3A322B;
-  border-radius: 3px;
+  background: #484842;
+  border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #C85A32;
+  background: #E84A1A;
 }
 
 /* Infinite Ticker Marquee */
