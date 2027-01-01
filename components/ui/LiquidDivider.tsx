@@ -10,9 +10,9 @@ interface LiquidDividerProps {
 }
 
 /**
- * Organic marbled watercolor boundary divider.
- * Uses SVG feTurbulence + feDisplacementMap so adjacent pigments (#30BCED, #FC5130, #303036)
- * smudge and swirl together realistically along the seam between sections.
+ * Seamless organic marbled watercolor boundary divider.
+ * Displaced fluid pigments bleed across the seam while a solid unfiltered
+ * bottom backing rectangle guarantees ZERO jagged gaps at the section edge.
  */
 export default function LiquidDivider({
   topColor = "#EAE8E1",
@@ -40,7 +40,7 @@ export default function LiquidDivider({
           <filter id={filterId} x="-5%" y="-25%" width="110%" height="150%">
             <feTurbulence
               type="fractalNoise"
-              baseFrequency="0.014 0.045"
+              baseFrequency="0.012 0.04"
               numOctaves="3"
               seed="12"
               result="noise"
@@ -48,42 +48,42 @@ export default function LiquidDivider({
             <feDisplacementMap
               in="SourceGraphic"
               in2="noise"
-              scale="28"
+              scale="24"
               xChannelSelector="R"
               yChannelSelector="G"
             />
           </filter>
 
           <linearGradient id={`swirl-a-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#30BCED" stopOpacity="0.6" />
-            <stop offset="48%" stopColor="#FC5130" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#303036" stopOpacity="0.5" />
+            <stop offset="0%" stopColor="#30BCED" stopOpacity="0.65" />
+            <stop offset="48%" stopColor="#FC5130" stopOpacity="0.58" />
+            <stop offset="100%" stopColor="#303036" stopOpacity="0.52" />
           </linearGradient>
 
           <linearGradient id={`swirl-b-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FC5130" stopOpacity="0.45" />
-            <stop offset="52%" stopColor="#30BCED" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#050401" stopOpacity="0.45" />
+            <stop offset="0%" stopColor="#FC5130" stopOpacity="0.48" />
+            <stop offset="52%" stopColor="#30BCED" stopOpacity="0.52" />
+            <stop offset="100%" stopColor="#050401" stopOpacity="0.48" />
           </linearGradient>
         </defs>
 
         <g filter={`url(#${filterId})`}>
-          {/* Soft dispersing pigment trail 1 */}
           <path
-            d="M0,48 C180,10 340,98 540,56 C760,12 940,92 1140,42 C1280,10 1370,64 1440,52 L1440,120 L0,120 Z"
+            d="M-40,46 C180,10 340,94 540,54 C760,12 940,88 1140,40 C1280,10 1370,62 1480,50 L1480,170 L-40,170 Z"
             fill={`url(#swirl-a-${uid})`}
           />
-          {/* Counter-swirl pigment trail 2 */}
           <path
-            d="M0,68 C210,108 400,18 620,62 C820,102 1020,24 1230,72 C1330,92 1400,58 1440,66 L1440,120 L0,120 Z"
+            d="M-40,66 C210,102 400,20 620,60 C820,96 1020,26 1230,70 C1330,88 1400,56 1480,64 L1480,170 L-40,170 Z"
             fill={`url(#swirl-b-${uid})`}
           />
-          {/* Main organic paint curl bridging into bottomColor */}
           <path
-            d="M0,78 C160,46 310,104 490,74 C700,40 880,108 1090,68 C1240,42 1360,92 1440,76 L1440,120 L0,120 Z"
+            d="M-40,78 C160,48 310,98 490,72 C700,40 880,102 1090,66 C1240,42 1360,88 1480,74 L1480,170 L-40,170 Z"
             fill={bottomColor}
           />
         </g>
+
+        {/* Unfiltered solid bottom backing eliminates any displaced seam gaps */}
+        <rect x="0" y="102" width="1440" height="22" fill={bottomColor} />
       </svg>
     </div>
   );
