@@ -498,7 +498,7 @@ export default function Header() {
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="flex items-center justify-center w-8 h-8 rounded-full bg-[#E0DDD4] border border-[#050401]/20 text-[#050401] hover:border-[#FC5130] transition-colors"
+              className="flex items-center justify-center w-11 h-11 rounded-full bg-[#E0DDD4] border border-[#050401]/25 text-[#050401] hover:border-[#FC5130] transition-colors"
               aria-label="Toggle navigation drawer"
             >
               <span className="text-sm font-mono">{mobileMenuOpen ? "✕" : "☰"}</span>

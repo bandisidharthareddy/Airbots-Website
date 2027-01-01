@@ -121,7 +121,7 @@ export default function ArenaPage() {
             </p>
           </div>
 
-          <Link href="/register" className="clean-btn-primary w-fit">
+          <Link href="/register" className="clean-btn-primary w-full sm:w-auto min-h-[44px]">
             Register for 2027 events
           </Link>
         </div>
@@ -183,12 +183,12 @@ export default function ArenaPage() {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2 py-5 border-b border-[#050401]/15">
+        <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto gap-2 py-5 -mx-5 px-5 sm:mx-0 sm:px-0 border-b border-[#050401]/15">
           {(["all", "hackathon", "robotics", "project"] as const).map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-3.5 py-1.5 font-sans text-xs font-medium rounded-lg transition-colors capitalize ${
+              className={`flex-shrink-0 whitespace-nowrap min-h-[44px] sm:min-h-0 px-4 py-2 font-sans text-xs font-medium rounded-none transition-colors capitalize ${
                 activeCategory === cat
                   ? "bg-[#FC5130] text-[#EAE8E1]"
                   : "bg-[#EAE8E1] text-[#303036] hover:text-[#050401] border border-[#050401]/20"

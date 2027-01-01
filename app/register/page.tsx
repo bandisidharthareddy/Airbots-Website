@@ -320,8 +320,8 @@ export default function RegisterPage() {
 
       {/* Filters & Search */}
       <section className="px-5 sm:px-8 md:px-12 lg:px-16 pb-8 max-w-[1440px] mx-auto">
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-          <div className="flex flex-wrap gap-2">
+        <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
+          <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto gap-2 pb-1 -mx-5 px-5 sm:mx-0 sm:px-0">
             {(
               [
                 { key: "all", label: `All (${counts.all})` },
@@ -334,7 +334,7 @@ export default function RegisterPage() {
               <button
                 key={tab.key}
                 onClick={() => setActiveFilter(tab.key)}
-                className={`px-3.5 py-2 font-mono text-xs font-semibold uppercase tracking-wider border transition-colors tabular-nums ${
+                className={`flex-shrink-0 whitespace-nowrap min-h-[44px] sm:min-h-0 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-wider border transition-colors tabular-nums ${
                   activeFilter === tab.key
                     ? tab.key === "urgent"
                       ? "bg-[#FC5130] border-[#050401] text-[#EAE8E1]"
@@ -433,12 +433,12 @@ export default function RegisterPage() {
                   </p>
                 </div>
 
-                <div className="flex items-center lg:flex-col lg:items-end justify-between gap-2 flex-shrink-0">
+                <div className="flex items-center lg:flex-col lg:items-end justify-between gap-2 flex-shrink-0 w-full lg:w-auto">
                   <a
                     href={comp.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-2 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider border-2 border-[#050401] transition-colors ${
+                    className={`w-full lg:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-wider border-2 border-[#050401] transition-colors ${
                       comp.status === "urgent"
                         ? "bg-[#FC5130] hover:bg-[#050401] text-[#EAE8E1]"
                         : "bg-[#050401] hover:bg-[#30BCED] hover:text-[#050401] text-[#EAE8E1]"

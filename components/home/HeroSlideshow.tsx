@@ -272,7 +272,7 @@ export default function HeroSlideshow() {
           ===================================================================== */}
       <section
         ref={heroRef}
-        className="relative w-full h-[86vh] min-h-[580px] max-h-[900px] overflow-hidden bg-[#050401] border-b-4 border-[#050401]"
+        className="relative w-full min-h-[78svh] sm:h-[86vh] sm:min-h-[580px] max-h-[900px] overflow-hidden bg-[#050401] border-b-4 border-[#050401]"
       >
         <motion.div
           style={{ y: parallaxY, scale: parallaxScale }}
@@ -328,11 +328,11 @@ export default function HeroSlideshow() {
             </AnimatePresence>
 
             {/* Effect 8: Magnetic CTAs with Hover Arrow Nudge */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
               <MagneticButton>
                 <Link
                   href="/register"
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-none bg-[#FC5130] hover:bg-[#ff6648] text-[#EAE8E1] font-mono text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-none bg-[#FC5130] hover:bg-[#ff6648] text-[#EAE8E1] font-mono text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                 >
                   <span>2027 Competitions</span>
                   <motion.span
@@ -348,7 +348,7 @@ export default function HeroSlideshow() {
               <MagneticButton>
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-none bg-[#EAE8E1] hover:bg-[#30BCED] text-[#050401] font-mono text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
+                  className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-none bg-[#EAE8E1] hover:bg-[#30BCED] text-[#050401] font-mono text-xs font-semibold uppercase tracking-[0.12em] transition-colors"
                 >
                   About the club
                 </Link>
@@ -394,7 +394,7 @@ export default function HeroSlideshow() {
                   transition={SWITCH_SPRING}
                   onClick={() => setPaused((p) => !p)}
                   aria-label={paused ? "Resume slideshow" : "Pause slideshow"}
-                  className="w-10 h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#EAE8E1] flex items-center justify-center transition-colors bg-[#050401]/80"
+                  className="w-11 h-11 sm:w-10 sm:h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#EAE8E1] flex items-center justify-center transition-colors bg-[#050401]/80"
                 >
                   {paused ? (
                     <Play className="w-3.5 h-3.5" strokeWidth={2} aria-hidden="true" />
@@ -407,7 +407,7 @@ export default function HeroSlideshow() {
                   transition={SWITCH_SPRING}
                   onClick={prev}
                   aria-label="Previous slide"
-                  className="w-10 h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#EAE8E1] flex items-center justify-center transition-colors bg-[#050401]/80"
+                  className="w-11 h-11 sm:w-10 sm:h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#EAE8E1] flex items-center justify-center transition-colors bg-[#050401]/80"
                 >
                   <ChevronLeft className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                 </motion.button>
@@ -416,7 +416,7 @@ export default function HeroSlideshow() {
                   transition={SWITCH_SPRING}
                   onClick={next}
                   aria-label="Next slide"
-                  className="w-10 h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#EAE8E1] flex items-center justify-center transition-colors bg-[#050401]/80"
+                  className="w-11 h-11 sm:w-10 sm:h-10 hover:bg-[#30BCED] hover:text-[#050401] text-[#EAE8E1] flex items-center justify-center transition-colors bg-[#050401]/80"
                 >
                   <ChevronRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
                 </motion.button>
