@@ -179,7 +179,7 @@ export default function ArsenalPage() {
                 key={vessel.id}
                 layoutId={`vessel-card-${vessel.id}`}
                 onClick={() => setSelectedId(vessel.id)}
-                className={`p-4 sm:p-5 flex flex-col justify-between text-left transition-all border rounded-xl relative cursor-pointer ${
+                className={`p-4 sm:p-5 flex flex-col justify-between text-left transition-colors border rounded-none relative cursor-pointer ${
                   isSelected
                     ? "bg-[#D7D4CA] border-[#FC5130]  ring-1 ring-[#FC5130]"
                     : "bg-[#E0DDD4] border-[#050401]/20 hover:border-[#050401]/40"

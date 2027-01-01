@@ -18,7 +18,7 @@ export default function AboutPage() {
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span className="w-2 h-2 rounded-full bg-[#FC5130]" />
-              <span className="font-mono text-[10px] sm:text-xs tracking-[0.25em] text-[#8bd7d2] uppercase font-bold">
+              <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#303036] uppercase font-bold">
                 ABOUT THE CLUB // DEPT. OF EIE, VNRVJIET
               </span>
             </div>
@@ -32,7 +32,7 @@ export default function AboutPage() {
 
           <Link
             href="/cadre-intake"
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FC5130] hover:bg-[#ffa06d] text-[#0c1618] font-mono text-xs font-bold uppercase tracking-wider transition-colors w-fit"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-none bg-[#FC5130] hover:bg-[#050401] text-[#EAE8E1] border-2 border-[#050401] font-mono text-xs font-bold uppercase tracking-wider transition-colors w-fit"
           >
             Cadre Intake <ArrowRight className="w-4 h-4" />
           </Link>

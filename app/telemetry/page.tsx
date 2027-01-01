@@ -156,7 +156,7 @@ export default function TelemetryPage() {
 
       {/* Hero Header */}
       <section className="pt-28 sm:pt-32 pb-8 sm:pb-10 px-4 sm:px-8 md:px-16 max-w-[1440px] mx-auto relative z-10">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 sm:pb-8 border-b border-[#9ca3af]/20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 sm:pb-8 border-b border-[#050401]/20">
           <div>
             <div className="flex items-center gap-2.5 sm:gap-3 mb-2">
               <span className="w-2 h-2 rounded-full bg-[#FC5130]" />
@@ -168,7 +168,7 @@ export default function TelemetryPage() {
               Live Telemetry
             </h1>
           </div>
-          <div className="flex items-center gap-3 sm:gap-4 bg-[#E0DDD4] border border-[#9ca3af]/30 rounded-xl px-4 sm:px-5 py-2.5 sm:py-3 w-fit">
+          <div className="flex items-center gap-3 sm:gap-4 bg-[#E0DDD4] border border-[#050401]/20 rounded-none px-4 sm:px-5 py-2.5 sm:py-3 w-fit">
             <span className="w-2.5 h-2.5 rounded-full bg-[#9ca3af]" />
             <div className="flex flex-col">
               <span className="text-[10px] text-[#303036]/70 uppercase">SAMPLING CLOCK</span>
@@ -187,7 +187,7 @@ export default function TelemetryPage() {
             { label: "SENSOR LATENCY", value: "1.42 ms", sub: "Closed-Loop ADC Roundtrip", color: "text-[#303036]" },
             { label: "CAMPUS GNSS", value: "17.5385° N", sub: "78.3860° E // VNR Lab", color: "text-[#050401]" },
           ].map((m, i) => (
-            <div key={i} className="clean-card p-4 sm:p-5 rounded-xl">
+            <div key={i} className="clean-card p-4 sm:p-5 rounded-none">
               <span className="text-[10px] text-[#303036]/70 uppercase tracking-wider block mb-1">{m.label}</span>
               <span className={`text-xl sm:text-2xl font-bold font-mono ${m.color} block mb-1`}>{m.value}</span>
               <span className="text-[10px] text-[#050401]/60 font-mono">{m.sub}</span>
@@ -198,17 +198,17 @@ export default function TelemetryPage() {
 
       {/* Main Interactive Stage: Oscilloscope & Firmware Explorer */}
       <section className="px-4 sm:px-8 md:px-16 pb-20 sm:pb-32 max-w-[1440px] mx-auto relative z-10">
-        <div className="clean-card p-5 sm:p-7 md:p-8 rounded-2xl">
+        <div className="clean-card p-5 sm:p-7 md:p-8 rounded-none">
           
           {/* Top Switcher Tabs */}
-          <div className="flex justify-between items-center pb-6 mb-6 border-b border-[#9ca3af]/15">
+          <div className="flex justify-between items-center pb-6 mb-6 border-b border-[#050401]/20">
             <div className="flex items-center gap-3">
               <button
                 onClick={() => setActiveTab("oscilloscope")}
                 className={`px-5 py-2.5 rounded-lg font-mono text-xs tracking-wider uppercase transition-all font-semibold ${
                   activeTab === "oscilloscope"
                     ? "bg-[#FC5130] text-[#0b0d0e] "
-                    : "bg-[#EAE8E1] text-[#303036] hover:text-[#050401] border border-[#9ca3af]/20"
+                    : "bg-[#EAE8E1] text-[#303036] hover:text-[#050401] border border-[#050401]/20"
                 }`}
               >
                 LIVE OSCILLOSCOPE [PID]
@@ -218,7 +218,7 @@ export default function TelemetryPage() {
                 className={`px-5 py-2.5 rounded-lg font-mono text-xs tracking-wider uppercase transition-all font-semibold ${
                   activeTab === "firmware"
                     ? "bg-[#FC5130] text-[#0b0d0e] "
-                    : "bg-[#EAE8E1] text-[#303036] hover:text-[#050401] border border-[#9ca3af]/20"
+                    : "bg-[#EAE8E1] text-[#303036] hover:text-[#050401] border border-[#050401]/20"
                 }`}
               >
                 BARE-METAL C KERNEL
@@ -235,11 +235,11 @@ export default function TelemetryPage() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Left 8 Cols: Canvas Oscilloscope */}
               <div className="lg:col-span-8 flex flex-col gap-4">
-                <div className="relative w-full aspect-[16/9] bg-[#EAE8E1] rounded-xl border border-[#9ca3af]/20 overflow-hidden">
+                <div className="relative w-full aspect-[16/9] bg-[#EAE8E1] rounded-none border border-[#050401]/20 overflow-hidden">
                   <canvas ref={canvasRef} width={800} height={450} className="w-full h-full block" />
                   
                   {/* Legend Overlay */}
-                  <div className="absolute top-4 left-4 flex items-center gap-4 bg-[#E0DDD4]/90 rounded-lg px-3.5 py-1.5 text-[10px] border border-[#9ca3af]/20">
+                  <div className="absolute top-4 left-4 flex items-center gap-4 bg-[#E0DDD4]/90 rounded-lg px-3.5 py-1.5 text-[10px] border border-[#050401]/20">
                     <span className="flex items-center gap-1.5 text-[#FC5130] font-semibold">
                       <span className="w-2.5 h-1 bg-[#FC5130] rounded-full" />
                       ERROR DERIVATIVE
@@ -256,7 +256,7 @@ export default function TelemetryPage() {
               </div>
 
               {/* Right 4 Cols: Interactive PID Gain Sliders */}
-              <div className="lg:col-span-4 p-6 rounded-xl bg-[#EAE8E1] border border-[#9ca3af]/20 flex flex-col gap-6">
+              <div className="lg:col-span-4 p-6 rounded-none bg-[#EAE8E1] border border-[#050401]/20 flex flex-col gap-6">
                 <div>
                   <span className="text-[10px] text-[#FC5130] tracking-wider uppercase block mb-1 font-bold">
                     TUNING CONTROLS
@@ -322,7 +322,7 @@ export default function TelemetryPage() {
 
                 <button
                   onClick={() => { setKp(0.95); setKi(0.14); setKd(0.71); }}
-                  className="w-full py-2.5 bg-[#E0DDD4] border border-[#9ca3af]/30 text-[#303036] hover:text-[#050401] text-xs uppercase tracking-wider font-semibold rounded-lg transition-colors mt-2"
+                  className="w-full py-2.5 bg-[#E0DDD4] border border-[#050401]/20 text-[#303036] hover:text-[#050401] text-xs uppercase tracking-wider font-semibold rounded-lg transition-colors mt-2"
                 >
                   RESET TO BENCH DEFAULTS
                 </button>
@@ -341,7 +341,7 @@ export default function TelemetryPage() {
                   {copied ? "COPIED TO CLIPBOARD!" : "COPY C SOURCE"}
                 </button>
               </div>
-              <pre className="p-6 bg-[#EAE8E1] border border-[#9ca3af]/20 rounded-xl overflow-x-auto text-xs text-[#050401]/85 leading-relaxed max-h-[500px]">
+              <pre className="p-6 bg-[#EAE8E1] border border-[#050401]/20 rounded-none overflow-x-auto text-xs text-[#050401]/85 leading-relaxed max-h-[500px]">
                 <code>{ATMEGA_SOURCE}</code>
               </pre>
             </div>
@@ -352,7 +352,7 @@ export default function TelemetryPage() {
 
       {/* Capability Qualification Matrix */}
       <section className="px-4 sm:px-8 md:px-16 pb-20 sm:pb-32 max-w-[1440px] mx-auto relative z-10">
-        <div className="clean-card p-6 sm:p-8 md:p-10 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="clean-card p-6 sm:p-8 md:p-10 rounded-none flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-xl text-center md:text-left">
             <span className="font-mono text-[10px] tracking-[0.25em] text-[#FC5130] uppercase block mb-2 font-bold">
               QUALIFICATION BENCHMARK // ROOM B-321
@@ -376,7 +376,7 @@ export default function TelemetryPage() {
           </div>
 
           {/* Clean Geometric Radar Infographic */}
-          <div className="w-64 h-64 sm:w-72 sm:h-72 relative flex items-center justify-center p-4 bg-[#EAE8E1] rounded-2xl border border-[#9ca3af]/20">
+          <div className="w-64 h-64 sm:w-72 sm:h-72 relative flex items-center justify-center p-4 bg-[#EAE8E1] rounded-none border border-[#050401]/20">
             <svg viewBox="0 0 200 200" className="w-full h-full">
               {/* Radar Grid Polygons */}
               <polygon points="100,20 176,75 147,165 53,165 24,75" fill="none" stroke="rgba(5,4,1,0.18)" strokeWidth="1" />

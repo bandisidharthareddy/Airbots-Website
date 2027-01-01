@@ -396,7 +396,7 @@ export default function Header() {
               animate={{ opacity: 1, y: 0, x: 0, scale: 1 }}
               exit={{ opacity: 0, y: isRail ? 0 : -12, x: isRail ? -16 : 0, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className={`fixed z-50 rounded-2xl airbots-glass-panel border border-[#050401]/25 shadow-[0_24px_64px_rgba(0,0,0,0.85)] p-6 w-[760px] max-w-[calc(100vw-200px)] ${
+              className={`fixed z-50 rounded-none bg-[#EAE8E1] border-2 border-[#050401] shadow-[0_12px_32px_rgba(5,4,1,0.18)] p-6 w-[760px] max-w-[calc(100vw-200px)] ${
                 isRail
                   ? "top-1/2 -translate-y-1/2 left-[176px]"
                   : "top-[84px] left-1/2 -translate-x-1/2"
@@ -404,7 +404,7 @@ export default function Header() {
             >
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#050401]/15">
                 <div>
-                  <span className="font-mono text-[10px] tracking-[0.25em] text-[#8bd7d2] uppercase font-bold block">
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-[#303036] uppercase font-bold block">
                     NAVIGATION DIRECTORY
                   </span>
                   <h3 className="font-heading font-bold text-lg text-[#050401]">
@@ -433,7 +433,7 @@ export default function Header() {
                           key={item.href}
                           href={item.href}
                           onClick={() => setExploreOpen(false)}
-                          className={`group p-3 rounded-xl border transition-all ${
+                          className={`group p-3 rounded-none border transition-colors ${
                             active
                               ? "bg-[#050401]/10 border-[#FC5130]/50"
                               : "bg-[#E0DDD4] border-[#050401]/15 hover:border-[#8bd7d2]/50 hover:bg-[#050401]/10"
@@ -512,7 +512,7 @@ export default function Header() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
-                className="mt-2 w-full max-w-md mx-auto max-h-[80vh] overflow-y-auto rounded-2xl airbots-glass-panel border border-[#050401]/25 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85)] flex flex-col gap-4"
+                className="mt-2 w-full max-w-md mx-auto max-h-[80vh] overflow-y-auto rounded-none bg-[#EAE8E1] border-2 border-[#050401] p-4 shadow-[0_12px_32px_rgba(5,4,1,0.18)] flex flex-col gap-4"
               >
                 <Link
                   href="/"

@@ -102,7 +102,7 @@ export default function CadreIntakePage() {
           ======================================================================= */}
       {activeTab === "notice" && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="md:col-span-2 airbots-glass-panel border border-[#050401]/25 rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+          <div className="md:col-span-2 airbots-glass-panel border border-[#050401]/25 rounded-none p-6 sm:p-8 flex flex-col gap-6">
             <h2 className="font-heading font-bold text-xl sm:text-2xl text-[#050401] tracking-tight">
               Recruitment Lifecycle &amp; Schedule
             </h2>
@@ -143,7 +143,7 @@ export default function CadreIntakePage() {
             </p>
           </div>
 
-          <div className="airbots-glass-panel border border-[#050401]/25 rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="airbots-glass-panel border border-[#050401]/25 rounded-none p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div>
               <span className="font-mono text-xs text-[#FC5130] uppercase tracking-widest font-semibold block mb-2">
                 APPLICATION REVIEWERS
@@ -170,7 +170,7 @@ export default function CadreIntakePage() {
           TAB 2: APPLICANT / CANDIDATE TASK CONSOLE
           ======================================================================= */}
       {activeTab === "candidate_login" && (
-        <div className="airbots-glass-panel border border-[#050401]/25 rounded-xl p-6 sm:p-10 shadow-xl">
+        <div className="airbots-glass-panel border border-[#050401]/25 rounded-none p-6 sm:p-10">
           {!isAuthenticated ? (
             <form onSubmit={handleCandidateLogin} className="max-w-md mx-auto flex flex-col gap-5 py-4">
               <div className="text-center mb-2">
@@ -245,7 +245,7 @@ export default function CadreIntakePage() {
               </div>
 
               {/* Assigned Technical Task Brief */}
-              <div className="bg-[#0c0f12] border border-[#050401]/25 rounded-xl p-6">
+              <div className="bg-[#E0DDD4] border border-[#050401]/25 rounded-none p-6">
                 <span className="font-mono text-[10px] text-[#FC5130] uppercase tracking-widest font-bold">
                   ASSIGNED SCREENING CHALLENGE
                 </span>
