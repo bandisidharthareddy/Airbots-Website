@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useRef } from "react";
 import { Link } from "next-view-transitions";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 
 interface Pillar {
   num: string;
@@ -415,36 +416,54 @@ export default function Cadre() {
               const core = CADRE_ROSTER.filter((m) => m.tier === "core");
               const founders = CADRE_ROSTER.filter((m) => m.tier === "founders");
 
-              const Person = ({
+              const PortraitFrame = ({
                 member,
-                large = false,
-                showCreds = false,
+                large,
               }: {
                 member: CadreMember;
-                large?: boolean;
-                showCreds?: boolean;
-              }) => (
-                <div className="group flex flex-col items-center text-center">
-                  {/* Unboxed floating portrait */}
-                  {member.photo ? (
-                    <div
-                      className={`${
-                        large ? "w-44 h-52 sm:w-52 sm:h-60" : "w-36 h-44 sm:w-44 sm:h-52"
-                      } overflow-hidden rounded-lg bg-[#16191d] mb-5 transition-transform duration-500 group-hover:scale-[1.02]`}
-                    >
-                      <img
-                        src={member.photo}
-                        alt={member.title}
-                        className="w-full h-full object-cover object-top"
-                      />
-                    </div>
-                  ) : (
-                    <div
+                large: boolean;
+              }) => {
+                const ref = useRef<HTMLDivElement>(null);
+                const mx = useMotionValue(0);
+                const my = useMotionValue(0);
+                const sx = useSpring(mx, { stiffness: 260, damping: 24 });
+                const sy = useSpring(my, { stiffness: 260, damping: 24 });
+                const rotateX = useTransform(sy, [-0.5, 0.5], [7, -7]);
+                const rotateY = useTransform(sx, [-0.5, 0.5], [-7, 7]);
+                const glareX = useTransform(sx, [-0.5, 0.5], ["15%", "85%"]);
+                const glareY = useTransform(sy, [-0.5, 0.5], ["15%", "85%"]);
+                const glareBg = useTransform(
+                  [glareX, glareY],
+                  ([x, y]) =>
+                    `radial-gradient(circle at ${x} ${y}, rgba(255,255,255,0.22), transparent 60%)`
+                );
+
+                const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+                  if (!ref.current) return;
+                  const r = ref.current.getBoundingClientRect();
+                  mx.set((e.clientX - r.left) / r.width - 0.5);
+                  my.set((e.clientY - r.top) / r.height - 0.5);
+                };
+
+                const handleLeave = () => {
+                  mx.set(0);
+                  my.set(0);
+                };
+
+                const sizeClass = large
+                  ? "w-44 h-52 sm:w-52 sm:h-60"
+                  : "w-36 h-44 sm:w-44 sm:h-52";
+
+                if (!member.photo) {
+                  return (
+                    <motion.div
+                      whileHover={{ y: -4, scale: 1.03 }}
+                      transition={{ type: "spring", stiffness: 300, damping: 22 }}
                       className={`${
                         large ? "w-44 h-44" : "w-28 h-28"
-                      } rounded-full bg-white/[0.04] mb-5 flex items-center justify-center`}
+                      } rounded-full bg-white/[0.04] ring-1 ring-white/10 group-hover:ring-[#e05638]/50 mb-5 flex items-center justify-center transition-shadow duration-300`}
                     >
-                      <span className="font-heading font-black text-2xl text-white/35 tracking-tight">
+                      <span className="font-heading font-black text-2xl text-white/40 group-hover:text-white/80 tracking-tight transition-colors">
                         {member.title
                           .split(" ")
                           .filter((w) => w !== "&")
@@ -452,19 +471,71 @@ export default function Cadre() {
                           .map((w) => w[0])
                           .join("")}
                       </span>
-                    </div>
-                  )}
+                    </motion.div>
+                  );
+                }
+
+                return (
+                  <motion.div
+                    ref={ref}
+                    onMouseMove={handleMove}
+                    onMouseLeave={handleLeave}
+                    style={{
+                      rotateX,
+                      rotateY,
+                      transformPerspective: 900,
+                      transformStyle: "preserve-3d",
+                    }}
+                    className={`relative ${sizeClass} overflow-hidden rounded-lg bg-[#16191d] mb-5 ring-1 ring-white/10 group-hover:ring-[#e05638]/60 shadow-[0_20px_50px_rgba(0,0,0,0.55)] transition-shadow duration-300 will-change-transform`}
+                  >
+                    <img
+                      src={member.photo}
+                      alt={member.title}
+                      className="w-full h-full object-cover object-top saturate-[0.82] contrast-[1.03] group-hover:saturate-110 transition-all duration-500"
+                    />
+                    {/* Soft bottom vignette */}
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-80 group-hover:opacity-40 transition-opacity duration-500" />
+                    {/* Dynamic cursor sheen */}
+                    <motion.div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                      style={{ background: glareBg }}
+                    />
+                  </motion.div>
+                );
+              };
+
+              const Person = ({
+                member,
+                large = false,
+                showCreds = false,
+                delay = 0,
+              }: {
+                member: CadreMember;
+                large?: boolean;
+                showCreds?: boolean;
+                delay?: number;
+              }) => (
+                <motion.div
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+                  className="group flex flex-col items-center text-center"
+                >
+                  <PortraitFrame member={member} large={large} />
 
                   {/* Clean independent typography — zero wrapping box */}
                   <h4
-                    className={`font-heading font-bold text-[#f5f5f3] tracking-tight leading-snug ${
+                    className={`font-heading font-bold text-[#f5f5f3] tracking-tight leading-snug relative ${
                       large ? "text-2xl sm:text-3xl" : "text-lg sm:text-xl"
                     }`}
                   >
                     {member.title}
+                    <span className="block mx-auto mt-1 h-[1.5px] w-0 group-hover:w-10 bg-[#e05638] transition-all duration-300" />
                   </h4>
 
-                  <p className="font-sans text-xs sm:text-sm text-white/60 mt-1">
+                  <p className="font-sans text-xs sm:text-sm text-white/60 group-hover:text-white/85 mt-1 transition-colors">
                     {member.role
                       .replace("—", "·")
                       .toLowerCase()
@@ -482,7 +553,7 @@ export default function Cadre() {
                       {member.email && (
                         <a
                           href={`mailto:${member.email}`}
-                          className="text-white/35 hover:text-white/80 transition-colors"
+                          className="text-white/35 hover:text-white/85 transition-colors"
                         >
                           {member.email}
                         </a>
@@ -492,22 +563,30 @@ export default function Cadre() {
                           href={member.profileUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#e05638] hover:text-white transition-colors"
+                          className="inline-block text-[#e05638] hover:text-white hover:translate-x-0.5 hover:-translate-y-0.5 transition-all"
                         >
                           ↗
                         </a>
                       )}
                     </div>
                   )}
-                </div>
+                </motion.div>
               );
 
               const TierLabel = ({ text }: { text: string }) => (
-                <div className="text-center mb-10">
-                  <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-white/35">
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.5 }}
+                  className="flex items-center justify-center gap-4 mb-10"
+                >
+                  <span className="h-px w-10 bg-gradient-to-r from-transparent to-white/20" />
+                  <span className="font-mono text-[10px] tracking-[0.3em] uppercase text-white/40">
                     {text}
                   </span>
-                </div>
+                  <span className="h-px w-10 bg-gradient-to-l from-transparent to-white/20" />
+                </motion.div>
               );
 
               return (
@@ -523,8 +602,8 @@ export default function Cadre() {
                   <div className="w-full">
                     <TierLabel text="Deans" />
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
-                      {deans.map((m) => (
-                        <Person key={m.code} member={m} />
+                      {deans.map((m, i) => (
+                        <Person key={m.code} member={m} delay={i * 0.08} />
                       ))}
                     </div>
                   </div>
@@ -533,8 +612,8 @@ export default function Cadre() {
                   <div className="w-full max-w-3xl">
                     <TierLabel text="Dept. of EIE · Faculty Advisory" />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-12">
-                      {faculty.map((m) => (
-                        <Person key={m.code} member={m} showCreds />
+                      {faculty.map((m, i) => (
+                        <Person key={m.code} member={m} showCreds delay={i * 0.1} />
                       ))}
                     </div>
                   </div>
@@ -543,8 +622,8 @@ export default function Cadre() {
                   <div className="w-full max-w-2xl">
                     <TierLabel text="Core Student Committee" />
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-10">
-                      {core.map((m) => (
-                        <Person key={m.code} member={m} />
+                      {core.map((m, i) => (
+                        <Person key={m.code} member={m} delay={i * 0.1} />
                       ))}
                     </div>
                   </div>
