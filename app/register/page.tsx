@@ -304,7 +304,7 @@ export default function RegisterPage() {
       <Header />
 
       {/* Page Header */}
-      <section className="pt-28 sm:pt-32 pb-10 px-5 sm:px-8 md:px-12 lg:px-16 max-w-[1440px] mx-auto">
+      <section className="pt-32 sm:pt-36 pb-12 px-5 sm:px-8 md:px-12 lg:px-16 max-w-[1440px] mx-auto">
         <div className="pb-8 border-b-2 border-[#050401]">
           <div className="inline-flex items-center gap-2 mb-4 bg-[#FC5130] text-[#EAE8E1] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] tabular-nums">
             {counts.all} OPEN &amp; UPCOMING · JAN–APR 2027

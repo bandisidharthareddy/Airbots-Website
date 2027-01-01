@@ -127,7 +127,7 @@ export default function ArsenalPage() {
       <Header />
 
       {/* Top Banner & Page Header */}
-      <section className="pt-28 sm:pt-32 pb-8 sm:pb-12 px-4 sm:px-8 md:px-16 max-w-[1440px] mx-auto relative z-10">
+      <section className="pt-32 sm:pt-36 pb-10 sm:pb-12 px-5 sm:px-8 md:px-16 max-w-[1440px] mx-auto relative z-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 sm:pb-8 border-b border-[#050401]/20">
           <div>
             <div className="flex items-center gap-2.5 mb-2">

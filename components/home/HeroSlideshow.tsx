@@ -300,7 +300,7 @@ export default function HeroSlideshow() {
         </motion.div>
 
         {/* Monolithic Copy */}
-        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16 flex flex-col justify-end pb-12 sm:pb-16">
+        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16 pt-28 sm:pt-32 pb-14 sm:pb-20 flex flex-col justify-end">
           <div className="max-w-3xl">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -443,7 +443,7 @@ export default function HeroSlideshow() {
       {/* =====================================================================
           CONCRETE DAYLIGHT DIVISION INDEX — Ghost White / Graphite / Tomato / Sky
           ===================================================================== */}
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16 py-16 sm:py-24">
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16 py-20 sm:py-28">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -471,24 +471,24 @@ export default function HeroSlideshow() {
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           style={{ transformOrigin: "0% 50%" }}
-          className="h-[3px] w-full bg-[#050401] mb-8"
+          className="h-[3px] w-full bg-[#050401] mb-10 sm:mb-12"
           aria-hidden="true"
         />
 
-        {/* Effect 12: Staggered Bento Grid with 3D Tilt + Shared Reticle */}
+        {/* Effect 12: Staggered Bento Grid with Distinct Gaps, 3D Tilt & Shared Reticle */}
         <motion.div
           variants={STAGGER_CONTAINER}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
           onMouseLeave={() => setHoveredCard(null)}
-          className="flex flex-col border border-[#050401]/15"
+          className="flex flex-col gap-5 sm:gap-6"
         >
           {/* Row 1: 2/3 Primary (Liquid Tomato Blend) + 1/3 Featured (Liquid Graphite Blend) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#050401]/15">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
             <TiltBlock
               onMouseEnter={() => setHoveredCard("register")}
-              className="lg:col-span-8 lg:border-r border-b lg:border-b-0 border-[#050401]/15"
+              className="lg:col-span-8 border border-[#050401]/20"
             >
               {hoveredCard === "register" && <SharedReticle />}
               <Link
@@ -530,7 +530,7 @@ export default function HeroSlideshow() {
 
             <TiltBlock
               onMouseEnter={() => setHoveredCard("arsenal")}
-              className="lg:col-span-4"
+              className="lg:col-span-4 border border-[#050401]/20"
             >
               {hoveredCard === "arsenal" && <SharedReticle />}
               <Link
@@ -577,11 +577,11 @@ export default function HeroSlideshow() {
             </TiltBlock>
           </div>
 
-          {/* Row 2: Secondary 1/2 + 1/2 (Bright Sky Accent + Ghost White) */}
-          <div className="grid grid-cols-1 md:grid-cols-2">
+          {/* Row 2: Secondary 1/2 + 1/2 (Bright Sky Accent + Stone) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             <TiltBlock
               onMouseEnter={() => setHoveredCard("about")}
-              className="md:border-r border-b md:border-b-0 border-[#050401]/15"
+              className="border border-[#050401]/20"
             >
               {hoveredCard === "about" && <SharedReticle />}
               <Link
@@ -607,7 +607,10 @@ export default function HeroSlideshow() {
               </Link>
             </TiltBlock>
 
-            <TiltBlock onMouseEnter={() => setHoveredCard("arena")}>
+            <TiltBlock
+              onMouseEnter={() => setHoveredCard("arena")}
+              className="border border-[#050401]/20"
+            >
               {hoveredCard === "arena" && <SharedReticle />}
               <Link
                 href="/arena"

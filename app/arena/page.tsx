@@ -104,7 +104,7 @@ export default function ArenaPage() {
       <Header />
 
       {/* Header */}
-      <section className="pt-28 sm:pt-32 pb-10 px-5 sm:px-8 md:px-12 lg:px-16 max-w-[1440px] mx-auto">
+      <section className="pt-32 sm:pt-36 pb-12 px-5 sm:px-8 md:px-12 lg:px-16 max-w-[1440px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-[#050401]/15">
           <div>
             <div className="flex items-center gap-2 mb-3">
