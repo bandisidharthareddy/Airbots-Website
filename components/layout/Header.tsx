@@ -124,15 +124,8 @@ export default function Header() {
     let isTicking = false;
 
     const updateScrollMetrics = () => {
-      const hero = document.getElementById("hero-scene");
-      if (hero) {
-        const rect = hero.getBoundingClientRect();
-        setIsRail((prev) => {
-          if (prev) {
-            return rect.bottom <= window.innerHeight + 80;
-          }
-          return rect.bottom <= window.innerHeight - 20;
-        });
+      if (pathname === "/") {
+        setIsRail((prev) => (prev ? window.scrollY > 80 : window.scrollY > 140));
       } else {
         setIsRail(window.scrollY > 90);
       }

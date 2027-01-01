@@ -18,6 +18,8 @@ export default function FloralBackdrop({ className = "" }: FloralBackdropProps) 
       style={{
         backgroundImage: "url('/images/floral-concrete-bg.jpg')",
         backgroundSize: "520px auto",
+        maskImage: "linear-gradient(to bottom, transparent 0%, black 16%, black 94%, transparent 100%)",
+        WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 16%, black 94%, transparent 100%)",
       }}
     />
   );
