@@ -5,9 +5,7 @@ import {
   motion,
   AnimatePresence,
   useInView,
-  useMotionValue,
-  useSpring,
-  useTransform,
+  animate,
 } from "framer-motion";
 import { Link } from "next-view-transitions";
 import { ChevronLeft, ChevronRight, ArrowUpRight, Pause, Play } from "lucide-react";
@@ -83,21 +81,24 @@ const URGENT_EVENTS = [
 
 function CountUp({ to, suffix = "" }: { to: number; suffix?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.5 });
-  const raw = useMotionValue(0);
-  const smooth = useSpring(raw, { stiffness: 180, damping: 28, mass: 0.6 });
-  const rounded = useTransform(smooth, (v) => `${Math.round(v)}${suffix}`);
+  const inView = useInView(ref, { once: true, amount: 0.1 });
+  const [val, setVal] = useState(0);
 
   useEffect(() => {
-    if (inView) {
-      raw.set(to);
-    }
-  }, [inView, to, raw]);
+    if (!inView) return;
+    const controls = animate(0, to, {
+      duration: 1.0,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: (latest) => setVal(Math.round(latest)),
+    });
+    return () => controls.stop();
+  }, [inView, to]);
 
   return (
-    <motion.span ref={ref} className="tabular-nums">
-      {rounded}
-    </motion.span>
+    <span ref={ref} className="tabular-nums">
+      {val}
+      {suffix}
+    </span>
   );
 }
 
@@ -107,12 +108,12 @@ function SharedReticle() {
       layoutId="division-hover-reticle"
       transition={SWITCH_SPRING}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 border border-[#C84B24]"
+      className="pointer-events-none absolute inset-0 z-20 border border-[#C85A32]"
     >
-      <span className="absolute -top-px -left-px w-2.5 h-2.5 border-t-2 border-l-2 border-[#C84B24]" />
-      <span className="absolute -top-px -right-px w-2.5 h-2.5 border-t-2 border-r-2 border-[#C84B24]" />
-      <span className="absolute -bottom-px -left-px w-2.5 h-2.5 border-b-2 border-l-2 border-[#C84B24]" />
-      <span className="absolute -bottom-px -right-px w-2.5 h-2.5 border-b-2 border-r-2 border-[#C84B24]" />
+      <span className="absolute -top-px -left-px w-3 h-3 border-t-2 border-l-2 border-[#C85A32]" />
+      <span className="absolute -top-px -right-px w-3 h-3 border-t-2 border-r-2 border-[#C85A32]" />
+      <span className="absolute -bottom-px -left-px w-3 h-3 border-b-2 border-l-2 border-[#C85A32]" />
+      <span className="absolute -bottom-px -right-px w-3 h-3 border-b-2 border-r-2 border-[#C85A32]" />
     </motion.span>
   );
 }
@@ -144,13 +145,13 @@ export default function HeroSlideshow() {
           HERO CAROUSEL (01 / 04) — Warm espresso photo frame + clip-path wipe
           ===================================================================== */}
       <section className="relative w-full h-[88vh] min-h-[580px] max-h-[900px] overflow-hidden bg-[#14110F] border-b border-[#F2EAE0]/10">
-        <AnimatePresence mode="wait" initial={false}>
+        <AnimatePresence mode="sync" initial={false}>
           <motion.div
             key={current.src}
-            initial={{ clipPath: "inset(0% 0% 0% 100%)", opacity: 0.7 }}
-            animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
-            exit={{ clipPath: "inset(0% 100% 0% 0%)", opacity: 0.5 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ clipPath: "inset(0% 0% 0% 100%)", opacity: 0.9, scale: 1.03 }}
+            animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, transition: { duration: 0.55 } }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0 will-change-[transform,opacity,clip-path]"
           >
             <img
