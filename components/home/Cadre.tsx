@@ -42,7 +42,7 @@ const STRATEGIC_PILLARS: Pillar[] = [
   },
 ];
 
-export type CadreTier = "faculty" | "core" | "founders";
+export type CadreTier = "admin" | "faculty" | "core" | "founders";
 
 export interface CadreMember {
   role: string;
@@ -52,15 +52,87 @@ export interface CadreMember {
   status: string;
   division: string;
   tier: CadreTier;
+  photo?: string;
+  email?: string;
+  credentials?: string;
+  profileUrl?: string;
 }
 
 const CADRE_ROSTER: CadreMember[] = [
-  // TIER 1: FACULTY & ACADEMIC PATRONAGE
+  // TIER 0: INSTITUTIONAL LEADERSHIP (PRINCIPAL & DEANS)
+  {
+    role: "PRINCIPAL",
+    code: "PRIN-VNR",
+    title: "Dr. B. Chennakesava Rao",
+    domain: "Principal, VNRVJIET & Chairperson, IQAC · Institutional Leadership & Strategic Vision",
+    credentials: "Principal, VNR Vignana Jyothi Institute of Engineering & Technology",
+    email: "principal@vnrvjiet.ac.in",
+    photo: "/images/faculty/dr-chennakesava-rao.jpg",
+    profileUrl: "https://docs.vnrvjiet.ac.in/assets/pdfs/Director-Profile-Dr-Chennakesavarao.pdf",
+    status: "PRINCIPAL",
+    division: "ADMINISTRATION",
+    tier: "admin",
+  },
+  {
+    role: "DEAN — ADMINISTRATION",
+    code: "DEAN-ADM",
+    title: "Dr. S. Rajendra Prasad",
+    domain: "Dean – Administration, VNRVJIET · Institutional Operations & Infrastructure Oversight",
+    email: "deanadmin@vnrvjiet.in",
+    photo: "/images/faculty/dr-rajendra-prasad.webp",
+    profileUrl: "https://docs.vnrvjiet.ac.in/assets/pdfs/ecedept/Faculty-and-Staff/4%20Dr%20S%20Rajendra%20Prasad.pdf",
+    status: "DEANATE",
+    division: "ADMINISTRATION",
+    tier: "admin",
+  },
+  {
+    role: "DEAN — ACADEMICS",
+    code: "DEAN-ACA",
+    title: "Dr. Y. Shivraj Narayan",
+    domain: "Dean – Academics, VNRVJIET · Academic Governance & Curriculum Programs",
+    email: "deanacademics@vnrvjiet.in",
+    photo: "/images/faculty/dr-shivraj-narayan.webp",
+    profileUrl: "https://docs.vnrvjiet.ac.in/assets/pdfs/mechdept/faculty/10Dr%20Y%20Shivaraj%20Narayan.pdf",
+    status: "DEANATE",
+    division: "ACADEMICS",
+    tier: "admin",
+  },
+  {
+    role: "DEAN — IQAC",
+    code: "DEAN-IQAC",
+    title: "Dr. A. Mallika",
+    domain: "Dean – IQAC & Professor, Dept. of Civil Engineering · Internal Quality Assurance Cell",
+    credentials: "Professor, CE · Dean – IQAC",
+    email: "deaniqac@vnrvjiet.in",
+    photo: "/images/faculty/dr-a-mallika.webp",
+    profileUrl: "https://docs.vnrvjiet.ac.in/assets/pdfs/civildept/facuity-25-07-23/1-Dr-A-Mallika.pdf",
+    status: "DEANATE",
+    division: "QUALITY ASSURANCE",
+    tier: "admin",
+  },
+  {
+    role: "DEAN — STUDENT PROGRESSION",
+    code: "DEAN-STU",
+    title: "Dr. T. Srinivasa Rao",
+    domain: "Dean – Student Progression, VNRVJIET · Strategic Oversight & Inter-Collegiate Competition Approval",
+    email: "deanstudentprogression@vnrvjiet.in",
+    photo: "/images/faculty/dr-srinivasa-rao.webp",
+    profileUrl: "https://docs.vnrvjiet.ac.in/assets/pdfs/TSR.pdf",
+    status: "DEANATE",
+    division: "STUDENT PROGRESSION",
+    tier: "admin",
+  },
+
+  // TIER 1: FACULTY ADVISORY & DEPT. OF EIE
   {
     role: "FACULTY COORDINATOR",
     code: "FAC-COORD",
-    title: "Dr. Senthil Kumar Selvaraj",
+    title: "Dr. S. Senthil Kumar",
     domain: "Assistant Professor, Dept. of EIE · Faculty Coordinator & Research Lead, AIRBOTS VNRVJIET",
+    credentials: "Ph.D. Robotics & Automation (Anna Univ., 2018) · M.E. Process Control & Instrumentation (Annamalai, 2009) · B.E. EIE (2006)",
+    email: "senthilkumar_s@vnrvjiet.in",
+    photo: "/images/faculty/dr-senthil-kumar.png",
+    profileUrl: "https://www.vnrvjiet.ac.in/departments/ei/faculty/dr-s-senthil-kumar",
     status: "FACULTY LEAD",
     division: "DEPT. OF EIE",
     tier: "faculty",
@@ -68,19 +140,14 @@ const CADRE_ROSTER: CadreMember[] = [
   {
     role: "HEAD OF DEPARTMENT",
     code: "HOD-EIE",
-    title: "Dr. M. Harikrishna",
-    domain: "Professor & HoD, Dept. of Electronics & Instrumentation Engineering · Academic Patronage & Lab Allocation",
+    title: "Dr. Harikrishna Mulam",
+    domain: "Associate Professor & HoD, Dept. of Electronics & Instrumentation Engineering · Academic Patronage & Lab Allocation",
+    credentials: "Ph.D. Biomedical Engineering (Osmania Univ., 2022) · M.Tech. Instrumentation & Control (JNTUK, 2010) · B.Tech. EIE (JNTUH, 2001)",
+    email: "harikrishna_m@vnrvjiet.in",
+    photo: "/images/faculty/dr-harikrishna-mulam.jpg",
+    profileUrl: "https://www.vnrvjiet.ac.in/departments/ei/faculty/dr-harikrishna-mulam",
     status: "DEPT. HEAD",
-    division: "ADMINISTRATION",
-    tier: "faculty",
-  },
-  {
-    role: "DEAN PROGRESSION",
-    code: "DEAN-STU",
-    title: "Dr. T. Srinivasa Rao",
-    domain: "Dean Student Progression, VNRVJIET · Strategic Oversight & Inter-Collegiate Competition Approval",
-    status: "DEANATE",
-    division: "INSTITUTION",
+    division: "DEPT. OF EIE",
     tier: "faculty",
   },
 
@@ -133,8 +200,22 @@ const TIER_CONFIG: Record<
     headerBannerText: string;
   }
 > = {
+  admin: {
+    tierName: "INSTITUTIONAL LEADERSHIP · PRINCIPAL & DEANS",
+    tierBadge: "VNRVJIET GOVERNANCE",
+    rowBg: "bg-[#121622]/70",
+    rowHover: "hover:bg-[#192030]/85",
+    borderAccent: "border-l-4 border-l-[#a78bfa]",
+    dotColor: "bg-[#a78bfa]",
+    roleColor: "text-[#c4b5fd]",
+    divisionColor: "text-[#a78bfa]",
+    badgeStyle: "border-[#a78bfa]/40 bg-[#a78bfa]/15 text-[#c4b5fd]",
+    headerBannerBg: "bg-[#0e121d]",
+    headerBannerBorder: "border-[#a78bfa]/30",
+    headerBannerText: "text-[#c4b5fd]",
+  },
   faculty: {
-    tierName: "DIVISION 01 · FACULTY ADVISORY & ACADEMIC PATRONAGE",
+    tierName: "DIVISION 01 · FACULTY ADVISORY & DEPT. OF EIE",
     tierBadge: "ACADEMIC LEADERSHIP",
     rowBg: "bg-[#0a1828]/60",
     rowHover: "hover:bg-[#0f243a]/80",
@@ -185,7 +266,7 @@ export default function Cadre() {
           PART 1: THE DIRECTORATE (TRANSLUCENT CONTINUOUS BACKGROUND)
           Left gutter lg:pl-48 xl:pl-56 guarantees ZERO text behind left rail
           ===================================================================== */}
-      <div className="w-full airbots-glass-panel py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:pl-48 lg:pr-12 xl:pl-56 xl:pr-16 border-t border-b border-[#22262a]">
+      <div className="w-full airbots-glass-panel py-20 sm:py-28 px-4 sm:px-8 md:px-12 lg:px-12 xl:px-16 border-t border-b border-[#22262a]">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-16 sm:gap-24">
           
           {/* Section Eyebrow & Headline */}
@@ -336,7 +417,7 @@ export default function Cadre() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#22262a]">
-                  {(["faculty", "core", "founders"] as CadreTier[]).map((tierKey) => {
+                  {(["admin", "faculty", "core", "founders"] as CadreTier[]).map((tierKey) => {
                     const config = TIER_CONFIG[tierKey];
                     const members = CADRE_ROSTER.filter((m) => m.tier === tierKey);
                     return (
@@ -376,17 +457,51 @@ export default function Cadre() {
                               </span>
                             </td>
                             <td className="py-4 px-4 align-top">
-                              <div className="font-sans font-semibold text-sm sm:text-base text-[#f0f2f5]">
-                                {member.title}
+                              <div className="flex items-start gap-3">
+                                {member.photo && (
+                                  <img
+                                    src={member.photo}
+                                    alt={member.title}
+                                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover object-top border border-white/15 bg-[#131619] flex-shrink-0 shadow-md"
+                                  />
+                                )}
+                                <div>
+                                  <div className="font-sans font-semibold text-sm sm:text-base text-[#f0f2f5]">
+                                    {member.title}
+                                  </div>
+                                  <span className={`font-mono text-[11px] ${config.divisionColor} block mt-0.5 font-medium`}>
+                                    {member.division}
+                                  </span>
+                                  {member.email && (
+                                    <a
+                                      href={`mailto:${member.email}`}
+                                      className="font-mono text-[10px] text-[#9ca3af] hover:text-[#f0f2f5] block mt-0.5 underline-offset-2 hover:underline"
+                                    >
+                                      {member.email}
+                                    </a>
+                                  )}
+                                </div>
                               </div>
-                              <span className={`font-mono text-[11px] ${config.divisionColor} block mt-0.5 font-medium`}>
-                                {member.division}
-                              </span>
                             </td>
                             <td className="py-4 px-4 align-top">
                               <p className="font-sans text-xs sm:text-sm text-[#9ca3af] leading-relaxed max-w-xl">
                                 {member.domain}
                               </p>
+                              {member.credentials && (
+                                <p className="font-mono text-[10px] text-[#fff0c6]/65 leading-relaxed mt-1.5 max-w-xl">
+                                  {member.credentials}
+                                </p>
+                              )}
+                              {member.profileUrl && (
+                                <a
+                                  href={member.profileUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-block font-mono text-[10px] text-[#8bd7d2] hover:text-[#ff8d51] mt-1.5 uppercase tracking-wider font-semibold"
+                                >
+                                  Official Profile →
+                                </a>
+                              )}
                             </td>
                             <td className="py-4 px-4 align-top text-right">
                               <span className={`inline-block px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider uppercase border rounded ${config.badgeStyle}`}>
@@ -410,7 +525,7 @@ export default function Cadre() {
           PART 2: RECRUITMENT INTAKE (TRANSLUCENT CONTINUOUS BACKGROUND)
           Left gutter lg:pl-48 xl:pl-56 guarantees ZERO text behind left rail
           ===================================================================== */}
-      <div id="intake-section" className="w-full airbots-glass-panel text-[#f0f2f5] py-20 px-4 sm:px-8 md:px-12 lg:pl-48 lg:pr-12 xl:pl-56 xl:pr-16 border-t border-[#22262a]">
+      <div id="intake-section" className="w-full airbots-glass-panel text-[#f0f2f5] py-20 px-4 sm:px-8 md:px-12 lg:px-12 xl:px-16 border-t border-[#22262a]">
         <div className="max-w-[1440px] mx-auto flex flex-col gap-10">
           
           {/* Constructivist Poster Banner on Dark Translucent Surface */}
