@@ -49,7 +49,7 @@ const SPEC_COLUMNS = [
 export default function Footer() {
   return (
     <div className="w-full relative z-20">
-      <LiquidDivider topColor="#EAE8E1" bottomColor="#303036" />
+      <LiquidDivider topColor="transparent" bottomColor="#303036" />
       <footer className="w-full bg-[#303036] text-[#EAE8E1] relative">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16">
         <div className="grid grid-cols-1 md:grid-cols-12 border-b border-[#EAE8E1]/20">

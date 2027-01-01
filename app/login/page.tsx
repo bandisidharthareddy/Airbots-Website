@@ -51,7 +51,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#EAE8E1] text-[#050401] flex flex-col justify-between selection:bg-[#FC5130] selection:text-[#EAE8E1]">
+    <div className="min-h-screen bg-transparent text-[#050401] flex flex-col justify-between selection:bg-[#FC5130] selection:text-[#EAE8E1]">
       <header className="w-full max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
         <Link
           href="/"

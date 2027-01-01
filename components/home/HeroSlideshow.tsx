@@ -444,7 +444,7 @@ export default function HeroSlideshow() {
       {/* =====================================================================
           CONCRETE DAYLIGHT DIVISION INDEX + FLORAL DEPTH & LIQUID BOUNDARY
           ===================================================================== */}
-      <LiquidDivider topColor="#050401" bottomColor="#EAE8E1" className="-mt-1" />
+      <LiquidDivider topColor="#050401" bottomColor="transparent" flip className="-mt-1" />
       <section className="relative overflow-hidden max-w-full bg-transparent">
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16 py-20 sm:py-28">
         <motion.div

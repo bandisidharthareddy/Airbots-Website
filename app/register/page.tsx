@@ -319,7 +319,7 @@ export default function RegisterPage() {
       </section>
 
       {/* Filters & Search (distinct band) */}
-      <section className="w-full bg-[#E0DDD4] border-b-2 border-[#050401] py-6">
+      <section className="w-full bg-[#E0DDD4]/75 border-b-2 border-[#050401] py-6">
         <div className="px-5 sm:px-8 md:px-12 lg:px-16 max-w-[1440px] mx-auto">
         <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4">
           <div className="flex flex-nowrap sm:flex-wrap overflow-x-auto gap-2 pb-1 -mx-5 px-5 sm:mx-0 sm:px-0">
@@ -380,7 +380,7 @@ export default function RegisterPage() {
                 className={`py-7 px-4 sm:px-6 flex flex-col lg:flex-row lg:items-start justify-between gap-6 transition-colors ${
                   comp.status === "urgent"
                     ? "liquid-tomato border-l-4 border-l-[#FC5130]"
-                    : "bg-[#EAE8E1] hover:bg-[#E0DDD4]"
+                    : "bg-[#EAE8E1]/75 hover:bg-[#E0DDD4]/90"
                 }`}
               >
                 <div className="flex-1 min-w-0">

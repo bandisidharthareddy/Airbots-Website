@@ -151,7 +151,7 @@ export default function TelemetryPage() {
   };
 
   return (
-    <main className="w-full min-h-screen bg-[#EAE8E1] text-[#050401] font-mono relative overflow-x-hidden select-none">
+    <main className="w-full min-h-screen bg-transparent text-[#050401] font-mono relative overflow-x-hidden select-none">
       <Header />
 
       {/* Hero Header */}

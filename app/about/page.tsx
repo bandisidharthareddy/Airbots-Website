@@ -9,7 +9,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function AboutPage() {
   return (
-    <main className="w-full min-h-screen bg-[#EAE8E1] text-[#303036] font-mono relative overflow-x-hidden">
+    <main className="w-full min-h-screen bg-transparent text-[#303036] font-mono relative overflow-x-hidden">
       <Header />
 
       {/* Dedicated About Header */}

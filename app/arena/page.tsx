@@ -100,7 +100,7 @@ export default function ArenaPage() {
   }, [activeCategory, searchQuery]);
 
   return (
-    <main className="w-full min-h-screen bg-[#EAE8E1] text-[#050401] relative overflow-x-hidden">
+    <main className="w-full min-h-screen bg-transparent text-[#050401] relative overflow-x-hidden">
       <Header />
 
       {/* Header */}
@@ -128,7 +128,7 @@ export default function ArenaPage() {
       </section>
 
       {/* Tracks (Distinct stone band) */}
-      <section className="w-full bg-[#E0DDD4] border-t-2 border-b-2 border-[#050401] py-16 sm:py-20">
+      <section className="w-full bg-[#E0DDD4]/75 border-t-2 border-b-2 border-[#050401] py-16 sm:py-20">
         <div className="px-5 sm:px-8 md:px-12 lg:px-16 max-w-[1440px] mx-auto">
         <div className="mb-8">
           <span className="font-mono text-xs text-[#303036] block mb-1">

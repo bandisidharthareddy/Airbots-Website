@@ -11,17 +11,18 @@ interface LiquidDividerProps {
 
 /**
  * Seamless organic marbled watercolor boundary divider.
- * Displaced fluid pigments bleed across the seam while a solid unfiltered
- * bottom backing rectangle guarantees ZERO jagged gaps at the section edge.
+ * When topColor or bottomColor is "transparent", the floral backdrop underneath
+ * shows cleanly through the swirling watercolor pigment seam.
  */
 export default function LiquidDivider({
-  topColor = "#EAE8E1",
+  topColor = "transparent",
   bottomColor = "#303036",
   flip = false,
   className = "",
 }: LiquidDividerProps) {
   const uid = useId().replace(/:/g, "");
   const filterId = `paint-smudge-${uid}`;
+  const isBottomSolid = bottomColor !== "transparent";
 
   return (
     <div
@@ -55,15 +56,15 @@ export default function LiquidDivider({
           </filter>
 
           <linearGradient id={`swirl-a-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#30BCED" stopOpacity="0.65" />
-            <stop offset="48%" stopColor="#FC5130" stopOpacity="0.58" />
-            <stop offset="100%" stopColor="#303036" stopOpacity="0.52" />
+            <stop offset="0%" stopColor="#30BCED" stopOpacity="0.62" />
+            <stop offset="48%" stopColor="#FC5130" stopOpacity="0.56" />
+            <stop offset="100%" stopColor="#303036" stopOpacity="0.50" />
           </linearGradient>
 
           <linearGradient id={`swirl-b-${uid}`} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#FC5130" stopOpacity="0.48" />
-            <stop offset="52%" stopColor="#30BCED" stopOpacity="0.52" />
-            <stop offset="100%" stopColor="#050401" stopOpacity="0.48" />
+            <stop offset="0%" stopColor="#FC5130" stopOpacity="0.46" />
+            <stop offset="52%" stopColor="#30BCED" stopOpacity="0.50" />
+            <stop offset="100%" stopColor="#050401" stopOpacity="0.42" />
           </linearGradient>
         </defs>
 
@@ -76,14 +77,17 @@ export default function LiquidDivider({
             d="M-40,66 C210,102 400,20 620,60 C820,96 1020,26 1230,70 C1330,88 1400,56 1480,64 L1480,170 L-40,170 Z"
             fill={`url(#swirl-b-${uid})`}
           />
-          <path
-            d="M-40,78 C160,48 310,98 490,72 C700,40 880,102 1090,66 C1240,42 1360,88 1480,74 L1480,170 L-40,170 Z"
-            fill={bottomColor}
-          />
+          {isBottomSolid && (
+            <path
+              d="M-40,78 C160,48 310,98 490,72 C700,40 880,102 1090,66 C1240,42 1360,88 1480,74 L1480,170 L-40,170 Z"
+              fill={bottomColor}
+            />
+          )}
         </g>
 
-        {/* Unfiltered solid bottom backing eliminates any displaced seam gaps */}
-        <rect x="0" y="102" width="1440" height="22" fill={bottomColor} />
+        {isBottomSolid && (
+          <rect x="0" y="102" width="1440" height="22" fill={bottomColor} />
+        )}
       </svg>
     </div>
   );

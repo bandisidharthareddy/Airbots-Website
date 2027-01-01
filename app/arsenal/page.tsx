@@ -123,7 +123,7 @@ export default function ArsenalPage() {
   const currentVessel = FLEET_DOSSIERS.find((v) => v.id === selectedId) || FLEET_DOSSIERS[0];
 
   return (
-    <main className="w-full min-h-screen bg-[#EAE8E1] text-[#050401] font-sans relative overflow-x-hidden select-none">
+    <main className="w-full min-h-screen bg-transparent text-[#050401] font-sans relative overflow-x-hidden select-none">
       <Header />
 
       {/* Top Banner & Page Header */}
