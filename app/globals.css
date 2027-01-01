@@ -4,11 +4,11 @@
 
 /* Reserve horizontal gutter on desktop when the floating nav morphs into the left vertical rail */
 @media (min-width: 1024px) {
-  body.airbots-rail-active main {
-    padding-left: 176px;
+  body.airbots-rail-active main > section {
+    padding-left: 196px;
     transition: padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  body:not(.airbots-rail-active) main {
+  body:not(.airbots-rail-active) main > section {
     transition: padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
@@ -241,9 +241,9 @@ p {
 /* Clean Scandinavian Engineering Panel & Card System */
 .clean-panel {
   position: relative;
-  background-color: #131619;
-  border: 1px solid rgba(240, 242, 245, 0.08);
-  border-radius: 12px;
+  background-color: #E0DDD4;
+  border: 1px solid rgba(5, 4, 1, 0.22);
+  border-radius: 0;
 }
 
 .clean-card {

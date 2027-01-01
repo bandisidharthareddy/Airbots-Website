@@ -379,37 +379,37 @@ export default function TelemetryPage() {
           <div className="w-64 h-64 sm:w-72 sm:h-72 relative flex items-center justify-center p-4 bg-[#EAE8E1] rounded-2xl border border-[#9ca3af]/20">
             <svg viewBox="0 0 200 200" className="w-full h-full">
               {/* Radar Grid Polygons */}
-              <polygon points="100,20 176,75 147,165 53,165 24,75" fill="none" stroke="rgba(139,215,210,0.15)" strokeWidth="1" />
-              <polygon points="100,45 152,83 133,145 67,145 48,83" fill="none" stroke="rgba(139,215,210,0.2)" strokeWidth="1" />
-              <polygon points="100,70 128,90 118,125 82,125 72,90" fill="none" stroke="rgba(139,215,210,0.25)" strokeWidth="1" />
+              <polygon points="100,20 176,75 147,165 53,165 24,75" fill="none" stroke="rgba(5,4,1,0.18)" strokeWidth="1" />
+              <polygon points="100,45 152,83 133,145 67,145 48,83" fill="none" stroke="rgba(5,4,1,0.22)" strokeWidth="1" />
+              <polygon points="100,70 128,90 118,125 82,125 72,90" fill="none" stroke="rgba(5,4,1,0.28)" strokeWidth="1" />
               
               {/* Axes */}
-              <line x1="100" y1="100" x2="100" y2="20" stroke="rgba(139,215,210,0.2)" strokeWidth="1" />
-              <line x1="100" y1="100" x2="176" y2="75" stroke="rgba(139,215,210,0.2)" strokeWidth="1" />
-              <line x1="100" y1="100" x2="147" y2="165" stroke="rgba(139,215,210,0.2)" strokeWidth="1" />
-              <line x1="100" y1="100" x2="53" y2="165" stroke="rgba(139,215,210,0.2)" strokeWidth="1" />
-              <line x1="100" y1="100" x2="24" y2="75" stroke="rgba(139,215,210,0.2)" strokeWidth="1" />
+              <line x1="100" y1="100" x2="100" y2="20" stroke="rgba(5,4,1,0.22)" strokeWidth="1" />
+              <line x1="100" y1="100" x2="176" y2="75" stroke="rgba(5,4,1,0.22)" strokeWidth="1" />
+              <line x1="100" y1="100" x2="147" y2="165" stroke="rgba(5,4,1,0.22)" strokeWidth="1" />
+              <line x1="100" y1="100" x2="53" y2="165" stroke="rgba(5,4,1,0.22)" strokeWidth="1" />
+              <line x1="100" y1="100" x2="24" y2="75" stroke="rgba(5,4,1,0.22)" strokeWidth="1" />
 
               {/* Data Shape in Swatch Palette */}
               <polygon
                 points="100,28 165,80 138,155 60,150 35,85"
-                fill="rgba(255,141,81,0.2)"
+                fill="rgba(252,81,48,0.18)"
                 stroke="#FC5130"
                 strokeWidth="2"
               />
               {/* Vertices */}
-              <circle cx="100" cy="28" r="3" fill="#9ca3af" />
-              <circle cx="165" cy="80" r="3" fill="#9ca3af" />
-              <circle cx="138" cy="155" r="3" fill="#9ca3af" />
-              <circle cx="60" cy="150" r="3" fill="#9ca3af" />
-              <circle cx="35" cy="85" r="3" fill="#9ca3af" />
+              <circle cx="100" cy="28" r="3" fill="#050401" />
+              <circle cx="165" cy="80" r="3" fill="#050401" />
+              <circle cx="138" cy="155" r="3" fill="#050401" />
+              <circle cx="60" cy="150" r="3" fill="#050401" />
+              <circle cx="35" cy="85" r="3" fill="#050401" />
 
               {/* Labels */}
-              <text x="100" y="14" textAnchor="middle" fill="#f0f2f5" fontSize="7" fontFamily="monospace">POWER</text>
-              <text x="180" y="78" textAnchor="start" fill="#f0f2f5" fontSize="7" fontFamily="monospace">SPEED</text>
-              <text x="150" y="176" textAnchor="middle" fill="#f0f2f5" fontSize="7" fontFamily="monospace">TORQUE</text>
-              <text x="50" y="176" textAnchor="middle" fill="#f0f2f5" fontSize="7" fontFamily="monospace">SLAM</text>
-              <text x="18" y="78" textAnchor="end" fill="#f0f2f5" fontSize="7" fontFamily="monospace">PID</text>
+              <text x="100" y="14" textAnchor="middle" fill="#050401" fontSize="8" fontWeight="700" fontFamily="monospace">POWER</text>
+              <text x="180" y="78" textAnchor="start" fill="#050401" fontSize="8" fontWeight="700" fontFamily="monospace">SPEED</text>
+              <text x="150" y="176" textAnchor="middle" fill="#050401" fontSize="8" fontWeight="700" fontFamily="monospace">TORQUE</text>
+              <text x="50" y="176" textAnchor="middle" fill="#050401" fontSize="8" fontWeight="700" fontFamily="monospace">SLAM</text>
+              <text x="18" y="78" textAnchor="end" fill="#050401" fontSize="8" fontWeight="700" fontFamily="monospace">PID</text>
             </svg>
           </div>
         </div>

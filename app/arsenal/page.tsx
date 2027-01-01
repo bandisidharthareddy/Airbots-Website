@@ -142,29 +142,29 @@ export default function ArsenalPage() {
           </div>
 
           {/* Toggle Control: Photograph vs Vector CAD Schematic */}
-          <div className="flex items-center bg-[#0d1114] p-1 rounded-lg border border-[#050401]/20">
+          <div className="flex items-center bg-[#D7D4CA] p-1 border border-[#050401]/25">
             <button
               type="button"
               onClick={() => setViewMode("render")}
-              className={`px-3.5 py-2 text-xs font-mono tracking-wider uppercase transition-colors rounded-md flex items-center gap-2 ${
+              className={`px-3.5 py-2 text-xs font-mono tracking-wider uppercase transition-colors flex items-center gap-2 ${
                 viewMode === "render"
-                  ? "bg-[#D7D4CA] text-[#050401] font-semibold border border-[#050401]/20"
+                  ? "bg-[#050401] text-[#EAE8E1] font-semibold"
                   : "text-[#303036] hover:text-[#050401]"
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${viewMode === "render" ? "bg-[#9ca3af]" : "bg-[#3b424a]"}`} />
+              <span className={`w-1.5 h-1.5 ${viewMode === "render" ? "bg-[#30BCED]" : "bg-[#303036]/40"}`} />
               <span>PHOTOGRAPH</span>
             </button>
             <button
               type="button"
               onClick={() => setViewMode("schematic")}
-              className={`px-3.5 py-2 text-xs font-mono tracking-wider uppercase transition-colors rounded-md flex items-center gap-2 ${
+              className={`px-3.5 py-2 text-xs font-mono tracking-wider uppercase transition-colors flex items-center gap-2 ${
                 viewMode === "schematic"
-                  ? "bg-[#D7D4CA] text-[#303036] font-semibold border border-[#050401]/20"
-                  : "text-[#303036] hover:text-[#303036]"
+                  ? "bg-[#050401] text-[#EAE8E1] font-semibold"
+                  : "text-[#303036] hover:text-[#050401]"
               }`}
             >
-              <span className={`w-1.5 h-1.5 rounded-full ${viewMode === "schematic" ? "bg-[#FC5130]" : "bg-[#3b424a]"}`} />
+              <span className={`w-1.5 h-1.5 ${viewMode === "schematic" ? "bg-[#FC5130]" : "bg-[#303036]/40"}`} />
               <span>CAD ORTHOGRAPHIC</span>
             </button>
           </div>
@@ -220,8 +220,8 @@ export default function ArsenalPage() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
           >
             {/* Left 7 Columns: Media Stage */}
-            <div className="lg:col-span-7 clean-panel p-4 md:p-6 rounded-2xl border border-[#050401]/20 bg-[#E0DDD4] overflow-hidden">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-[#050401]/20 bg-[#0d1114]">
+            <div className="lg:col-span-7 p-4 md:p-6 border-2 border-[#050401] bg-[#E0DDD4] overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#050401]/30 bg-[#050401]">
                 {viewMode === "schematic" ? (
                   <VectorSchematic vesselId={currentVessel.id} />
                 ) : (
@@ -232,42 +232,42 @@ export default function ArsenalPage() {
                 )}
 
                 {/* Top Badge */}
-                <div className="absolute top-4 left-4 flex items-center gap-2 bg-[#0d1114]/90 backdrop-blur-md rounded-md px-3 py-1 border border-[#050401]/20">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#FC5130]" />
-                  <span className="font-mono text-[10px] tracking-wider text-[#050401] uppercase font-semibold">
+                <div className="absolute top-4 left-4 flex items-center gap-2 bg-[#050401]/90 px-3 py-1.5 border border-[#EAE8E1]/20">
+                  <span className="w-1.5 h-1.5 bg-[#FC5130]" />
+                  <span className="font-mono text-[10px] tracking-wider text-[#EAE8E1] uppercase font-semibold">
                     {viewMode === "schematic" ? "CAD VECTOR ORTHOGRAPHIC" : currentVessel.category}
                   </span>
                 </div>
 
                 {/* Bottom Spec Strip (Photo Mode) */}
                 {viewMode === "render" && (
-                  <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center bg-[#0d1114]/90 backdrop-blur-md rounded-lg px-4 py-2 font-mono text-[11px] border border-[#050401]/20">
-                    <span className="text-[#303036]">{currentVessel.dimensions}</span>
-                    <span className="text-[#FC5130] font-bold">{currentVessel.weightClass}</span>
+                  <div className="absolute bottom-4 left-4 right-4 flex justify-between items-center bg-[#050401]/90 px-4 py-2 font-mono text-[11px] border border-[#EAE8E1]/20">
+                    <span className="text-[#EAE8E1]">{currentVessel.dimensions}</span>
+                    <span className="text-[#30BCED] font-bold">{currentVessel.weightClass}</span>
                   </div>
                 )}
               </div>
 
               {/* Engineering Notes */}
-              <div className="mt-5 p-5 rounded-xl bg-[#0d1114] border border-[#050401]/20">
-                <span className="font-mono text-[10px] text-[#FC5130] tracking-[0.2em] uppercase block mb-2 font-semibold">
+              <div className="mt-5 p-5 bg-[#EAE8E1] border border-[#050401]/25">
+                <span className="font-mono text-[10px] text-[#FC5130] tracking-[0.2em] uppercase block mb-2 font-bold">
                   ENGINEERING NOTES • ROOM B-321
                 </span>
-                <p className="font-sans text-sm text-[#303036] leading-relaxed">
+                <p className="font-sans text-sm text-[#050401] leading-relaxed">
                   {currentVessel.notes}
                 </p>
               </div>
             </div>
 
             {/* Right 5 Columns: Specs Dossier */}
-            <div className="lg:col-span-5 flex flex-col gap-6">
+            <div className="lg:col-span-5 flex flex-col gap-5">
               {/* Header Box */}
-              <div className="clean-panel p-6 sm:p-7 rounded-2xl border border-[#050401]/20 bg-[#E0DDD4]">
-                <div className="flex justify-between items-center mb-3">
-                  <span className="font-mono text-[11px] tracking-[0.2em] text-[#303036] uppercase font-semibold">
+              <div className="p-6 sm:p-7 border-2 border-[#050401] bg-[#E0DDD4]">
+                <div className="flex justify-between items-center gap-3 mb-3 flex-wrap">
+                  <span className="font-mono text-[11px] tracking-[0.16em] text-[#303036] uppercase font-semibold">
                     {currentVessel.tag}
                   </span>
-                  <span className="font-mono text-[10px] px-2.5 py-1 bg-[#D7D4CA] border border-[#050401]/20 text-[#FC5130] font-semibold rounded">
+                  <span className="font-mono text-[10px] px-2.5 py-1 bg-[#FC5130] text-[#EAE8E1] font-bold uppercase tracking-wider">
                     {currentVessel.performanceClass}
                   </span>
                 </div>
@@ -275,22 +275,22 @@ export default function ArsenalPage() {
                 <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#050401] tracking-tight mb-2">
                   {currentVessel.title}
                 </h2>
-                <p className="font-sans text-sm text-[#303036] mb-5">
+                <p className="font-sans text-sm text-[#303036] mb-5 leading-relaxed">
                   {currentVessel.headline}
                 </p>
 
                 {/* Core Powertrain & Avionics in Clean Tabular Typography */}
                 <div className="space-y-3 pt-4 border-t border-[#050401]/20">
                   <div>
-                    <span className="font-mono text-[#303036] text-[10px] uppercase block">POWERTRAIN • MOTORS</span>
+                    <span className="font-mono text-[#303036] text-[10px] uppercase tracking-wider block">POWERTRAIN • MOTORS</span>
                     <span className="font-mono text-xs sm:text-sm text-[#050401] font-semibold">{currentVessel.powertrain}</span>
                   </div>
                   <div>
-                    <span className="font-mono text-[#303036] text-[10px] uppercase block">AVIONICS • CONTROL</span>
+                    <span className="font-mono text-[#303036] text-[10px] uppercase tracking-wider block">AVIONICS • CONTROL</span>
                     <span className="font-mono text-xs sm:text-sm text-[#050401] font-semibold">{currentVessel.avionics}</span>
                   </div>
                   <div>
-                    <span className="font-mono text-[#303036] text-[10px] uppercase block">PEAK VELOCITY</span>
+                    <span className="font-mono text-[#303036] text-[10px] uppercase tracking-wider block">PEAK VELOCITY</span>
                     <span className="font-mono text-xs sm:text-sm text-[#FC5130] font-bold">{currentVessel.maxVelocity}</span>
                   </div>
                 </div>
@@ -299,7 +299,7 @@ export default function ArsenalPage() {
               {/* 4 Discrete Specs Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 {currentVessel.specs.map((item, idx) => (
-                  <div key={idx} className="p-4 rounded-xl bg-[#E0DDD4] border border-[#050401]/20 hover:border-[#050401]/40 transition-all">
+                  <div key={idx} className="p-4 bg-[#EAE8E1] border border-[#050401]/25 hover:border-[#FC5130] transition-colors">
                     <span className="font-mono text-[9px] text-[#303036] tracking-widest uppercase block mb-1">
                       {item.label}
                     </span>
@@ -316,7 +316,7 @@ export default function ArsenalPage() {
               {/* CTA Button */}
               <Link
                 href="/cadre-intake"
-                className="clean-btn-primary w-full py-4 font-mono text-xs font-bold tracking-[0.2em] uppercase text-center rounded-xl flex items-center justify-center gap-2 "
+                className="w-full py-4 bg-[#FC5130] hover:bg-[#050401] text-[#EAE8E1] border-2 border-[#050401] font-mono text-xs font-bold tracking-[0.16em] uppercase text-center transition-colors flex items-center justify-center gap-2"
               >
                 <span>JOIN THE ENGINEERING SQUAD FOR THIS ROBOT</span>
                 <span>→</span>
