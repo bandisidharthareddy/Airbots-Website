@@ -47,7 +47,9 @@ const SPEC_COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#303036] text-[#EAE8E1] border-t-4 border-[#050401] relative z-20">
+    <div className="w-full relative z-20">
+      <div className="w-full h-14 liquid-footer-bleed" aria-hidden="true" />
+      <footer className="w-full bg-[#303036] text-[#EAE8E1] relative">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16">
         <div className="grid grid-cols-1 md:grid-cols-12 border-b border-[#EAE8E1]/20">
           <div className="md:col-span-6 py-10 md:pr-8 md:border-r border-[#EAE8E1]/20 flex items-start gap-4">
@@ -135,5 +137,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </div>
   );
 }

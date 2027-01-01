@@ -152,13 +152,33 @@ html, body {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Raw Architectural Grid Concrete on Ghost White */
+/* Raw Architectural Grid Concrete on Off-White */
 .concrete-surface {
   background-color: #EAE8E1;
   background-image:
-    linear-gradient(to right, rgba(48, 48, 54, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(48, 48, 54, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(48, 48, 54, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(48, 48, 54, 0.045) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+/* Liquid Color-Bleed Surfaces (exact 5-color palette blending smoothly) */
+.liquid-tomato {
+  background: linear-gradient(135deg, #EAE8E1 0%, #eadbd4 52%, rgba(252, 81, 48, 0.28) 100%);
+}
+.liquid-graphite {
+  background: linear-gradient(135deg, #3a3a42 0%, #303036 52%, #111013 100%);
+}
+.liquid-sky {
+  background: linear-gradient(135deg, #30BCED 0%, #7ad3ef 58%, #d4e8ec 100%);
+}
+.liquid-stone {
+  background: linear-gradient(135deg, #EAE8E1 0%, #e1ddd4 55%, #cfd5d8 100%);
+}
+.liquid-ticker {
+  background: linear-gradient(90deg, #050401 0%, #303036 36%, #FC5130 70%, #30BCED 100%);
+}
+.liquid-footer-bleed {
+  background: linear-gradient(180deg, #EAE8E1 0%, rgba(48, 48, 54, 0.35) 55%, #303036 100%);
 }
 
 /* Brutalist Monolithic Headlines */

@@ -429,7 +429,7 @@ export default function HeroSlideshow() {
       {/* =====================================================================
           EFFECT 10: CONTINUOUS BRUTALIST TELEMETRY TICKER RIBBON
           ===================================================================== */}
-      <div className="w-full overflow-hidden bg-[#050401] text-[#EAE8E1] border-b-2 border-[#050401] py-3">
+      <div className="w-full overflow-hidden liquid-ticker text-[#EAE8E1] py-3">
         <div className="animate-marquee flex items-center gap-10 whitespace-nowrap font-mono text-[11px] font-semibold tracking-[0.2em] uppercase">
           {[...TICKER_ITEMS, ...TICKER_ITEMS, ...TICKER_ITEMS].map((item, i) => (
             <span key={i} className="inline-flex items-center gap-10">
@@ -482,18 +482,18 @@ export default function HeroSlideshow() {
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
           onMouseLeave={() => setHoveredCard(null)}
-          className="flex flex-col border-2 border-[#050401]"
+          className="flex flex-col border border-[#050401]/15"
         >
-          {/* Row 1: 2/3 Primary (Tomato Accent Highlight) + 1/3 Featured (Graphite Block) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 border-b-2 border-[#050401]">
+          {/* Row 1: 2/3 Primary (Liquid Tomato Blend) + 1/3 Featured (Liquid Graphite Blend) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-[#050401]/15">
             <TiltBlock
               onMouseEnter={() => setHoveredCard("register")}
-              className="lg:col-span-8 lg:border-r-2 border-b-2 lg:border-b-0 border-[#050401]"
+              className="lg:col-span-8 lg:border-r border-b lg:border-b-0 border-[#050401]/15"
             >
               {hoveredCard === "register" && <SharedReticle />}
               <Link
                 href="/register"
-                className="group relative h-full flex flex-col justify-between p-7 sm:p-10 bg-[#EAE8E1] hover:bg-[#e4dcd8] transition-colors"
+                className="group relative h-full flex flex-col justify-between p-7 sm:p-10 liquid-tomato transition-opacity hover:opacity-95"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
@@ -535,7 +535,7 @@ export default function HeroSlideshow() {
               {hoveredCard === "arsenal" && <SharedReticle />}
               <Link
                 href="/arsenal"
-                className="group relative h-full flex flex-col justify-between p-7 sm:p-10 bg-[#303036] hover:bg-[#050401] text-[#EAE8E1] transition-colors"
+                className="group relative h-full flex flex-col justify-between p-7 sm:p-10 liquid-graphite text-[#EAE8E1] transition-opacity hover:opacity-95"
               >
                 <div>
                   <div className="flex items-center justify-between gap-4 mb-6">
@@ -581,12 +581,12 @@ export default function HeroSlideshow() {
           <div className="grid grid-cols-1 md:grid-cols-2">
             <TiltBlock
               onMouseEnter={() => setHoveredCard("about")}
-              className="md:border-r-2 border-b-2 md:border-b-0 border-[#050401]"
+              className="md:border-r border-b md:border-b-0 border-[#050401]/15"
             >
               {hoveredCard === "about" && <SharedReticle />}
               <Link
                 href="/about"
-                className="group relative h-full flex flex-col justify-between p-7 sm:p-8 bg-[#30BCED] hover:bg-[#1aaee3] text-[#050401] transition-colors"
+                className="group relative h-full flex flex-col justify-between p-7 sm:p-8 liquid-sky text-[#050401] transition-opacity hover:opacity-95"
               >
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <span className="font-mono text-xs font-bold text-[#050401] tracking-[0.12em] uppercase">
@@ -611,7 +611,7 @@ export default function HeroSlideshow() {
               {hoveredCard === "arena" && <SharedReticle />}
               <Link
                 href="/arena"
-                className="group relative h-full flex flex-col justify-between p-7 sm:p-8 bg-[#EAE8E1] hover:bg-[#e0ded6] text-[#050401] transition-colors"
+                className="group relative h-full flex flex-col justify-between p-7 sm:p-8 liquid-stone text-[#050401] transition-opacity hover:opacity-95"
               >
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <span className="font-mono text-xs font-bold text-[#303036] tracking-[0.12em] uppercase tabular-nums">
