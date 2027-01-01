@@ -286,13 +286,26 @@ export default function Header() {
 
               <div className="bg-[#22262a] w-[1px] h-4 flex-shrink-0" />
 
-              <Link
-                href="/portal"
-                className="font-mono text-[10px] font-semibold tracking-wider transition-all rounded-full px-3.5 py-1.5 bg-[#131619] hover:bg-[#181c20] text-[#f0f2f5] border border-[#2c3238] hover:border-[#e05638] flex items-center flex-shrink-0"
+              <motion.div
+                whileTap={{ scale: 0.97 }}
+                whileHover="hover"
+                transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                className="flex-shrink-0"
               >
-                <span>PORTAL</span>
-                <span className="ml-1 text-[#e05638]">→</span>
-              </Link>
+                <Link
+                  href="/portal"
+                  className="font-mono text-[10px] font-semibold tracking-wider transition-colors rounded-full px-3.5 py-1.5 bg-[#131619] hover:bg-[#181c20] text-[#f0f2f5] border border-[#2c3238] hover:border-[#e05638] flex items-center"
+                >
+                  <span>PORTAL</span>
+                  <motion.span
+                    variants={{ hover: { x: 4 } }}
+                    transition={{ type: "spring", stiffness: 450, damping: 32 }}
+                    className="ml-1 text-[#e05638] inline-block"
+                  >
+                    →
+                  </motion.span>
+                </Link>
+              </motion.div>
             </div>
 
             {/* VERTICAL RAIL LAYOUT (Post-Hero) */}
