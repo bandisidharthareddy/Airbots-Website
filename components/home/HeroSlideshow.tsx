@@ -14,7 +14,6 @@ import {
 import { Link } from "next-view-transitions";
 import { ChevronLeft, ChevronRight, ArrowUpRight, Pause, Play } from "lucide-react";
 import LiquidDivider from "@/components/ui/LiquidDivider";
-import FloralBackdrop from "@/components/ui/FloralBackdrop";
 
 /* Exact 5-color palette:
  * Bright Sky:  #30BCED
@@ -261,7 +260,7 @@ export default function HeroSlideshow() {
   const current = SLIDES[index];
 
   return (
-    <div id="hero-scene" className="w-full relative z-10 concrete-surface text-[#050401]">
+    <div id="hero-scene" className="w-full relative z-10 text-[#050401]">
       {/* Fixed Top Scroll Progress Ruler */}
       <motion.div
         style={{ scaleX: smoothProgress, transformOrigin: "0% 50%" }}
@@ -446,8 +445,7 @@ export default function HeroSlideshow() {
           CONCRETE DAYLIGHT DIVISION INDEX + FLORAL DEPTH & LIQUID BOUNDARY
           ===================================================================== */}
       <LiquidDivider topColor="#050401" bottomColor="#EAE8E1" className="-mt-1" />
-      <section className="relative overflow-hidden max-w-full">
-        <FloralBackdrop />
+      <section className="relative overflow-hidden max-w-full bg-transparent">
         <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16 py-20 sm:py-28">
         <motion.div
           initial={{ opacity: 0, y: 16 }}

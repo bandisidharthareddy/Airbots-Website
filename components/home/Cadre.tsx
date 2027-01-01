@@ -4,7 +4,6 @@ import React, { useRef } from "react";
 import { Link } from "next-view-transitions";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import LiquidDivider from "@/components/ui/LiquidDivider";
-import FloralBackdrop from "@/components/ui/FloralBackdrop";
 
 interface Pillar {
   num: string;
@@ -269,8 +268,7 @@ export default function Cadre() {
           PART 1: THE DIRECTORATE (TRANSLUCENT CONTINUOUS BACKGROUND)
           Left gutter lg:pl-48 xl:pl-56 guarantees ZERO text behind left rail
           ===================================================================== */}
-      <div className="w-full relative overflow-hidden bg-[#EAE8E1] py-20 sm:py-28 px-5 sm:px-8 md:px-12 lg:px-16">
-        <FloralBackdrop />
+      <div className="w-full relative overflow-hidden bg-[#EAE8E1]/75 py-20 sm:py-28 px-5 sm:px-8 md:px-12 lg:px-16">
         <div className="relative z-10 max-w-[1440px] mx-auto flex flex-col gap-20 sm:gap-28">
           
           {/* Section Eyebrow & Headline */}
@@ -649,9 +647,8 @@ export default function Cadre() {
       {/* =====================================================================
           PART 2: RECRUITMENT INTAKE — OPEN-CANVAS EDITORIAL (ZERO BOXES)
           ===================================================================== */}
-      <LiquidDivider topColor="#EAE8E1" bottomColor="#E0DDD4" />
-      <div id="intake-section" className="w-full relative overflow-hidden bg-[#E0DDD4] text-[#050401] py-20 sm:py-28 px-5 sm:px-8 md:px-12 lg:px-16">
-        <FloralBackdrop />
+      <LiquidDivider topColor="transparent" bottomColor="#E0DDD4" />
+      <div id="intake-section" className="w-full relative overflow-hidden bg-[#E0DDD4]/80 text-[#050401] py-20 sm:py-28 px-5 sm:px-8 md:px-12 lg:px-16">
         <div className="relative z-10 max-w-[1440px] mx-auto flex flex-col gap-12">
 
           {/* Open Header */}

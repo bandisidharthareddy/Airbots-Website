@@ -141,6 +141,7 @@ import { HudProvider } from "@/components/context/HudContext";
 import HudVisibilityToggle from "@/components/ui/HudVisibilityToggle";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
 import MotionProvider from "@/components/layout/MotionProvider";
+import FloralBackdrop from "@/components/ui/FloralBackdrop";
 import { ViewTransitions } from "next-view-transitions";
 import RouteAnnouncer from "@/components/routing/RouteAnnouncer";
 
@@ -157,7 +158,8 @@ export default function RootLayout({
           <SmoothScrollProvider>
             <MotionProvider>
               <HudProvider>
-                <div id="main-content">
+                <FloralBackdrop />
+                <div id="main-content" className="relative z-10">
                   {children}
                 </div>
               </HudProvider>
