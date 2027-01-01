@@ -248,14 +248,14 @@ p {
 
 .clean-card {
   position: relative;
-  background-color: transparent;
-  border-top: 1px solid rgba(240, 242, 245, 0.1);
+  background-color: #E0DDD4;
+  border: 1px solid rgba(5, 4, 1, 0.18);
   border-radius: 0;
   transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .clean-card:hover {
-  border-color: rgba(224, 86, 56, 0.5);
+  border-color: #FC5130;
 }
 
 /* Primary Safety Button */
@@ -315,9 +315,9 @@ p {
   align-items: center;
   gap: 0.4rem;
   padding: 0.25rem 0.75rem;
-  background-color: #131619;
-  border: 1px solid #22262a;
-  color: #9ca3af;
+  background-color: #E0DDD4;
+  border: 1px solid rgba(5, 4, 1, 0.2);
+  color: #303036;
   font-family: var(--font-space-mono), monospace;
   font-size: 10px;
   letter-spacing: 0.1em;
@@ -335,19 +335,22 @@ p {
 
 /* Clean Input */
 .clean-input {
-  background-color: #131619;
-  border: 1px solid #22262a;
-  color: #f0f2f5;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  background-color: #E0DDD4;
+  border: 1px solid rgba(5, 4, 1, 0.25);
+  color: #050401;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
   font-size: 13px;
-  border-radius: 8px;
+  border-radius: 0;
   padding: 0.75rem 1rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease;
+}
+
+.clean-input::placeholder {
+  color: #5c5b61;
 }
 
 .clean-input:focus {
   border-color: #FC5130;
-  box-shadow: 0 0 0 2px rgba(224, 86, 56, 0.2);
   outline: none;
 }
 
@@ -393,10 +396,9 @@ p {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background-color: #181c20;
-  border: 1px solid #2c3238;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.4);
-  color: #f0f2f5;
+  background-color: #050401;
+  border: 1px solid #050401;
+  color: #EAE8E1;
   font-family: var(--font-space-grotesk), var(--font-inter), system-ui, sans-serif;
   font-size: 11px;
   font-weight: 600;

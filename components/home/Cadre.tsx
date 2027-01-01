@@ -494,7 +494,7 @@ export default function Cadre() {
                       className="w-full h-full object-cover object-top brightness-[0.98] contrast-[1.04] saturate-[1.04] group-hover:scale-[1.03] transition-all duration-500"
                     />
                     {/* Subtle uniform bottom vignette so every portrait blends cleanly into the dark canvas */}
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0d0e]/55 via-transparent to-transparent" />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050401]/45 via-transparent to-transparent" />
                     {/* Dynamic cursor sheen */}
                     <motion.div
                       aria-hidden="true"

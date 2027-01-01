@@ -214,7 +214,7 @@ export default function CadreIntakePage() {
 
               <button
                 type="submit"
-                className="w-full font-mono text-xs uppercase tracking-widest font-bold py-3 bg-[#FC5130] hover:bg-[#FC5130] text-[#EAE8E1] rounded-lg transition-colors cursor-pointer shadow-lg mt-2"
+                className="w-full font-mono text-xs uppercase tracking-widest font-bold py-3 bg-[#FC5130] hover:bg-[#e04224] text-[#EAE8E1] rounded-none transition-colors cursor-pointer mt-2"
               >
                 Access Candidate Workspace →
               </button>
@@ -298,7 +298,7 @@ export default function CadreIntakePage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="font-mono text-xs uppercase tracking-widest font-bold px-6 py-3 bg-[#FC5130] hover:bg-[#FC5130] text-[#EAE8E1] rounded-lg transition-colors cursor-pointer shadow-lg disabled:opacity-50"
+                    className="font-mono text-xs uppercase tracking-widest font-bold px-6 py-3 bg-[#FC5130] hover:bg-[#e04224] text-[#EAE8E1] rounded-none transition-colors cursor-pointer disabled:opacity-50"
                   >
                     {submitting ? "RECORDING DELIVERABLE..." : "SUBMIT SCREENING CHALLENGE →"}
                   </button>

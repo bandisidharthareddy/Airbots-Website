@@ -51,7 +51,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#EAE8E1] text-[#050401] flex flex-col justify-between selection:bg-[#FC5130] selection:text-white">
+    <div className="min-h-screen bg-[#EAE8E1] text-[#050401] flex flex-col justify-between selection:bg-[#FC5130] selection:text-[#EAE8E1]">
       <header className="w-full max-w-5xl mx-auto px-6 py-6 flex items-center justify-between">
         <Link
           href="/"
@@ -89,7 +89,7 @@ export default function LoginPage() {
         {error && (
           <div
             role="alert"
-            className="mb-5 p-3 rounded-lg bg-[#ef4444]/10 border border-[#ef4444]/30 text-[#fca5a5] text-sm flex items-center gap-2"
+            className="mb-5 p-3 rounded-none bg-[#FC5130]/12 border border-[#FC5130]/50 text-[#991b1b] text-sm flex items-center gap-2 font-medium"
           >
             <AlertCircle className="w-4 h-4 text-[#ef4444] flex-shrink-0" strokeWidth={1.5} aria-hidden="true" />
             <span>{error}</span>

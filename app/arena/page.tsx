@@ -215,7 +215,7 @@ export default function ArenaPage() {
             filteredRecords.map((row) => (
               <div
                 key={row.id}
-                className="grid grid-cols-1 md:grid-cols-12 py-4 items-baseline gap-1.5 md:gap-0 hover:bg-white/[0.02] transition-colors"
+                className="grid grid-cols-1 md:grid-cols-12 py-4 items-baseline gap-1.5 md:gap-0 hover:bg-[#050401]/[0.05] transition-colors"
               >
                 <div className="col-span-2 font-mono text-xs text-[#303036] tabular-nums">
                   {row.code}

@@ -413,7 +413,7 @@ export default function Header() {
                 </div>
                 <button
                   onClick={() => setExploreOpen(false)}
-                  className="w-8 h-8 rounded-full bg-[#050401]/5 hover:bg-white/10 border border-[#050401]/15 text-[#050401] flex items-center justify-center transition-colors"
+                  className="w-8 h-8 rounded-full bg-[#050401]/5 hover:bg-[#050401]/12 border border-[#050401]/20 text-[#050401] flex items-center justify-center transition-colors"
                   aria-label="Close menu"
                 >
                   <X className="w-4 h-4" />
