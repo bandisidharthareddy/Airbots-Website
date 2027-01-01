@@ -145,28 +145,30 @@
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #0b0d0e;
-  color: #f0f2f5;
-  font-family: var(--font-inter), system-ui, sans-serif;
+  background-color: #F5F0E6;
+  color: #1A1816;
+  font-family: var(--font-dm-sans), var(--font-inter), system-ui, sans-serif;
   overflow-x: clip;
   -webkit-overflow-scrolling: touch;
 }
 
-/* Industrial, Confident, Punchy Headlines */
+/* Warm Editorial Serif Headlines */
 h1, h2, h3, h4, .font-heading {
-  font-family: var(--font-space-grotesk), var(--font-ronzino), var(--font-bebas-neue), system-ui, sans-serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-instrument-serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
-/* Scandinavian Clean Body Typography */
-body, p, .font-body {
-  font-family: var(--font-inter), system-ui, sans-serif;
+/* Clean Humanist Body Typography */
+body, p, .font-body, .font-sans {
+  font-family: var(--font-dm-sans), var(--font-inter), system-ui, sans-serif;
   font-weight: 400;
 }
 
 .font-mono, .font-technical {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-dm-sans), var(--font-ibm-plex), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
 }
 
 p {
@@ -174,12 +176,12 @@ p {
 }
 
 ::selection {
-  background: #e05638;
-  color: #f0f2f5;
+  background: #C84B24;
+  color: #FAF7F2;
 }
 
 :focus-visible {
-  outline: 2px solid #e05638;
+  outline: 2px solid #C84B24;
   outline-offset: 3px;
 }
 
@@ -196,14 +198,14 @@ p {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0d0e;
+  background: #F5F0E6;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2f35;
+  background: #C9BFB0;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #e05638;
+  background: #C84B24;
 }
 
 /* Infinite Ticker Marquee */

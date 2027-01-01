@@ -1,7 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Space_Mono, IBM_Plex_Mono, Bebas_Neue, Inter, Space_Grotesk } from "next/font/google";
+import { Space_Mono, IBM_Plex_Mono, Bebas_Neue, Inter, Space_Grotesk, Instrument_Serif, DM_Sans } from "next/font/google";
 import "./globals.css";
+
+const instrumentSerif = Instrument_Serif({
+  weight: ["400"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+  display: "swap",
+});
 
 const inter = Inter({
   subsets: ["latin"],
@@ -109,7 +124,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0b0d0e",
+  themeColor: "#F5F0E6",
 };
 
 export const metadata: Metadata = {
@@ -136,15 +151,12 @@ export default function RootLayout({
 }>) {
   return (
     <ViewTransitions>
-      <html lang="en" className={`${inter.variable} ${ronzino.variable} ${blackbird.variable} ${spaceMono.variable} ${ibmPlexMono.variable} ${bebasNeue.variable} ${spaceGrotesk.variable}`}>
-        <body className="text-[#f0f2f5] font-sans antialiased min-h-screen bg-[#0b0d0e] selection:bg-[#e05638] selection:text-[#f0f2f5]">
+      <html lang="en" className={`${instrumentSerif.variable} ${dmSans.variable} ${inter.variable} ${ronzino.variable} ${blackbird.variable} ${spaceMono.variable} ${ibmPlexMono.variable} ${bebasNeue.variable} ${spaceGrotesk.variable}`}>
+        <body className="text-[#1A1816] font-sans antialiased min-h-screen bg-[#F5F0E6] selection:bg-[#C84B24] selection:text-[#FAF7F2]">
           <RouteAnnouncer />
           <SmoothScrollProvider>
             <MotionProvider>
               <HudProvider>
-                <GlobalCinematicBackground />
-                <CinematicTexture />
-                <CustomCursor />
                 <div id="main-content">
                   {children}
                 </div>
