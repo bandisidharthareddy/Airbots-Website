@@ -14,7 +14,13 @@ export async function GET(
     const docId = params.id;
     const token = extractToken(req);
     const session = token ? verifyToken(token) : null;
-    const userRole = session ? session.role : undefined;
+    if (!session) {
+      return NextResponse.json(
+        { error: "Authentication required to download internal documents." },
+        { status: 401 }
+      );
+    }
+    const userRole = session.role;
 
     const doc = getDocumentById(docId, userRole);
     if (!doc) {
@@ -32,11 +38,11 @@ export async function GET(
       );
     }
 
-    // Determine physical path
+    // Determine physical path (internal originals stored outside public/)
     let physicalPath: string;
     if (doc.file_url.startsWith("/assets/docs/originals/")) {
       const fileName = path.basename(doc.file_url);
-      physicalPath = path.join(process.cwd(), "public", "assets", "docs", "originals", fileName);
+      physicalPath = path.join(process.cwd(), "private", "docs", "originals", fileName);
     } else if (doc.file_url.startsWith("/uploads/")) {
       const fileName = path.basename(doc.file_url);
       physicalPath = path.join(process.cwd(), "public", "uploads", fileName);
