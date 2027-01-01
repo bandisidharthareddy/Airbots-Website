@@ -389,13 +389,14 @@ export default function Cadre() {
           </div>
 
           {/* =================================================================
-              SWISS TABULAR DIRECTORATE TABLE (4 COLUMNS)
+              STACKED PYRAMID LEADERSHIP BOARD
+              Every photo, role, credential & email clearly visible (no horizontal scroll)
               ================================================================= */}
           <div className="flex flex-col gap-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#22262a]">
               <div>
                 <span className="font-mono text-xs tracking-[0.2em] text-[#9ca3af] uppercase block mb-2 font-semibold">
-                  LEADERSHIP DIRECTORY // CADRE ROSTER
+                  LEADERSHIP DIRECTORY // PYRAMID HIERARCHY
                 </span>
                 <h3 className="font-heading font-bold text-2xl sm:text-3xl text-[#f0f2f5] tracking-tight">
                   Team Leads &amp; Mentors
@@ -406,116 +407,169 @@ export default function Cadre() {
               </span>
             </div>
 
-            <div className="w-full overflow-x-auto border-t border-b border-[#22262a] cv-auto-section">
-              <table className="w-full text-left border-collapse min-w-[760px]">
-                <thead>
-                  <tr className="border-b border-[#22262a] text-[11px] font-mono text-[#9ca3af] uppercase tracking-wider">
-                    <th className="py-3.5 px-4 font-normal">ROLE</th>
-                    <th className="py-3.5 px-4 font-normal">LEAD ENGINEER / TITLE</th>
-                    <th className="py-3.5 px-4 font-normal">DISCIPLINE &amp; ENGINEERING DOMAIN</th>
-                    <th className="py-3.5 px-4 font-normal text-right">STATUS</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#22262a]">
-                  {(["admin", "faculty", "core", "founders"] as CadreTier[]).map((tierKey) => {
-                    const config = TIER_CONFIG[tierKey];
-                    const members = CADRE_ROSTER.filter((m) => m.tier === tierKey);
-                    return (
-                      <React.Fragment key={tierKey}>
-                        {/* Division Header Banner */}
-                        <tr className={`${config.headerBannerBg} ${config.headerBannerBorder} border-t-2 border-b`}>
-                          <td colSpan={4} className="py-3 px-4">
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <div className="flex items-center gap-2.5">
-                                <span className={`w-2.5 h-2.5 rounded-full ${config.dotColor}`} />
-                                <span className={`font-mono text-xs font-bold tracking-[0.2em] uppercase ${config.headerBannerText}`}>
-                                  {config.tierName}
-                                </span>
-                              </div>
-                              <span className={`font-mono text-[10px] tracking-wider uppercase px-2.5 py-0.5 rounded border ${config.badgeStyle} font-bold`}>
-                                {config.tierBadge}
-                              </span>
-                            </div>
-                          </td>
-                        </tr>
+            {(() => {
+              const principal = CADRE_ROSTER.find((m) => m.code === "PRIN-VNR");
+              const deans = CADRE_ROSTER.filter((m) => m.tier === "admin" && m.code !== "PRIN-VNR");
+              const faculty = CADRE_ROSTER.filter((m) => m.tier === "faculty");
+              const core = CADRE_ROSTER.filter((m) => m.tier === "core");
+              const founders = CADRE_ROSTER.filter((m) => m.tier === "founders");
 
-                        {/* Division Members with Distinct Coloured Backgrounds */}
-                        {members.map((member) => (
-                          <tr
-                            key={member.code}
-                            className={`${config.rowBg} ${config.rowHover} ${config.borderAccent} transition-colors duration-150 group`}
+              const renderCard = (
+                member: CadreMember,
+                tierKey: CadreTier,
+                size: "lg" | "md" = "md"
+              ) => {
+                const config = TIER_CONFIG[tierKey];
+                const isLg = size === "lg";
+                return (
+                  <div
+                    key={member.code}
+                    className={`rounded-2xl border border-[#2c3238] ${config.rowBg} ${config.rowHover} p-5 flex flex-col items-center text-center gap-3 transition-all duration-200 hover:-translate-y-1 shadow-xl`}
+                  >
+                    <span className={`font-mono text-[9px] tracking-[0.18em] uppercase px-2.5 py-0.5 rounded-full border font-bold ${config.badgeStyle}`}>
+                      {member.role}
+                    </span>
+
+                    {member.photo ? (
+                      <img
+                        src={member.photo}
+                        alt={member.title}
+                        className={`${
+                          isLg ? "w-28 h-28" : "w-20 h-20"
+                        } rounded-2xl object-cover object-top border-2 border-white/15 bg-[#131619] shadow-lg`}
+                      />
+                    ) : (
+                      <div
+                        className={`${
+                          isLg ? "w-20 h-20 text-xl" : "w-16 h-16 text-lg"
+                        } rounded-2xl border border-white/15 bg-black/40 flex items-center justify-center font-heading font-black text-white/80`}
+                      >
+                        {member.title
+                          .split(" ")
+                          .filter((w) => w !== "&")
+                          .slice(0, 2)
+                          .map((w) => w[0])
+                          .join("")}
+                      </div>
+                    )}
+
+                    <div className="flex flex-col items-center gap-1">
+                      <h4 className={`font-heading font-bold text-[#f0f2f5] leading-snug ${isLg ? "text-xl sm:text-2xl" : "text-base sm:text-lg"}`}>
+                        {member.title}
+                      </h4>
+                      <span className={`font-mono text-[10px] tracking-wider uppercase font-semibold ${config.divisionColor}`}>
+                        {member.division}
+                      </span>
+                    </div>
+
+                    <p className="font-sans text-xs text-[#9ca3af] leading-relaxed max-w-sm">
+                      {member.domain}
+                    </p>
+
+                    {member.credentials && (
+                      <p className="font-mono text-[10px] text-[#fff0c6]/65 leading-relaxed max-w-sm border-t border-white/10 pt-2">
+                        {member.credentials}
+                      </p>
+                    )}
+
+                    {(member.email || member.profileUrl) && (
+                      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 pt-1">
+                        {member.email && (
+                          <a
+                            href={`mailto:${member.email}`}
+                            className="font-mono text-[10px] text-[#9ca3af] hover:text-white underline-offset-2 hover:underline"
                           >
-                            <td className="py-4 px-4 align-top">
-                              <div className="flex items-center gap-2">
-                                <span className={`w-1.5 h-1.5 rounded-full ${config.dotColor} opacity-75 group-hover:opacity-100 transition-opacity`} />
-                                <span className={`font-mono text-xs font-semibold ${config.roleColor} tracking-wider`}>
-                                  {member.role}
-                                </span>
-                              </div>
-                              <span className="font-mono text-[10px] text-[#9ca3af] block mt-1 pl-3.5">
-                                {member.code}
-                              </span>
-                            </td>
-                            <td className="py-4 px-4 align-top">
-                              <div className="flex items-start gap-3">
-                                {member.photo && (
-                                  <img
-                                    src={member.photo}
-                                    alt={member.title}
-                                    className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl object-cover object-top border border-white/15 bg-[#131619] flex-shrink-0 shadow-md"
-                                  />
-                                )}
-                                <div>
-                                  <div className="font-sans font-semibold text-sm sm:text-base text-[#f0f2f5]">
-                                    {member.title}
-                                  </div>
-                                  <span className={`font-mono text-[11px] ${config.divisionColor} block mt-0.5 font-medium`}>
-                                    {member.division}
-                                  </span>
-                                  {member.email && (
-                                    <a
-                                      href={`mailto:${member.email}`}
-                                      className="font-mono text-[10px] text-[#9ca3af] hover:text-[#f0f2f5] block mt-0.5 underline-offset-2 hover:underline"
-                                    >
-                                      {member.email}
-                                    </a>
-                                  )}
-                                </div>
-                              </div>
-                            </td>
-                            <td className="py-4 px-4 align-top">
-                              <p className="font-sans text-xs sm:text-sm text-[#9ca3af] leading-relaxed max-w-xl">
-                                {member.domain}
-                              </p>
-                              {member.credentials && (
-                                <p className="font-mono text-[10px] text-[#fff0c6]/65 leading-relaxed mt-1.5 max-w-xl">
-                                  {member.credentials}
-                                </p>
-                              )}
-                              {member.profileUrl && (
-                                <a
-                                  href={member.profileUrl}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-block font-mono text-[10px] text-[#8bd7d2] hover:text-[#ff8d51] mt-1.5 uppercase tracking-wider font-semibold"
-                                >
-                                  Official Profile →
-                                </a>
-                              )}
-                            </td>
-                            <td className="py-4 px-4 align-top text-right">
-                              <span className={`inline-block px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider uppercase border rounded ${config.badgeStyle}`}>
-                                {member.status}
-                              </span>
-                            </td>
-                          </tr>
-                        ))}
-                      </React.Fragment>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                            {member.email}
+                          </a>
+                        )}
+                        {member.profileUrl && (
+                          <a
+                            href={member.profileUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-mono text-[10px] text-[#8bd7d2] hover:text-[#ff8d51] uppercase tracking-wider font-semibold"
+                          >
+                            Profile →
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              };
+
+              const Connector = () => (
+                <div className="flex flex-col items-center py-2" aria-hidden="true">
+                  <div className="w-px h-6 bg-gradient-to-b from-[#8bd7d2]/50 to-[#ff8d51]/40" />
+                  <div className="w-2 h-2 rounded-full bg-[#ff8d51]/70" />
+                </div>
+              );
+
+              return (
+                <div className="flex flex-col items-center pt-4">
+                  {/* APEX: PRINCIPAL */}
+                  {principal && (
+                    <div className="w-full max-w-md">
+                      {renderCard(principal, "admin", "lg")}
+                    </div>
+                  )}
+
+                  <Connector />
+
+                  {/* TIER 1: DEANS (4 ACROSS) */}
+                  <div className="w-full">
+                    <div className="text-center mb-3">
+                      <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#c4b5fd] font-bold">
+                        VNRVJIET Deans
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                      {deans.map((m) => renderCard(m, "admin", "md"))}
+                    </div>
+                  </div>
+
+                  <Connector />
+
+                  {/* TIER 2: FACULTY ADVISORY & DEPT. OF EIE */}
+                  <div className="w-full max-w-4xl">
+                    <div className="text-center mb-3">
+                      <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#7dd3fc] font-bold">
+                        Dept. of EIE &amp; Faculty Advisory
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      {faculty.map((m) => renderCard(m, "faculty", "md"))}
+                    </div>
+                  </div>
+
+                  <Connector />
+
+                  {/* TIER 3: CORE STUDENT COMMITTEE */}
+                  <div className="w-full max-w-3xl">
+                    <div className="text-center mb-3">
+                      <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#ffaa75] font-bold">
+                        Core Student Committee
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                      {core.map((m) => renderCard(m, "core", "md"))}
+                    </div>
+                  </div>
+
+                  <Connector />
+
+                  {/* BASE: STUDENT FOUNDERS */}
+                  <div className="w-full max-w-lg">
+                    <div className="text-center mb-3">
+                      <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#fde047] font-bold">
+                        Founding Cohort · Est. 2025
+                      </span>
+                    </div>
+                    {founders.map((m) => renderCard(m, "founders", "md"))}
+                  </div>
+                </div>
+              );
+            })()}
           </div>
 
         </div>
