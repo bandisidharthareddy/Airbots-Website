@@ -125,6 +125,7 @@ import GlobalCinematicBackground from "@/components/layout/GlobalCinematicBackgr
 import { HudProvider } from "@/components/context/HudContext";
 import HudVisibilityToggle from "@/components/ui/HudVisibilityToggle";
 import SmoothScrollProvider from "@/components/layout/SmoothScrollProvider";
+import MotionProvider from "@/components/layout/MotionProvider";
 import { ViewTransitions } from "next-view-transitions";
 import RouteAnnouncer from "@/components/routing/RouteAnnouncer";
 
@@ -139,14 +140,16 @@ export default function RootLayout({
         <body className="text-[#f0f2f5] font-sans antialiased min-h-screen bg-[#0b0d0e] selection:bg-[#e05638] selection:text-[#f0f2f5]">
           <RouteAnnouncer />
           <SmoothScrollProvider>
-            <HudProvider>
-              <GlobalCinematicBackground />
-              <CinematicTexture />
-              <CustomCursor />
-              <div id="main-content">
-                {children}
-              </div>
-            </HudProvider>
+            <MotionProvider>
+              <HudProvider>
+                <GlobalCinematicBackground />
+                <CinematicTexture />
+                <CustomCursor />
+                <div id="main-content">
+                  {children}
+                </div>
+              </HudProvider>
+            </MotionProvider>
           </SmoothScrollProvider>
         </body>
       </html>
