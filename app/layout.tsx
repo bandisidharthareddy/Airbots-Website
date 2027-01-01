@@ -124,7 +124,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#232321",
+  themeColor: "#FFFAFF",
 };
 
 export const metadata: Metadata = {
@@ -152,7 +152,7 @@ export default function RootLayout({
   return (
     <ViewTransitions>
       <html lang="en" className={`${instrumentSerif.variable} ${dmSans.variable} ${inter.variable} ${ronzino.variable} ${blackbird.variable} ${spaceMono.variable} ${ibmPlexMono.variable} ${bebasNeue.variable} ${spaceGrotesk.variable}`}>
-        <body className="text-[#F0EEE9] font-sans antialiased min-h-screen bg-[#232321] selection:bg-[#E84A1A] selection:text-[#F0EEE9]">
+        <body className="text-[#050401] font-sans antialiased min-h-screen bg-[#FFFAFF] selection:bg-[#FC5130] selection:text-[#FFFAFF]">
           <RouteAnnouncer />
           <SmoothScrollProvider>
             <MotionProvider>

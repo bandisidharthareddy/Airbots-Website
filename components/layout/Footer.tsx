@@ -47,11 +47,11 @@ const SPEC_COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="w-full bg-[#2D2D2A] text-[#F0EEE9] border-t-2 border-[#F0EEE9]/15 relative z-20">
+    <footer className="w-full bg-[#303036] text-[#FFFAFF] border-t-4 border-[#050401] relative z-20">
       <div className="max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16">
-        <div className="grid grid-cols-1 md:grid-cols-12 border-b border-[#F0EEE9]/15">
-          <div className="md:col-span-6 py-10 md:pr-8 md:border-r border-[#F0EEE9]/15 flex items-start gap-4">
-            <div className="w-10 h-10 overflow-hidden flex items-center justify-center bg-[#232321] border border-[#F0EEE9]/20 flex-shrink-0 mt-0.5">
+        <div className="grid grid-cols-1 md:grid-cols-12 border-b border-[#FFFAFF]/20">
+          <div className="md:col-span-6 py-10 md:pr-8 md:border-r border-[#FFFAFF]/20 flex items-start gap-4">
+            <div className="w-10 h-10 overflow-hidden flex items-center justify-center bg-[#050401] border-2 border-[#30BCED] flex-shrink-0 mt-0.5">
               <Image
                 src="/images/airbots-logo-circle.png"
                 alt="AIRBOTS logo"
@@ -61,10 +61,10 @@ export default function Footer() {
               />
             </div>
             <div>
-              <h2 className="font-heading font-bold text-2xl text-[#F0EEE9] tracking-[-0.03em]">
+              <h2 className="font-heading font-bold text-2xl text-[#FFFAFF] tracking-[-0.03em]">
                 AIRBOTS Hardware Foundry
               </h2>
-              <p className="font-sans text-sm text-[#B5B2A8] mt-1 max-w-md leading-relaxed">
+              <p className="font-sans text-sm text-[#FFFAFF]/75 mt-1 max-w-md leading-relaxed">
                 Department of Electronics &amp; Instrumentation Engineering, VNR Vignana Jyothi Institute of Engineering and Technology, Hyderabad.
               </p>
             </div>
@@ -72,42 +72,42 @@ export default function Footer() {
 
           <div className="md:col-span-6 py-8 md:py-10 md:pl-8 grid grid-cols-2 sm:grid-cols-3 gap-6 font-mono text-xs tabular-nums">
             <div>
-              <span className="text-[#B5B2A8]/65 block mb-1 uppercase tracking-wider text-[10px]">
+              <span className="text-[#30BCED] block mb-1 uppercase tracking-wider text-[10px] font-semibold">
                 Coordinates
               </span>
-              <span className="text-[#F0EEE9]">17.5385° N</span>
-              <span className="text-[#F0EEE9] block">78.3860° E</span>
+              <span className="text-[#FFFAFF]">17.5385° N</span>
+              <span className="text-[#FFFAFF] block">78.3860° E</span>
             </div>
             <div>
-              <span className="text-[#B5B2A8]/65 block mb-1 uppercase tracking-wider text-[10px]">
+              <span className="text-[#30BCED] block mb-1 uppercase tracking-wider text-[10px] font-semibold">
                 Facility
               </span>
-              <span className="text-[#F0EEE9]">ROOM B-321</span>
-              <span className="text-[#B5B2A8] block">400HZ PID</span>
+              <span className="text-[#FFFAFF]">ROOM B-321</span>
+              <span className="text-[#FFFAFF]/70 block">400HZ PID</span>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <span className="text-[#B5B2A8]/65 block mb-1 uppercase tracking-wider text-[10px]">
+              <span className="text-[#30BCED] block mb-1 uppercase tracking-wider text-[10px] font-semibold">
                 Coordinator
               </span>
-              <span className="text-[#F0EEE9]">Dr. S. Senthil Kumar</span>
-              <span className="text-[#E84A1A] block font-semibold">EST. 2025</span>
+              <span className="text-[#FFFAFF]">Dr. S. Senthil Kumar</span>
+              <span className="text-[#FC5130] block font-bold">EST. 2025</span>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-[#F0EEE9]/15">
+        <div className="grid grid-cols-2 lg:grid-cols-4 border-b border-[#FFFAFF]/20">
           {SPEC_COLUMNS.map((col, idx) => (
             <div
               key={col.heading}
               className={`py-8 ${
-                idx < 3 ? "lg:border-r border-[#F0EEE9]/15 lg:pr-6" : ""
+                idx < 3 ? "lg:border-r border-[#FFFAFF]/20 lg:pr-6" : ""
               } ${idx > 0 ? "lg:pl-6" : ""} flex flex-col gap-3`}
             >
-              <div className="flex items-center justify-between pb-2 border-b border-[#F0EEE9]/10">
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#F0EEE9]">
+              <div className="flex items-center justify-between pb-2 border-b border-[#FFFAFF]/15">
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.1em] text-[#FFFAFF]">
                   {col.heading}
                 </span>
-                <span className="font-mono text-[11px] text-[#B5B2A8]/55 tabular-nums">
+                <span className="font-mono text-[11px] text-[#30BCED] tabular-nums">
                   {col.code}
                 </span>
               </div>
@@ -116,7 +116,7 @@ export default function Footer() {
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="font-sans text-sm text-[#B5B2A8] hover:text-[#E84A1A] transition-colors inline-block"
+                      className="font-sans text-sm text-[#FFFAFF]/75 hover:text-[#30BCED] transition-colors inline-block"
                     >
                       {link.label}
                     </Link>
@@ -127,9 +127,9 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] tracking-[0.06em] text-[#B5B2A8]/70">
+        <div className="py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] tracking-[0.06em] text-[#FFFAFF]/65">
           <span>© 2027 AIRBOTS ROBOTICS DIVISION, VNRVJIET</span>
-          <Link href="/legal" className="hover:text-[#F0EEE9] transition-colors">
+          <Link href="/legal" className="hover:text-[#FFFAFF] transition-colors">
             INSTITUTIONAL SAFETY CHARTER
           </Link>
         </div>
