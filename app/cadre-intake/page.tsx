@@ -50,53 +50,49 @@ export default function CadreIntakePage() {
       {/* =======================================================================
           TOP STATUS HERO: INTAKE CONCLUDED BANNER
           ======================================================================= */}
-      <div className="airbots-glass-panel border border-[#e05638]/40 rounded-2xl p-6 sm:p-10 mb-10 shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#e05638] via-[#ff6432] to-[#e05638]" />
-
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#22262a]">
-          <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#e05638] shadow-[0_0_10px_#e05638]" />
-            <span className="font-mono text-xs text-[#e05638] tracking-[0.2em] uppercase font-bold">
-              INTAKE CYCLE CONCLUDED · REGISTRATION CLOSED
+      <div className="border-b border-white/10 pb-8 mb-10">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10">
+          <div className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" aria-hidden="true" />
+            <span className="font-mono text-xs text-[#e05638]">
+              Intake cycle concluded, registration closed
             </span>
           </div>
-          <span className="font-mono text-[11px] text-[#9ca3af] tracking-wider uppercase">
-            ROOM B-321 // VNRVJIET
+          <span className="font-mono text-xs text-[#9ca3af]">
+            Room B-321, VNRVJIET
           </span>
         </div>
 
         <div className="py-6">
-          <h1 className="font-heading font-black text-3xl sm:text-5xl md:text-6xl text-[#f0f2f5] tracking-tight leading-tight">
+          <h1 className="font-heading font-semibold text-4xl sm:text-5xl text-[#f0f2f5] tracking-tight leading-tight">
             Cadre Intake Closed
           </h1>
           <p className="font-sans text-sm sm:text-base text-[#9ca3af] mt-3 max-w-2xl leading-relaxed">
-            The active recruitment window for Room B-321 Hardware Foundry has officially concluded.
-            General applications are locked. Existing applicants may sign in below to track evaluation status and submit technical trial challenges.
+            The active recruitment window for Room B-321 Hardware Foundry has concluded.
+            General applications are locked. Existing applicants can sign in below to track evaluation status and submit technical trial challenges.
           </p>
         </div>
 
-        {/* Tab Switcher */}
-        <div className="flex items-center gap-3 pt-4 border-t border-[#22262a]">
+        <div className="flex items-center gap-2 pt-2">
           <button
             onClick={() => setActiveTab("notice")}
-            className={`font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-lg transition-colors cursor-pointer ${
+            className={`font-sans text-xs font-medium px-4 py-2 rounded-lg transition-colors ${
               activeTab === "notice"
-                ? "bg-[#1f252a] text-[#f0f2f5] font-semibold border border-[#3b424a]"
-                : "text-[#9ca3af] hover:text-[#f0f2f5]"
+                ? "bg-[#f0f2f5] text-[#0b0d0e]"
+                : "text-[#9ca3af] hover:text-[#f0f2f5] border border-white/12"
             }`}
           >
-            Intake Protocol &amp; Next Cycle
+            Intake protocol
           </button>
           <button
             onClick={() => setActiveTab("candidate_login")}
-            className={`font-mono text-xs uppercase tracking-wider px-4 py-2 rounded-lg transition-colors cursor-pointer flex items-center gap-2 ${
+            className={`font-sans text-xs font-medium px-4 py-2 rounded-lg transition-colors ${
               activeTab === "candidate_login"
-                ? "bg-[#e05638] text-white font-bold shadow-md"
-                : "bg-[#131619] text-[#e05638] border border-[#2c3238] hover:border-[#e05638]"
+                ? "bg-[#e05638] text-[#f0f2f5]"
+                : "text-[#9ca3af] hover:text-[#f0f2f5] border border-white/12"
             }`}
           >
-            <span>Applicant Task Console</span>
-            <span className="text-[10px] bg-black/40 px-1.5 py-0.5 rounded font-mono">SECURE</span>
+            Applicant task console
           </button>
         </div>
       </div>

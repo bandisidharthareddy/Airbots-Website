@@ -183,6 +183,14 @@ p {
   outline-offset: 3px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Clean Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
@@ -223,23 +231,20 @@ p {
 .clean-panel {
   position: relative;
   background-color: #131619;
-  border: 1px solid #22262a;
+  border: 1px solid rgba(240, 242, 245, 0.08);
   border-radius: 12px;
 }
 
 .clean-card {
   position: relative;
-  background-color: #131619;
-  border: 1px solid #22262a;
-  border-radius: 12px;
-  transition: all 0.25s ease-out;
+  background-color: transparent;
+  border-top: 1px solid rgba(240, 242, 245, 0.1);
+  border-radius: 0;
+  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .clean-card:hover {
-  border-color: #3b424a;
-  background-color: #181c20;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+  border-color: rgba(224, 86, 56, 0.5);
 }
 
 /* Primary Safety Button */
@@ -252,21 +257,21 @@ p {
   border: 1px solid #e05638;
   color: #f0f2f5;
   font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 600;
-  padding: 0.75rem 1.5rem;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0.625rem 1.25rem;
   border-radius: 8px;
-  transition: all 0.2s ease-out;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, transform 0.1s ease-out;
   cursor: pointer;
 }
 
 .clean-btn-primary:hover {
-  background-color: #eb674b;
-  border-color: #eb674b;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px -4px rgba(224, 86, 56, 0.4);
+  background-color: #c9482c;
+  border-color: #c9482c;
+}
+
+.clean-btn-primary:active {
+  transform: scale(0.98);
 }
 
 /* Secondary Button */
@@ -275,25 +280,22 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #131619;
-  border: 1px solid #22262a;
+  background-color: transparent;
+  border: 1px solid rgba(240, 242, 245, 0.14);
   color: #f0f2f5;
   font-family: var(--font-inter), system-ui, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 600;
-  padding: 0.75rem 1.5rem;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 0.625rem 1.25rem;
   border-radius: 8px;
-  transition: all 0.2s ease-out;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out;
   cursor: pointer;
 }
 
 .clean-btn-secondary:hover {
-  background-color: #1c2024;
-  border-color: #3b424a;
+  background-color: rgba(240, 242, 245, 0.05);
+  border-color: rgba(240, 242, 245, 0.28);
   color: #ffffff;
-  transform: translateY(-1px);
 }
 
 /* Clean Tag / Pill */

@@ -74,8 +74,8 @@ export default function TelemetryPage() {
     const render = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Grid background in subtle aqua
-      ctx.strokeStyle = "rgba(139, 215, 210, 0.08)";
+      // Grid background
+      ctx.strokeStyle = "rgba(240, 242, 245, 0.06)";
       ctx.lineWidth = 1;
       const gridSize = 30;
       for (let x = 0; x < canvas.width; x += gridSize) {
@@ -93,7 +93,7 @@ export default function TelemetryPage() {
 
       // Center reference axis
       const midY = canvas.height / 2;
-      ctx.strokeStyle = "rgba(255, 240, 198, 0.2)";
+      ctx.strokeStyle = "rgba(240, 242, 245, 0.2)";
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
       ctx.moveTo(0, midY);
@@ -101,11 +101,10 @@ export default function TelemetryPage() {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Dynamic PID error curve in Coral (#ff8d51)
-      ctx.strokeStyle = "#ff8d51";
-      ctx.lineWidth = 2.5;
-      ctx.shadowColor = "#ff8d51";
-      ctx.shadowBlur = 10;
+      // Dynamic PID error curve in safety coral
+      ctx.strokeStyle = "#e05638";
+      ctx.lineWidth = 2;
+      ctx.shadowBlur = 0;
       ctx.beginPath();
 
       const frequency = 0.04 * (1 + kp * 0.8);

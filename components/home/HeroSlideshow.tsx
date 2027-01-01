@@ -121,9 +121,9 @@ export default function HeroSlideshow() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               >
-                <div className="inline-flex items-center gap-2 mb-3 px-3 py-1 rounded-full bg-black/50 backdrop-blur-md border border-white/15">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#e05638] animate-pulse" />
-                  <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#8bd7d2] uppercase font-bold">
+                <div className="inline-flex items-center gap-2 mb-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#e05638]" aria-hidden="true" />
+                  <span className="font-mono text-xs text-[#f0f2f5]/80">
                     {current.tag}
                   </span>
                 </div>
@@ -141,17 +141,16 @@ export default function HeroSlideshow() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#e05638] hover:bg-[#ff6432] text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#e05638] hover:bg-[#c9482c] text-[#f0f2f5] font-sans text-sm font-medium transition-colors"
               >
-                About the Club
-                <ArrowRight className="w-4 h-4" />
+                About the club
+                <ArrowRight className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
               </Link>
               <Link
                 href="/register"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-black/50 hover:bg-black/75 backdrop-blur-md border border-white/20 text-[#fff0c6] font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-black/45 hover:bg-black/70 border border-white/20 text-[#f0f2f5] font-sans text-sm font-medium transition-colors"
               >
-                2027 Competitions
-                <ArrowRight className="w-4 h-4 text-[#ff8d51]" />
+                2027 competitions
               </Link>
             </div>
           </div>
@@ -205,11 +204,11 @@ export default function HeroSlideshow() {
       <section className="max-w-[1440px] mx-auto px-5 sm:px-10 md:px-16 py-14 sm:py-20">
         <div className="flex items-center justify-between gap-4 mb-8">
           <div>
-            <span className="font-mono text-[10px] tracking-[0.25em] text-[#8bd7d2] uppercase font-bold block mb-1">
-              AIRBOTS // VNRVJIET ROBOTICS
+            <span className="font-mono text-xs text-[#9ca3af] block mb-1">
+              AIRBOTS, VNRVJIET
             </span>
-            <h2 className="font-heading font-bold text-2xl sm:text-4xl text-white tracking-tight">
-              Explore the Division
+            <h2 className="font-heading font-semibold text-2xl sm:text-4xl text-[#f0f2f5] tracking-tight">
+              Explore the division
             </h2>
           </div>
         </div>
