@@ -143,14 +143,13 @@ export default function AboutPage() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative overflow-hidden p-8 sm:p-12 md:p-14 flex flex-col md:flex-row items-center justify-between gap-10"
+          className="relative overflow-hidden rounded-2xl p-8 sm:p-12 md:p-14 flex flex-col md:flex-row items-center justify-between gap-10"
           style={{
-            borderRadius: "42% 58% 54% 46% / 22% 28% 24% 26%",
             background:
-              "linear-gradient(135deg, rgba(255,255,255,0.58) 0%, rgba(234,232,225,0.46) 45%, rgba(48,188,237,0.16) 80%, rgba(252,81,48,0.12) 100%)",
+              "linear-gradient(135deg, rgba(255,255,255,0.62) 0%, rgba(234,232,225,0.48) 52%, rgba(48,188,237,0.12) 100%)",
             boxShadow:
-              "inset 0 2px 18px rgba(255,255,255,0.78), inset 0 -10px 24px rgba(48,48,54,0.10), 0 24px 56px rgba(5,4,1,0.12)",
-            border: "1.5px solid rgba(255,255,255,0.65)",
+              "inset 0 1.5px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(5,4,1,0.06), 0 20px 50px rgba(5,4,1,0.09)",
+            border: "1px solid rgba(255,255,255,0.7)",
             backdropFilter: "blur(14px)",
             WebkitBackdropFilter: "blur(14px)",
           }}
