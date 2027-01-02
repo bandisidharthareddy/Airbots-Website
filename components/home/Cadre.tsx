@@ -268,7 +268,7 @@ export default function Cadre() {
           PART 1: THE DIRECTORATE (TRANSLUCENT CONTINUOUS BACKGROUND)
           Left gutter lg:pl-48 xl:pl-56 guarantees ZERO text behind left rail
           ===================================================================== */}
-      <div className="w-full relative overflow-hidden bg-[#EAE8E1]/75 py-20 sm:py-28 px-5 sm:px-8 md:px-12 lg:px-16">
+      <div className="w-full relative overflow-hidden bg-transparent py-16 sm:py-24 px-5 sm:px-8 md:px-12 lg:px-16 border-t border-[#050401]/10">
         <div className="relative z-10 max-w-[1440px] mx-auto flex flex-col gap-20 sm:gap-28">
           
           {/* Section Eyebrow & Headline */}

@@ -134,7 +134,7 @@ function ResinLogoMedallion() {
 
 export default function AboutPage() {
   return (
-    <main className="w-full min-h-screen bg-transparent text-[#050401] font-mono relative overflow-x-hidden">
+    <main className="w-full min-h-screen bg-transparent text-[#050401] font-sans relative overflow-x-hidden">
       <Header />
 
       {/* Floating Water Blob Hero with Resin-Encased Logo */}
@@ -157,9 +157,9 @@ export default function AboutPage() {
           {/* Left copy inside water blob */}
           <div className="relative z-10 max-w-2xl text-center md:text-left">
             <div className="inline-flex items-center gap-2 mb-3">
-              <span className="w-2 h-2 rounded-full bg-[#FC5130]" aria-hidden="true" />
-              <span className="font-mono text-[10px] sm:text-xs tracking-[0.2em] text-[#303036] uppercase font-bold">
-                About the club · Dept. of EIE, VNRVJIET
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FC5130]" aria-hidden="true" />
+              <span className="font-sans text-xs font-medium text-[#303036]">
+                Dept. of EIE, VNRVJIET
               </span>
             </div>
 
@@ -174,9 +174,9 @@ export default function AboutPage() {
             <div className="mt-7 flex justify-center md:justify-start">
               <Link
                 href="/cadre-intake"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-none bg-[#FC5130] hover:bg-[#050401] text-[#EAE8E1] border-2 border-[#050401] font-mono text-xs font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#FC5130] hover:bg-[#050401] text-[#EAE8E1] font-sans text-sm font-medium transition-colors"
               >
-                Cadre Intake <ArrowRight className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
+                Cadre Intake <ArrowRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
               </Link>
             </div>
           </div>
@@ -184,8 +184,8 @@ export default function AboutPage() {
           {/* Right resin-encased logo */}
           <div className="relative z-10 flex flex-col items-center gap-3">
             <ResinLogoMedallion />
-            <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-[#303036]/80">
-              Est. 2025 · Cast in motion
+            <span className="font-sans text-xs text-[#303036] tabular-nums">
+              Est. 2025
             </span>
           </div>
         </motion.div>
