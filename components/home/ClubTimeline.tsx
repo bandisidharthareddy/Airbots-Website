@@ -24,7 +24,6 @@ const MILESTONES: Milestone[] = [
     venue: "VNRVJIET Campus",
     result: "4TH PLACE",
     description: "Early founding squad built and demonstrated a competitive hardware prototype on home ground.",
-    image: "/assets/research_chassis.jpg",
   },
   {
     date: "MAR 2024",
@@ -33,7 +32,6 @@ const MILESTONES: Milestone[] = [
     venue: "MLRIT Hyderabad",
     result: "1ST PLACE CHAMPION",
     description: "Fastest lap and overall optical line-following championship win running tuned PID control.",
-    image: "/assets/lfr_tracker.jpg",
     highlight: true,
   },
   {
@@ -43,7 +41,6 @@ const MILESTONES: Milestone[] = [
     venue: "BVRIT Hyderabad",
     result: "1ST PLACE CHAMPION",
     description: "Autonomous systems and embedded hardware victory against national collegiate teams.",
-    image: "/images/slideshow/technoxian-pit-team.jpg",
     highlight: true,
   },
   {
@@ -53,7 +50,6 @@ const MILESTONES: Milestone[] = [
     venue: "SRM Chennai",
     result: "MULTI-TRACK NATIONAL",
     description: "Deployed across Robo Race, LFR, Maze Solver, RoboSoccer, and Drone Rescue arenas.",
-    image: "/images/slideshow/technoxian-robosoccer.jpg",
   },
   {
     date: "JAN 2025",
@@ -62,7 +58,6 @@ const MILESTONES: Milestone[] = [
     venue: "IIT Hyderabad",
     result: "1ST PLACE CHAMPION",
     description: "First place in the Sustainable Development Hackathon alongside Maze Solver semi-final runs.",
-    image: "/images/slideshow/innovatex-squad.jpg",
     highlight: true,
   },
   {
@@ -72,7 +67,6 @@ const MILESTONES: Milestone[] = [
     venue: "VNRVJIET Campus",
     result: "1ST PLACE CHAMPION",
     description: "Hardware R&D and embedded systems first-place finish; official university club founded.",
-    image: "/images/slideshow/quadcopter-hardware.jpg",
     highlight: true,
   },
   {
@@ -82,7 +76,6 @@ const MILESTONES: Milestone[] = [
     venue: "SRM University AP",
     result: "2ND PLACE × 2",
     description: "Double podium finish: 2nd Place in Line Following Robot and 2nd Place in All-Terrain Robo Race.",
-    image: "/images/slideshow/innovatex-runner-up.jpg",
     highlight: true,
   },
   {
@@ -92,7 +85,6 @@ const MILESTONES: Milestone[] = [
     venue: "IIT Bombay / JNTUH",
     result: "OFFICIAL ZONAL SQUAD",
     description: "Hardware-in-the-loop national project collaboration and official Hyderabad zonal invitation.",
-    image: "/images/slideshow/innovatex-contingent.jpg",
   },
 ];
 
